@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex build/main"] 1796034280.45765 "build/main.aux" "build/main.bbl" "build/main" 1796034476.49742 0
+["bibtex build/main"] 1796034280.45765 "build/main.aux" "build/main.bbl" "build/main" 1796038299.38177 0
   "./referencias.bib" 1795432961.93302 6025 f9d216870a623e97d2d510db2ecef1cc ""
-  "build/main.aux" 1796034475.29359 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
+  "build/main.aux" 1796038298.28737 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bst/base/plain.bst" 1794307852.5145 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
   (generated)
   "build/main.bbl"
   "build/main.blg"
   (rewritten before read)
-["pdflatex"] 1796034473.35042 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796034476.50403 0
-  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796034475.29359 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
-  "build/main.aux" 1796034475.29359 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
+["pdflatex"] 1796038294.51092 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796038299.38437 0
+  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796038298.28737 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
+  "build/main.aux" 1796038298.28737 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
   "build/main.bbl" 1796034280.80162 4750 a24a2b5720e7f802519f0eb170c8e5b4 "bibtex build/main"
-  "build/main.out" 1796034475.31868 4598 d761fceed25bdf0f0774fb865df0bcee "pdflatex"
-  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796034472.02249 39341 1872074463f358003b0bdf71f5516390 ""
+  "build/main.out" 1796038298.29105 4598 d761fceed25bdf0f0774fb865df0bcee "pdflatex"
+  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796038294.06666 39449 4edebcba01da750b2c3cd53436c09546 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1794308033.58779 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1794308033.59082 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1794308033.59145 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
