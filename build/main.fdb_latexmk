@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex build/main"] 0 "build/main.aux" "build/main.bbl" "build/main" 1796158690.70628 -1
+["bibtex build/main"] 0 "build/main.aux" "build/main.bbl" "build/main" 1796158719.02917 -1
   "./referencias.bib" 1795432961.93302 6025 f9d216870a623e97d2d510db2ecef1cc ""
-  "build/main.aux" 1796158688.76773 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
+  "build/main.aux" 1796158717.22299 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bst/base/plain.bst" 1794307852.5145 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
   (generated)
   "build/main.bbl"
   "build/main.blg"
   (rewritten before read)
-["pdflatex"] 1796158686.17711 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796158690.71637 0
-  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796158688.76773 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
-  "build/main.aux" 1796158688.76773 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
+["pdflatex"] 1796158711.7666 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796158719.04222 0
+  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796158717.22299 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
+  "build/main.aux" 1796158717.22299 6531 fc8ea05f485548254e2275d278a7ca5b "pdflatex"
   "build/main.bbl" 1796034280.80162 4750 a24a2b5720e7f802519f0eb170c8e5b4 "bibtex build/main"
-  "build/main.out" 1796158688.77373 4598 d761fceed25bdf0f0774fb865df0bcee "pdflatex"
-  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796158682.24303 40180 d4ac15857a02039f00b5a6bc4f197a27 ""
+  "build/main.out" 1796158717.23724 4598 d761fceed25bdf0f0774fb865df0bcee "pdflatex"
+  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796158697.13637 40158 91d372f6dad351d3afebcbb38bbb8ed9 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1794308033.58779 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1794308033.59082 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1794308033.59145 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
