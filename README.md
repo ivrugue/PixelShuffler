@@ -21,7 +21,7 @@ Este repositorio es una bifurcación (*fork*) ampliada del proyecto oficial [**O
 
 **PixelShuffler** aborda la transferencia de estilo artístico reordenando de forma continua los píxeles de la imagen de estilo $S$ para alinearlos con la estructura de la imagen de contenido $C$, sin sintetizar colores nuevos ni requerir preentrenamiento previo. Una red ligera de tipo **U-Net** ($\approx 1{,}25\text{ M}$ de parámetros) estima un campo vectorial de desplazamientos $D(x, y) = (\Delta x, \Delta y)$ que deforma la imagen de estilo mediante interpolación bilineal diferenciable, guiada principalmente por la maximización de la **Información Mutua Global**.
 
-Sobre la implementación base del autor, este repositorio incorpora un **cuaderno didáctico interactivo**, nuevas funciones de coste y regularización, optimizaciones de rendimiento, herramientas de visualización del campo de deformación y un *benchmark* experimental sistemático sobre COCO y WikiArt.
+Sobre la implementación base del autor, este repositorio incorpora un **cuaderno didáctico interactivo**, una versión ampliada del script de consola (`style_transfer_v2.py`), nuevas funciones de coste y regularización, optimizaciones de rendimiento, herramientas de visualización del campo de deformación y un *benchmark* experimental sistemático sobre COCO y WikiArt.
 
 ---
 
@@ -36,7 +36,7 @@ Frente al repositorio original, se han incorporado las siguientes mejoras y exte
 - **Pérdida de consistencia de luminancia (`luminance_loss`):** Función de coste propia basada en el error $L_1$ sobre el canal de luminancia perceptual ($Y = 0{,}299R + 0{,}587G + 0{,}114B$), diseñada para corregir las inversiones de brillo provocadas por la invariancia estadística de la Información Mutua.
 - **Monitorización y visualización del movimiento:** Registro de épocas intermedias mediante observador (`crear_observador_evolucion` y `obtener_etapas_logaritmicas`), visualización conjunta de la imagen deformada, mapa de calor de magnitud y campo vectorial *quiver* (`visualizar_evolucion_y_campo`), así como curvas de convergencia en escala `symlog` (`visualizar_convergencia`).
 - **Banco de pruebas reproducible y métricas:** Descarga en *streaming* de subconjuntos filtrados de COCO y WikiArt (`preparar_datasets`), motor de ejecución automatizado con registro incremental en CSV y reanudación (`ejecutar_benchmark`), cálculo exacto de **FID global** mediante SVD (`_features_inception` y `_calcular_fid`) y generación de matrices de cruces (`mostrar_matriz_cruces`).
-- **Script CLI ampliado (`style_transfer_v2.py`):** *(Próximamente)* Reescritura de `style_transfer.py` para trasladar a línea de comandos las nuevas funciones de coste y la configuración óptima obtenida en la experimentación.
+- **Script CLI ampliado (`style_transfer_v2.py`):** Reescritura de `style_transfer.py` que traslada a línea de comandos todas las nuevas funciones de coste, la configuración óptima de la Etapa 3 por defecto, la ejecución por lotes en matrices $N \times M$ (`ejecutar_cruces`) y la visualización directa o exportación organizada.
 
 ---
 
@@ -45,8 +45,8 @@ Frente al repositorio original, se han incorporado las siguientes mejoras y exte
 ```text
 PixelShuffler/
 ├── notebook_didactico.ipynb   # Cuaderno principal: explicación paso a paso, visualización y benchmark
+├── style_transfer_v2.py       # Script CLI ampliado con nuestras aportaciones y soporte de matrices NxM
 ├── style_transfer.py          # Script CLI original (configuración base del artículo)
-├── style_transfer_v2.py       # (Planificado) Script CLI reescrito con nuestras aportaciones
 ├── utils.py                   # Carga/preprocesamiento de imágenes, semilla, DVF->DDF y pérdidas de estilo
 ├── networks/
 │   ├── networks.py            # Definiciones de arquitecturas de registro (RegUNet, LocalNet, GlobalNetRigid)
@@ -82,7 +82,7 @@ Se recomienda Python 3.10+ y una **GPU compatible con CUDA** (por ejemplo, una T
    source .venv/bin/activate        # En Windows: .venv\Scripts\activate
    ```
 
-3. **Instalar las dependencias base** (suficientes para los scripts de consola):
+3. **Instalar las dependencias base** (suficientes para `style_transfer.py` y `style_transfer_v2.py`):
    ```bash
    pip install -r requirements.txt
    ```
@@ -96,7 +96,7 @@ Se recomienda Python 3.10+ y una **GPU compatible con CUDA** (por ejemplo, una T
 
 ## Cómo abrir y usar `notebook_didactico.ipynb`
 
-El cuaderno interactivo es la forma principal y más completa de utilizar el proyecto.
+El cuaderno interactivo es la herramienta principal para estudiar el método paso a paso y reproducir los experimentos.
 
 ### Opción A: Google Colab (recomendada)
 
@@ -131,41 +131,65 @@ El cuaderno interactivo es la forma principal y más completa de utilizar el pro
 
 ### Script mejorado: `style_transfer_v2.py`
 
-> **Nota:** `style_transfer_v2.py` aún no se encuentra subido al repositorio; será la reescritura en consola de `style_transfer.py` incorporando todas las aportaciones del cuaderno didáctico con la **configuración óptima de la Etapa 3** como valores por defecto.
+`style_transfer_v2.py` traslada a consola toda la arquitectura modular del cuaderno didáctico (matrices de Gram rápidas con VGG-19 precargada, regularización `grad`/`bending`, pérdida de luminancia $L_1$ y semilla reproducible), utilizando por defecto la **configuración óptima obtenida en la Etapa 3** de nuestra experimentación.
+
+Además de procesar una pareja individual ($1 \times 1$), acepta múltiples rutas en `--content` y `--style` para generar automáticamente todas las combinaciones ($N \times M$):
+
+- **Modo guardado (por defecto):** guarda cada resultado como `<contenido>__<estilo>.jpg` en `--output_dir`. Si se procesa más de una pareja, genera también una figura comparativa en `--output_dir/matriz_resultados.jpg`.
+- **Modo interactivo (`--show`):** muestra en pantalla la comparativa (*Contenido*, *Estilo*, *Resultado*) o la matriz $N \times M$ mediante Matplotlib sin guardar archivos en disco.
 
 #### Argumentos disponibles
 
 | Argumento | Por defecto | Descripción |
 | :--- | :--- | :--- |
-| `--content` | *(Obligatorio)* | Ruta a la imagen de contenido $C$. |
-| `--style` | *(Obligatorio)* | Ruta a la imagen de estilo $S$. |
-| `--output` | `Stylized.jpg` | Ruta del archivo de imagen resultante. |
-| `--size` | `512` | Resolución cuadrada ($H \times W$) de entrada y salida. |
-| `--epochs` | `1000` | Número de iteraciones de optimización. |
+| `--content` | *(Obligatorio)* | Una o varias rutas a imágenes de contenido $C$ (separadas por espacio). |
+| `--style` | *(Obligatorio)* | Una o varias rutas a imágenes de estilo $S$ (separadas por espacio). |
+| `--epochs` | `1000` | Número de épocas de optimización. |
+| `--size` | `512` | Resolución cuadrada de trabajo en píxeles ($H \times W$). |
 | `--lr` | `3e-3` | Tasa de aprendizaje del optimizador Adam. |
-| `--alpha_MI` | `1.0` | Peso $\alpha$ de la pérdida de Información Mutua Global ($\mathcal{L}_{\text{MI}}$). |
-| `--beta_LPIPS` | `10.0` | Peso $\beta$ de la distancia perceptual LPIPS ($\mathcal{L}_{\text{LPIPS}}$). |
+| `--alpha_mi` | `1.0` | Peso $\alpha$ de la Información Mutua Global ($\mathcal{L}_{\text{MI}}$). |
+| `--beta_lpips` | `10.0` | Peso $\beta$ de la pérdida perceptual estructural LPIPS ($\mathcal{L}_{\text{LPIPS}}$). |
 | `--gamma_style` | `2.5` | Peso $\gamma$ de la pérdida de estilo ($\mathcal{L}_{\text{Estilo}}$). |
+| `--style_mode` | `gram` | Modo de pérdida de estilo: `gram` o `adain`. |
 | `--delta_reg` | `0.002` | Peso $\delta$ de la regularización espacial del campo `ddf` ($\mathcal{L}_{\text{Reg}}$). |
-| `--lambda_lum` | `5.0` | Peso $\lambda$ de la pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$). |
-| `--style_mode` | `gram` | Formulación de estilo (`gram` o `adain`). |
-| `--reg_mode` | `grad` | Tipo de regularización espacial (`grad` o `bending`). |
+| `--reg_mode` | `grad` | Modo de regularización espacial: `grad` o `bending`. |
+| `--lambda_lum` | `5.0` | Peso $\lambda$ de la pérdida de consistencia de luminancia $L_1$ ($\mathcal{L}_{\text{Lum}}$). |
+| `--seed` | `42` | Semilla aleatoria para reproducibilidad (se fija antes de cada pareja). |
+| `--output_dir` | `.` | Carpeta donde guardar las imágenes resultantes y `matriz_resultados.jpg`. |
+| `--show` | `False` | Si se incluye el flag, muestra las imágenes por pantalla sin guardarlas en disco. |
 
 #### Ejemplos de comandos
 
-- **Ejecución estándar con la configuración óptima validada (Etapa 3):**
+- **Ejecución estándar con la configuración óptima validada (Etapa 3):**  
+  *(Genera `plaza_espana__grito.jpg` en el directorio actual).*
   ```bash
   python style_transfer_v2.py --content examples/plaza_espana.jpg --style examples/grito.jpg
   ```
 
-- **Prueba rápida a resolución media ($256 \times 256$, $500$ épocas) y ruta de salida personalizada:**
+- **Prueba rápida a resolución media ($256 \times 256$, $500$ épocas) guardando en una carpeta específica:**
   ```bash
   python style_transfer_v2.py \
       --content examples/leon.jpg \
       --style examples/noche_estrellada.jpg \
       --size 256 \
       --epochs 500 \
-      --output resultados/leon_noche_estrellada.jpg
+      --output_dir salidas/
+  ```
+
+- **Matriz $N \times M$ con múltiples contenidos y estilos (guarda los cruces y `matriz_resultados.jpg`):**
+  ```bash
+  python style_transfer_v2.py \
+      --content examples/persona_duotono.png examples/leon.jpg examples/catedral_san_basilio.jpg \
+      --style examples/grabado.jpg examples/noche_estrellada.jpg examples/comic.jpg \
+      --output_dir salidas_matriz/
+  ```
+
+- **Visualización directa en pantalla sin escribir archivos en disco:**
+  ```bash
+  python style_transfer_v2.py \
+      --content examples/plaza_espana.jpg \
+      --style examples/grito.jpg \
+      --show
   ```
 
 - **Personalización de pesos de pérdida y modo de regularización:**
@@ -178,9 +202,11 @@ El cuaderno interactivo es la forma principal y más completa de utilizar el pro
       --reg_mode grad \
       --delta_reg 0.002 \
       --lambda_lum 5.0 \
-      --beta_LPIPS 10.0 \
+      --beta_lpips 10.0 \
+      --alpha_mi 1.0 \
       --lr 3e-3 \
-      --output catedral_grabado.jpg
+      --seed 42 \
+      --output_dir salidas/
   ```
 
 - **Reproducir la configuración base del artículo original desde `style_transfer_v2.py`:**
@@ -196,7 +222,7 @@ El cuaderno interactivo es la forma principal y más completa de utilizar el pro
 
 ### Script original del repositorio: `style_transfer.py`
 
-Mientras `style_transfer_v2.py` no esté disponible, también puedes ejecutar el script original heredado (sin matrices de Gram optimizadas, regularización del campo ni pérdida de luminancia), que guarda el resultado en `Stylized.jpg`:
+Para reproducir la ejecución original heredada sin nuestras extensiones (sin matrices de Gram optimizadas, regularización del campo ni pérdida de luminancia), el repositorio conserva `style_transfer.py`, que guarda el resultado en `Stylized.jpg`:
 
 ```bash
 python style_transfer.py \
