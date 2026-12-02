@@ -577,11 +577,11 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \section{Manual de usuario}
 
-\noindent El código del repositorio se ofrece en dos formatos: el cuaderno interactivo \texttt{notebook\_didactico.ipynb}, orientado a explorar el método paso a paso y reproducir los experimentos, y el script de consola \texttt{style\_transfer\_v2.py}, pensado para lanzar transferencias directas. En ambos casos se recomienda disponer de una GPU con soporte CUDA.
+\noindent El código del repositorio se ofrece en dos formatos: el cuaderno interactivo \texttt{notebook\_didactico.ipynb}, orientado a explorar el método paso a paso y reproducir los experimentos, y el script de Python \texttt{style\_transfer\_v2.py}, pensado para lanzar transferencias directas. En ambos casos se recomienda disponer de una GPU con soporte CUDA. Las instrucciones detalladas de instalación de dependencias (\texttt{requirements.txt}) y la referencia completa de parámetros se encuentran documentadas en el fichero \texttt{README.md} del repositorio.
 
 \subsection{Uso del cuaderno didáctico (\texttt{notebook\_didactico.ipynb})}
 
-\noindent El cuaderno está diseñado para ejecutarse preferentemente en Google Colab, debido a la disponibilidad de GPU ofrecida por Google, aunque es posible ejecutar localmente, aunque se debe tener en cuenta la diferencia de rendimiento. La ejecución del cuaderno se realiza en los siguientes pasos:
+\noindent El cuaderno está diseñado para ejecutarse preferentemente en Google Colab por su disponibilidad gratuita de GPU, aunque también puede ejecutarse en un entorno local de Jupyter asumiendo tiempos de cómputo mayores si no se dispone de aceleración gráfica. Su ejecución se realiza en los siguientes pasos:
 
 \begin{enumerate}
     \item \textbf{Apertura y puesta en marcha:} El archivo \texttt{notebook\_didactico.ipynb} puede abrirse directamente en Google Colab desde GitHub; basta con activar la aceleración por hardware y lanzar la primera celda, que clona el proyecto e instala las dependencias. En un equipo local ya configurado, debe omitirse esa primera celda y comenzar directamente por las importaciones.
@@ -590,45 +590,15 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
     \item \textbf{Reproducción del estudio experimental:} Las secciones finales permiten lanzar las tres etapas del \textit{benchmark} (guardando los registros CSV en Google Drive cuando se usa Colab, o en \texttt{resultados/} en local) y editar las listas de imágenes del caso de estudio para generar matrices personalizadas.
 \end{enumerate}
 
-\subsection{Uso por línea de comandos (\texttt{style\_transfer\_v2.py})}
+\subsection{Uso por línea de comandos e importación en Python}
 
-\noindent El script \texttt{style\_transfer\_v2.py} traslada a consola nuestras ampliaciones utilizando por defecto la configuración óptima validada en la Etapa~3 ($512\times512$~px, $1000$ épocas, matrices de Gram, regularización \texttt{grad} y consistencia de luminancia). Admite tanto parejas individuales como múltiples rutas simultáneas para generar automáticamente una matriz de cruces. Sus opciones principales son:
+\noindent El script \texttt{style\_transfer\_v2.py} traslada a consola nuestras ampliaciones utilizando por defecto la configuración óptima validada en la Etapa~3 ($512\times512$~px, $1000$ épocas, matrices de Gram, regularización \texttt{grad} y consistencia de luminancia). Admite tanto parejas individuales como múltiples rutas simultáneas para generar automáticamente una matriz de cruces, y sus funciones principales (\texttt{style\_transfer} y \texttt{ejecutar\_cruces}) también pueden importarse directamente desde otros scripts en Python. Sus opciones principales en terminal son:
 
 \begin{itemize}
     \item \texttt{--content} y \texttt{--style} (obligatorios): una o varias rutas a las imágenes de contenido y estilo.
     \item \texttt{--size} y \texttt{--epochs}: resolución cuadrada de trabajo y número de iteraciones (por defecto \texttt{512} y \texttt{1000}).
-    \item \texttt{--output\_dir} y \texttt{--show}: carpeta de salida donde se guardan las imágenes generadas (junto con la matriz comparativa si hay varios cruces), o visualización directa en pantalla sin escritura en disco si se añade \texttt{--show}.
+    \item \texttt{--output\_dir} y \texttt{--show}: carpeta de salida donde se guardan las imágenes generadas (junto con la matriz comparativa \texttt{matriz\_resultados.jpg} si hay varios cruces), o visualización directa en pantalla sin escritura en disco si se añade \texttt{--show}.
     \item \textbf{Ajuste de pérdidas:} mediante argumentos opcionales como \texttt{--style\_mode}, \texttt{--reg\_mode} o los pesos de cada término (por ejemplo, \texttt{--lambda\_lum}) es posible personalizar la fuerza del estilo, la suavidad del campo o reproducir la base original.
-\end{itemize}
-
-\vspace{0.3cm}
-
-\noindent \textbf{Ejemplos de ejecución:}
-
-\begin{itemize}
-    \item Ejecución estándar con la configuración por defecto (genera el archivo \texttt{plaza\_espana\_\_grito.jpg} en el directorio actual):
-{\small
-\begin{verbatim}
-python style_transfer_v2.py --content examples/plaza_espana.jpg \
-    --style examples/grito.jpg
-\end{verbatim}
-}
-    \item Prueba rápida a menor resolución y visualización directa en pantalla sin guardar en disco:
-{\small
-\begin{verbatim}
-python style_transfer_v2.py --content examples/leon.jpg \
-    --style examples/noche_estrellada.jpg --size 256 --epochs 500 --show
-\end{verbatim}
-}
-    \item Generación por lotes de una matriz de combinaciones en una carpeta dedicada:
-{\small
-\begin{verbatim}
-python style_transfer_v2.py \
-    --content examples/leon.jpg examples/catedral_san_basilio.jpg \
-    --style examples/grabado.jpg examples/comic.jpg \
-    --output_dir salidas_matriz/
-\end{verbatim}
-}
 \end{itemize}
 
 \section{Uso de IA en este trabajo}
@@ -730,8 +700,10 @@ Fecha de la actividad
 02/12/2026 & 1,5 & Adrián & Memoria: Redacción de experimentación \\\hline
 02/12/2026 & 0,5 & Iván & Notebook: Explicación de resultados de evoluciones y curvas\\\hline
 02/12/2026 & 2 & Iván & Creación de \texttt{style\_transfer\_v2.py}\\\hline
-02/12/2026 & 1 & Luis & Creación de README.md para el proyecto \\\hline
-02/12/2026 & 1,5 & Luis & Redacción de sección de manual de usuario en main.tex \\\hline
+02/12/2026 & 1 & Luis & Creación del README\\\hline
+02/12/2026 & 1,5 & Luis & Memoria: Redacción de manual de usuario\\\hline
+02/12/2026 & 0,25 & Iván & Revisión del README\\\hline
+02/12/2026 & 0,25 & Iván & Memoria: Revisión del manual de usuario\\\hline
 & & & \\\hline
 & & & \\\hline
 & & & \\\hline

@@ -30,7 +30,8 @@ Frente al repositorio original, se han incorporado las siguientes mejoras y exte
 - **Matrices de Gram optimizadas (`gram_style_loss_rapida`):** Integración en el flujo principal de la pérdida de estilo por correlación de Gram (presente en `utils.py` pero sin enlazar en el script original), precargando y congelando VGG-19 una única vez en GPU para evitar reinstanciar la red en cada época.
 - **Regularización espacial del campo de desplazamiento:** Conexión de `GradEnergyLoss` (1.er orden) y `BendingEnergyLoss` (2.º orden) de `networks/deform_losses.py` sobre el mapa `ddf` para suavizar el movimiento de los píxeles.
 - **Pérdida de consistencia de luminancia (`luminance_loss`):** Función de coste propia basada en el error $L_1$ sobre el canal de luminancia perceptual, diseñada para corregir las inversiones de brillo provocadas por la invariancia estadística de la Información Mutua.
-- **Banco de pruebas reproducible y script CLI ampliado (`style_transfer_v2.py`):** *Benchmark* automatizado en tres etapas sobre COCO y WikiArt con registro incremental en CSV y cálculo de FID global, además de la reescritura del script principal para ejecución por consola (parejas $1 \times 1$ o matrices $N \times M$) o importación como módulo en Python.
+- **Banco de pruebas reproducible:** *Benchmark* automatizado en tres etapas sobre COCO y WikiArt con registro incremental en CSV y cálculo de FID global.
+- **Script CLI y módulo ampliado (`style_transfer_v2.py`):** Reescritura del script principal con la configuración óptima por defecto para ejecución por consola (parejas $1 \times 1$ o matrices $N \times M$) o importación como módulo en Python.
 
 ## Estructura del repositorio
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.10)  2 DEC 2026 15:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.10)  2 DEC 2026 20:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -487,15 +487,15 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 LaTeX Font Info:    Trying to load font information for U+msb on input line 4.
  (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 31.
+ (c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ))
 \tf@toc=\write4
 \openout4 = `main.toc'.
 
  [2] [3{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}] [4{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}] [5]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 202.
- (c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 209.
  [6]
@@ -558,37 +558,44 @@ Overfull \hbox (17.79456pt too wide) in paragraph at lines 536--546
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [13] [14]
-<resultados/cruces_imagenes/cruces_propios.png, id=367, 847.7271pt x 574.5465pt>
+<resultados/cruces_imagenes/cruces_propios.png, id=377, 847.7271pt x 574.5465pt>
 File: resultados/cruces_imagenes/cruces_propios.png Graphic file (type png)
 <use resultados/cruces_imagenes/cruces_propios.png>
 Package pdftex.def Info: resultados/cruces_imagenes/cruces_propios.png  used on input line 564.
 (pdftex.def)             Requested size: 426.79135pt x 289.25385pt.
- [15 <./resultados/cruces_imagenes/cruces_propios.png>]
-Overfull \hbox (27.25304pt too wide) in alignment at lines 596--604
+
+Overfull \hbox (17.79523pt too wide) in paragraph at lines 580--581
+\T1/lmr/m/n/10 El c�-di-go del re-po-si-to-rio se ofre-ce en dos for-ma-tos: el cua-derno in-ter-ac-ti-vo \T1/lmtt/m/n/10 notebook_didactico.ipynb\T1/lmr/m/n/10 ,
+ []
+
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 582.
+[15 <./resultados/cruces_imagenes/cruces_propios.png>]
+Overfull \hbox (27.25304pt too wide) in alignment at lines 618--626
  [] [] [] [] 
  []
 
 
-Overfull \hbox (27.25304pt too wide) in alignment at lines 604--613
+Overfull \hbox (27.25304pt too wide) in alignment at lines 626--635
  [] [] [] [] 
  []
 
 
-Overfull \hbox (27.25304pt too wide) in alignment at lines 613--616
+Overfull \hbox (27.25304pt too wide) in alignment at lines 635--638
  [] [] [] [] 
  []
 
 
-Overfull \hbox (27.25304pt too wide) in alignment at lines 616--619
+Overfull \hbox (27.25304pt too wide) in alignment at lines 638--641
  [] [] [] [] 
  []
 
 
-Overfull \hbox (27.25304pt too wide) in alignment at lines 619--684
+Overfull \hbox (27.25304pt too wide) in alignment at lines 641--710
  [] [] [] [] 
  []
 
-[16] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.bbl [17]) [18] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux
+[16] [17] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.bbl [18]) [19] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -601,21 +608,21 @@ L3 programming layer <2026-09-09>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: F6181C1991201391E52CFD00892C7B59;6558.
+(rerunfilecheck)             Checksum: 11AFFAF06B5CBCE0B3C9EFED7CD942BC;7238.
  ) 
 Here is how much of TeX's memory you used:
- 12916 strings out of 468448
- 205191 string characters out of 5442048
- 706057 words of memory out of 5000000
- 41857 multiletter control sequences out of 15000+600000
- 732454 words of font info for 98 fonts, out of 8000000 for 9000
+ 12928 strings out of 468448
+ 205326 string characters out of 5442048
+ 715060 words of memory out of 5000000
+ 41862 multiletter control sequences out of 15000+600000
+ 732772 words of font info for 99 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  74i,14n,83p,1206b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" (18 pages, 2248196 bytes).
+Output written on "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" (19 pages, 2254219 bytes).
 PDF statistics:
- 540 PDF objects out of 1000 (max. 8388607)
- 450 compressed objects within 5 object streams
- 93 named destinations out of 1000 (max. 500000)
- 270 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 560 PDF objects out of 1000 (max. 8388607)
+ 469 compressed objects within 5 object streams
+ 100 named destinations out of 1000 (max. 500000)
+ 286 words of extra memory for PDF output out of 10000 (max. 10000000)
 
