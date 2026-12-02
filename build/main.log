@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.10)  2 DEC 2026 20:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.10)  2 DEC 2026 20:20
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -504,44 +504,50 @@ Overfull \hbox (24.40202pt too wide) in paragraph at lines 231--232
  []
 
 [7]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 271.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 275.
  (c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Overfull \hbox (0.8471pt too wide) in paragraph at lines 280--281
+) [8{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+Overfull \hbox (0.8471pt too wide) in paragraph at lines 284--285
 \T1/lmr/m/n/10 una fun-ción pa-ra di-bu-jar la cur-va con la evo-lu-ción del error (\T1/lmtt/m/n/10 visualizar_convergencia\T1/lmr/m/n/10 )
  []
 
-[8{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+[9]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[9] [10]
-Overfull \hbox (23.46228pt too wide) in paragraph at lines 383--384
+[10]
+Overfull \hbox (23.46228pt too wide) in paragraph at lines 391--392
 \T1/lmr/m/n/10 mi-na) en tres ar-chi-vos CSV dis-tin-tos, uno por eta-pa: \T1/lmtt/m/n/10 resultados_etapa1.csv\T1/lmr/m/n/10 , \T1/lmtt/m/n/10 resultados_etapa2.csv
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 413--413
+Underfull \hbox (badness 10000) in paragraph at lines 421--421
 []|\T1/lmr/m/n/10 Energía de se-gun-do or-den del \T1/lmtt/m/n/10 ddf
  []
 
 
-Underfull \hbox (badness 2285) in paragraph at lines 413--413
+Underfull \hbox (badness 2285) in paragraph at lines 421--421
 []|\T1/lmr/m/n/10 Distancia de Fré-chet en-tre las ac-ti-va-cio-nes de
  []
 
 
-LaTeX Warning: Citation `heusel2017gans' on page 11 undefined on input line 420.
+LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-LaTeX Warning: Citation `szegedy2016rethinking' on page 11 undefined on input line 420.
+LaTeX Warning: Citation `heusel2017gans' on page 11 undefined on input line 428.
+
+
+LaTeX Warning: Citation `szegedy2016rethinking' on page 11 undefined on input line 428.
 
 [11]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 442.
+(Font)              <8> on input line 450.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 442.
+(Font)              <6> on input line 450.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
@@ -550,7 +556,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [12]
-Overfull \hbox (17.79456pt too wide) in paragraph at lines 536--546
+Overfull \hbox (17.79456pt too wide) in paragraph at lines 544--554
  [][] 
  []
 
@@ -558,44 +564,45 @@ Overfull \hbox (17.79456pt too wide) in paragraph at lines 536--546
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [13] [14]
-<resultados/cruces_imagenes/cruces_propios.png, id=377, 847.7271pt x 574.5465pt>
+<resultados/cruces_imagenes/cruces_propios.png, id=376, 847.7271pt x 574.5465pt>
 File: resultados/cruces_imagenes/cruces_propios.png Graphic file (type png)
 <use resultados/cruces_imagenes/cruces_propios.png>
-Package pdftex.def Info: resultados/cruces_imagenes/cruces_propios.png  used on input line 564.
+Package pdftex.def Info: resultados/cruces_imagenes/cruces_propios.png  used on input line 572.
 (pdftex.def)             Requested size: 426.79135pt x 289.25385pt.
 
-Overfull \hbox (17.79523pt too wide) in paragraph at lines 580--581
+Overfull \hbox (17.79523pt too wide) in paragraph at lines 588--589
 \T1/lmr/m/n/10 El có-di-go del re-po-si-to-rio se ofre-ce en dos for-ma-tos: el cua-derno in-ter-ac-ti-vo \T1/lmtt/m/n/10 notebook_didactico.ipynb\T1/lmr/m/n/10 ,
  []
 
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 582.
 [15 <./resultados/cruces_imagenes/cruces_propios.png>]
-Overfull \hbox (27.25304pt too wide) in alignment at lines 618--626
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 590.
+ [16]
+Overfull \hbox (27.25304pt too wide) in alignment at lines 626--634
  [] [] [] [] 
  []
 
 
-Overfull \hbox (27.25304pt too wide) in alignment at lines 626--635
+Overfull \hbox (27.25304pt too wide) in alignment at lines 634--643
  [] [] [] [] 
  []
 
 
-Overfull \hbox (27.25304pt too wide) in alignment at lines 635--638
+Overfull \hbox (27.25304pt too wide) in alignment at lines 643--646
  [] [] [] [] 
  []
 
 
-Overfull \hbox (27.25304pt too wide) in alignment at lines 638--641
+Overfull \hbox (27.25304pt too wide) in alignment at lines 646--649
  [] [] [] [] 
  []
 
 
-Overfull \hbox (27.25304pt too wide) in alignment at lines 641--710
+Overfull \hbox (27.25304pt too wide) in alignment at lines 649--719
  [] [] [] [] 
  []
 
-[16] [17] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4Âº CARRERA/PID/PixelShuffler/build/main.bbl [18]) [19] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4Âº CARRERA/PID/PixelShuffler/build/main.aux
+[17] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4Âº CARRERA/PID/PixelShuffler/build/main.bbl [18] [19]) [20] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4Âº CARRERA/PID/PixelShuffler/build/main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -611,18 +618,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 11AFFAF06B5CBCE0B3C9EFED7CD942BC;7238.
  ) 
 Here is how much of TeX's memory you used:
- 12928 strings out of 468448
- 205326 string characters out of 5442048
- 715060 words of memory out of 5000000
+ 12929 strings out of 468448
+ 205333 string characters out of 5442048
+ 711060 words of memory out of 5000000
  41862 multiletter control sequences out of 15000+600000
  732772 words of font info for 99 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 74i,14n,83p,1206b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,14n,83p,1206b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4Âº CARRERA/PID/PixelShuffler/build/main.pdf" (19 pages, 2254219 bytes).
+Output written on "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4Âº CARRERA/PID/PixelShuffler/build/main.pdf" (20 pages, 2255884 bytes).
 PDF statistics:
- 560 PDF objects out of 1000 (max. 8388607)
- 469 compressed objects within 5 object streams
- 100 named destinations out of 1000 (max. 500000)
+ 564 PDF objects out of 1000 (max. 8388607)
+ 472 compressed objects within 5 object streams
+ 101 named destinations out of 1000 (max. 500000)
  286 words of extra memory for PDF output out of 10000 (max. 10000000)
 

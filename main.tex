@@ -195,7 +195,7 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \subsection{Entorno tecnológico}
 
-\noindent El desarrollo práctico de este proyecto parte de una bifurcación del repositorio oficial publicado por el autor del artículo original (\href{https://github.com/OmarSZamzam/PixelShuffler}{OmarSZamzam/PixelShuffler} \cite{zamzam2025repo}), alojada en nuestro repositorio de GitHub (\href{https://github.com/ivrugue/PixelShuffler}{ivrugue/PixelShuffler}). Sobre esta base de código en Python, se ha estructurado tanto la refactorización modular de los archivos fuente como el entorno de ejecución interactivo en un notebook de Jupyter diseñado para ser ejecutado en Google Colab.
+\noindent El desarrollo práctico de este proyecto parte de una bifurcación del repositorio oficial publicado por el autor del artículo original (\href{https://github.com/OmarSZamzam/PixelShuffler}{OmarSZamzam/PixelShuffler} \cite{zamzam2025repo}), alojada en nuestro repositorio de GitHub (\href{https://github.com/ivrugue/PixelShuffler}{ivrugue/PixelShuffler}). Sobre esta base de código en Python, se ha estructurado la refactorización modular de los archivos fuente, un entorno de ejecución interactivo en Jupyter Notebook diseñado para Google Colab y un script ampliado de línea de comandos (\texttt{style\_transfer\_v2.py}).
 
 \vspace{0.3cm}
 
@@ -212,7 +212,7 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
     \item \textbf{Torchinfo (\texttt{torchinfo}):} Utilizada para auditar la estructura interna de la red \texttt{UNet}, verificar las dimensiones tensoriales intermedias y cuantificar su número de parámetros entrenables y huella de memoria gráfica.
 
-    \item \textbf{LPIPS (\texttt{lpips}):} Implementa la métrica y función de coste de similitud perceptual (\textit{Learned Perceptual Image Patch Similarity}) \cite{zhang2018unreasonable} apoyándose en una red AlexNet \cite{krizhevsky2012imagenet} preentrenada y congelada, utilizada tanto para restringir la distorsión geométrica durante la optimización como para evaluar cuantitativamente la preservación estructural final.
+    \item \textbf{LPIPS y PyTorch-FID (\texttt{lpips}, \texttt{pytorch-fid}):} Implementan las métricas de similitud perceptual (\textit{Learned Perceptual Image Patch Similarity}) \cite{zhang2018unreasonable} y evaluación estadística mediante redes preentrenadas y congeladas: AlexNet \cite{krizhevsky2012imagenet} (para restringir y medir la distorsión estructural mediante LPIPS) e Inception-v3 (para extraer los descriptores utilizados en el cálculo del FID).
 
     \item \textbf{Pillow, NumPy y Matplotlib (\texttt{PIL}, \texttt{numpy}, \texttt{matplotlib}):} Encargadas de la decodificación y preprocesamiento inicial de archivos de imagen (redimensionado, recorte centrado y conversión de espacios), la manipulación matricial de los campos vectoriales en CPU y la generación de las gráficas de convergencia, mapas de calor y campos de flechas (\textit{quiver plots}).
 
@@ -242,6 +242,10 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
     \item \textbf{Bucle principal reutilizable (\texttt{style\_transfer}):} Encapsula el proceso iterativo de optimización en una única interfaz de alto nivel que acepta tanto los hiperparámetros de entrenamiento como funciones externas de monitorización (\textit{callbacks}), evitando duplicar código entre experimentos.
 \end{itemize}
+
+\vspace{0.3cm}
+
+\noindent Asimismo, esta arquitectura modular se ha trasladado a un nuevo script ejecutable e importable (\texttt{style\_transfer\_v2.py}) que incorpora por defecto la configuración óptima validada en nuestra experimentación y añade soporte para la generación automatizada de matrices de combinaciones $N \times M$ (\texttt{ejecutar\_cruces}).
 
 \subsection{Flujo de ejecución}
 
@@ -273,12 +277,16 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
     \end{itemize}
 
     \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Probando el código original, detectamos que en ocasiones se asignaban tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa), dando resultados poco naturales a pesar de mantener la estructura original, ya que la Información Mutua evalúa únicamente dependencias estadísticas y es invariante frente a inversiones de contraste. Por ello se ha diseñado e incorporado una función de pérdida propia (\texttt{luminance\_loss}) que calcula la diferencia media absoluta ($L_1$) sobre el canal de luminancia perceptual \cite{itur1995bt601} entre $S_{\text{deformed}}$ y $C$ para preservar la distribución natural de luces y sombras.
-
+    
     \item \textbf{Seguimiento de la evolución y visualización del movimiento:} A diferencia del script original, que solo devuelve la imagen final, hemos añadido herramientas para ver qué ocurre durante el entrenamiento:
     \begin{itemize}
         \item \textbf{Registro de etapas intermedias:} Pasamos como parámetro al bucle principal una función observadora (\texttt{crear\_observador\_evolucion}) que guarda en memoria cómo va cambiando la pérdida en cada época y captura tanto la imagen como el campo de desplazamientos en varias etapas clave.
         \item \textbf{Gráficas de evolución y vectores:} A partir de esos datos guardados, hemos creado una función para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}) y otra para mostrar, junto a cada imagen intermedia, un mapa de calor y las flechas del campo de deformación que indican hacia dónde y con qué intensidad se mueven los píxeles (\texttt{visualizar\_evolucion\_y\_campo}).
     \end{itemize}
+
+    \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} de COCO y WikiArt (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y calcula el FID global mediante descomposición en valores singulares (SVD) para evitar inestabilidades numéricas con muestras reducidas.
+
+    \item \textbf{Script ampliado de consola y módulo Python (\texttt{style\_transfer\_v2.py}):} Se ha desarrollado una interfaz reutilizable que traslada fuera del cuaderno todas las mejoras anteriores (matrices de Gram rápidas, regularización espacial y pérdida de luminancia) con los hiperparámetros óptimos preconfigurados, permitiendo procesar tanto parejas individuales como matrices $N \times M$ completas desde terminal o desde otros scripts.
 \end{itemize}
 
 \section{Experimentación}
@@ -704,6 +712,7 @@ Fecha de la actividad
 02/12/2026 & 1,5 & Luis & Memoria: Redacción de manual de usuario\\\hline
 02/12/2026 & 0,25 & Iván & Revisión del README\\\hline
 02/12/2026 & 0,25 & Iván & Memoria: Revisión del manual de usuario\\\hline
+02/12/2026 & 0,25 & Iván & Memoria: Actualización de implementación\\\hline
 & & & \\\hline
 & & & \\\hline
 & & & \\\hline
