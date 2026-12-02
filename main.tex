@@ -29,13 +29,13 @@
 \maketitle
 
 \begin{abstract}
- \noindent El resumen debe tener como máximo 250 palabras y ser un único párrafo. El resumen debe describir lo más fielmente posible el trabajo realizado (no el propuesto inicialmente, que podría ser distinto). 
- En esta plantilla se presentan las indicaciones para realizar el trabajo de PID, al mismo tiempo que la estructura que debe tener la documentación a presentar. 
+ \noindent El resumen debe tener como máximo 250 palabras y ser un único párrafo. El resumen debe describir lo más fielmente posible el trabajo realizado (no el propuesto inicialmente, que podría ser distinto).
+ En esta plantilla se presentan las indicaciones para realizar el trabajo de PID, al mismo tiempo que la estructura que debe tener la documentación a presentar.
 
 \hspace{1cm}
 
-\noindent \textbf{Palabras clave:} 
-%(hasta cinco palabras que clasifiquen el trabajo) 
+\noindent \textbf{Palabras clave:}
+%(hasta cinco palabras que clasifiquen el trabajo)
 PixelShuffler, transferencia de estilo, traducción imagen a imagen, Información Mutua, deformación continua.
 \end{abstract}
 
@@ -207,13 +207,13 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \begin{itemize}
     \item \textbf{PyTorch y Torchvision (\texttt{torch}, \texttt{torchvision}):} Constituyen el núcleo computacional del proyecto \cite{paszke2019pytorch}. Gestionan los tensores multidimensionales en memoria gráfica, construyen el grafo dinámico de diferenciación automática (\textit{autograd}) para la retropropagación, implementan el optimizador adaptativo Adam \cite{kingma2015adam} y proveen la red convolucional VGG-19 \cite{simonyan2015very} preentrenada sobre ImageNet \cite{deng2009imagenet} empleada como extractor fijo de características de estilo.
-    
+
     \item \textbf{MONAI (\texttt{monai}):} Biblioteca especializada en visión artificial y registro deformable de imágenes sobre PyTorch \cite{cardoso2022monai}. De ella se extraen los componentes estructurales del método: la arquitectura neuronal \texttt{UNet} \cite{ronneberger2015unet} (configurada en 2D con $6$ canales de entrada y $2$ de salida), el integrador numérico de campos de velocidad a desplazamiento (\texttt{DVF2DDF}), la capa de remuestreo espacial diferenciable (\texttt{Warp}) y la función objetivo de Información Mutua Global (\texttt{GlobalMutualInformationLoss}).
-    
+
     \item \textbf{Torchinfo (\texttt{torchinfo}):} Utilizada para auditar la estructura interna de la red \texttt{UNet}, verificar las dimensiones tensoriales intermedias y cuantificar su número de parámetros entrenables y huella de memoria gráfica.
 
     \item \textbf{LPIPS (\texttt{lpips}):} Implementa la métrica y función de coste de similitud perceptual (\textit{Learned Perceptual Image Patch Similarity}) \cite{zhang2018unreasonable} apoyándose en una red AlexNet \cite{krizhevsky2012imagenet} preentrenada y congelada, utilizada tanto para restringir la distorsión geométrica durante la optimización como para evaluar cuantitativamente la preservación estructural final.
-    
+
     \item \textbf{Pillow, NumPy y Matplotlib (\texttt{PIL}, \texttt{numpy}, \texttt{matplotlib}):} Encargadas de la decodificación y preprocesamiento inicial de archivos de imagen (redimensionado, recorte centrado y conversión de espacios), la manipulación matricial de los campos vectoriales en CPU y la generación de las gráficas de convergencia, mapas de calor y campos de flechas (\textit{quiver plots}).
 
     \item \textbf{Datasets y Pandas (\texttt{datasets}, \texttt{pandas}):} Incorporadas en nuestra extensión experimental para automatizar la descarga y filtrado en \textit{streaming} de subconjuntos de validación de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, y registrar de forma estructurada en formato CSV las métricas de cada ejecución del \textit{benchmark}.
@@ -225,9 +225,9 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \begin{itemize}
     \item \textbf{Script principal (\texttt{style\_transfer.py}):} Gestiona el análisis de argumentos por consola (\texttt{argparse}), la instanciación de la red \texttt{UNet} y del optimizador Adam, el bucle iterativo de entrenamiento y el guardado en disco de la imagen resultante.
-    
+
     \item \textbf{Módulo de utilidades y pérdidas (\texttt{utils.py}):} Centraliza el preprocesamiento y conversión de tensores (\texttt{load\_image}, \texttt{tensor\_to\_numpy}), el control de reproducibilidad (\texttt{set\_seed}), la integración numérica de campos vectoriales (\texttt{dvf\_to\_ddf}) y el cálculo de las pérdidas de estilo mediante extractores VGG-19 (\texttt{compute\_style\_loss} y \texttt{gram\_style\_loss}).
-    
+
     \item \textbf{Módulo de redes y regularización (\texttt{networks/}):} Contiene las definiciones de arquitecturas neuronales (\texttt{networks.py}) y las funciones de regularización espacial de primer y segundo orden sobre campos de deformación (\texttt{deform\_losses.py}: \texttt{GradEnergyLoss} y \texttt{BendingEnergyLoss}).
 \end{itemize}
 
@@ -237,9 +237,9 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \begin{itemize}
     \item \textbf{Funciones constructoras:} Se han aislado en funciones independientes la carga y normalización de imágenes (\texttt{cargar\_img}), la concatenación por canales (\texttt{apilar\_canales}), la instanciación desde cero de la red neuronal (\texttt{crear\_unet}), la capa de deformación física (\texttt{crear\_warp\_layer}) y el optimizador (\texttt{crear\_optimizador}).
-    
+
     \item \textbf{Evaluador de costes (\texttt{calcular\_total\_loss}):} Centraliza el cálculo ponderado de todas las pérdidas activas fuera del bucle principal, facilitando su reutilización e inspección aislada.
-    
+
     \item \textbf{Bucle principal reutilizable (\texttt{style\_transfer}):} Encapsula el proceso iterativo de optimización en una única interfaz de alto nivel que acepta tanto los hiperparámetros de entrenamiento como funciones externas de monitorización (\textit{callbacks}), evitando duplicar código entre experimentos.
 \end{itemize}
 
@@ -249,13 +249,13 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \begin{enumerate}
     \item \textbf{Preprocesamiento y preparación de tensores:} Las imágenes de contenido $C$ y estilo $S$ se escalan y recortan simétricamente al centro a una resolución cuadrada común ($H \times W$), normalizando sus intensidades al intervalo $[0, 1]$ y disponiéndolas en tensores con formato convolucional $[1, 3, H, W]$ en memoria gráfica.
-    
+
     \item \textbf{Instanciación del modelo y del planificador:} Se inicializan desde cero los pesos $\theta$ de la red \texttt{UNet} ($\approx 1,25\text{ millones}$ de parámetros), la capa \texttt{Warp}, el optimizador adaptativo Adam \cite{kingma2015adam} y la rampa lineal $w_i \in [0, 0,1]$ que regulará progresivamente el peso de las pérdidas perceptuales durante el entrenamiento.
-    
+
     \item \textbf{Cálculo del campo de desplazamiento:} En cada iteración, tras reiniciar los gradientes acumulados, la imagen móvil actual y la imagen de contenido fija se apilan por canales formando un único tensor de entrada de dimensión $[1, 6, H, W]$. La red \texttt{UNet} procesa este tensor y estima un campo inicial de movimiento (\texttt{dvf}), que la función \texttt{dvf\_to\_ddf} transforma en el mapa final de desplazamientos $D(x, y)$ (\texttt{ddf}) de $2$ canales $(\Delta x, \Delta y)$ para asegurar una deformación suave y sin cruces caóticos entre píxeles.
-    
+
     \item \textbf{Deformación de la imagen de estilo:} La capa \texttt{Warp} aplica el campo $D(x, y)$ sobre la imagen móvil mediante interpolación bilineal con replicación de bordes, generando la imagen deformada $S_{\text{deformed}}$ en las nuevas coordenadas continuas sin romper el grafo de gradientes.
-    
+
     \item \textbf{Evaluación de costes y actualización de pesos:} Se calcula la pérdida global $\mathcal{L}_{\text{total}}$ combinando los resultados de las funciones de coste activas ponderados. Mediante propagación hacia atrás, el gradiente $\nabla_{\theta}\mathcal{L}_{\text{total}}$ recorre en sentido inverso el grafo computacional para que Adam actualice los pesos $\theta$ de la \texttt{UNet}. Finalmente, la imagen deformada resultante se desvincula del grafo (\texttt{detach}) y pasa a ser la entrada móvil de la siguiente época.
 \end{enumerate}
 
@@ -265,15 +265,15 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \begin{itemize}
     \item \textbf{Parametrización dinámica de la función de coste:} Mientras que el repositorio original emplea ponderaciones fijas codificadas internamente en el bucle principal, se ha desacoplado la función objetivo en el módulo \texttt{calcular\_total\_loss} mediante cinco hiperparámetros configurables ($\alpha, \beta, \gamma, \delta, \lambda$). Esto permite activar, combinar o anular selectivamente cada término de pérdida y evitar evaluaciones innecesarias cuando algún peso sea nulo.
-    
+
     \item \textbf{Integración y optimización de módulos desacoplados:} Se han añadido al flujo principal dos formulaciones matemáticas presentes en los archivos auxiliares del repositorio pero sin uso en su ejecución original:
     \begin{itemize}
         \item \textbf{Matrices de Gram:} Se ha incluido la función de pérdida de estilo por correlación espacial (\texttt{gram\_style\_loss} de \texttt{utils.py}) como alternativa a los estadísticos de activación por defecto \cite{gatys2015neural}. Además, al detectar que la implementación original reinstanciaba la red VGG-19 en cada iteración, lo que penalizaba el tiempo de cómputo, se ha reprogramado en \texttt{gram\_style\_loss\_rapida} precargando y congelando el extractor una única vez en memoria gráfica.
         \item \textbf{Regularización espacial del campo vectorial:} Se han conectado las funciones \texttt{GradEnergyLoss} (derivada de primer orden) y \texttt{BendingEnergyLoss} (curvatura de segundo orden) del módulo \texttt{networks/deform\_losses.py} para permitir suavizar el campo de desplazamientos $D(x, y)$ y prevenir estiramientos o pliegues irregulares entre píxeles vecinos.
     \end{itemize}
-    
+
     \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Probando el código original, detectamos que en ocasiones se asignaban tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa), dando resultados poco naturales a pesar de mantener la estructura original, ya que la Información Mutua evalúa únicamente dependencias estadísticas y es invariante frente a inversiones de contraste. Por ello se ha diseñado e incorporado una función de pérdida propia (\texttt{luminance\_loss}) que calcula la diferencia media absoluta ($L_1$) sobre el canal de luminancia perceptual \cite{itur1995bt601} entre $S_{\text{deformed}}$ y $C$ para preservar la distribución natural de luces y sombras.
-    
+
     \item \textbf{Seguimiento de la evolución y visualización del movimiento:} A diferencia del script original, que solo devuelve la imagen final, hemos añadido herramientas para ver qué ocurre durante el entrenamiento:
     \begin{itemize}
         \item \textbf{Registro de etapas intermedias:} Pasamos como parámetro al bucle principal una función observadora (\texttt{crear\_observador\_evolucion}) que guarda en memoria cómo va cambiando la pérdida en cada época y captura tanto la imagen como el campo de desplazamientos en varias etapas clave.
@@ -308,7 +308,7 @@ Estilo & WikiArt \cite{saleh2015large} & \texttt{n\_por\_categoria} imágenes en
 
 \noindent Evaluar el producto cartesiano de un número de imágenes con diferentes hiperparámetros en las funciones supondría un coste computacional muy elevado. Por ello, la experimentación se organiza en tres etapas secuenciales, de modo que cada una acota el espacio de búsqueda de la siguiente manera: primero se descartan valores inestables y se identifican los factores más influyentes, después se estudian las interacciones entre ellos y, por último, se realiza la experimentación buscada para entrar en comparativa sobre un grupo reducido ($6\times6$) de imágenes.
 
-\noindent En todas las etapas, antes de cada entrenamiento se fija la semilla (\texttt{seed=42}) con \texttt{set\_seed}, de forma que todas las variantes parten de los mismos pesos iniciales de la \texttt{UNet}. 
+\noindent En todas las etapas, antes de cada entrenamiento se fija la semilla (\texttt{seed=42}) con \texttt{set\_seed}, de forma que todas las variantes parten de los mismos pesos iniciales de la \texttt{UNet}.
 
 \subsubsection{Etapa 1: cribado inicial (\textit{One-at-a-Time})}
 
@@ -557,7 +557,7 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \noindent Como complemento a la evaluación sistemática sobre COCO y WikiArt, se aplicó la configuración final de la Etapa 3  a un conjunto reducido de $3\times5=15$ combinaciones seleccionadas manualmente: tres imágenes de contenido y cinco de estilo. Hemos añadido estos ejemplos, mostrados en la Figura~\ref{fig:cruces}, como una representación más comprimida de los resultados que la matriz completa de $6\times6$ del notebook, lo que permite cuidar la presentación visual de la memoria, y porque incluyen geometrías y técnicas gráficas distintas a las de las etapas anteriores.
 
-\newpage 
+\newpage
 
 \begin{figure}[h]
 \centering
@@ -577,7 +577,59 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \section{Manual de usuario}
 
-...
+\noindent El código del repositorio (\href{https://github.com/ivrugue/PixelShuffler}{ivrugue/PixelShuffler}) se ofrece en dos formatos: el cuaderno interactivo \texttt{notebook\_didactico.ipynb}, orientado a explorar el método paso a paso y reproducir los experimentos, y el script de consola \texttt{style\_transfer\_v2.py}, pensado para lanzar transferencias directas. Los detalles técnicos de instalación, estructura y configuración avanzada se recogen en el archivo \texttt{README.md}. En ambos casos se recomienda disponer de una GPU con soporte CUDA.
+
+\subsection{Uso del cuaderno didáctico (\texttt{notebook\_didactico.ipynb})}
+
+\noindent El cuaderno está diseñado para ejecutarse preferentemente en Google Colab, aunque también funciona en local (Jupyter o VS Code):
+
+\begin{enumerate}
+    \item \textbf{Apertura y puesta en marcha:} El archivo \texttt{notebook\_didactico.ipynb} puede abrirse directamente en Google Colab desde GitHub; basta con activar la aceleración por hardware (\textit{Entorno de ejecución} $\rightarrow$ \textit{Cambiar tipo de entorno de ejecución} $\rightarrow$ \textbf{GPU}) y lanzar la primera celda, que clona el proyecto e instala las dependencias. En un equipo local ya configurado, debe omitirse esa primera celda y comenzar directamente por las importaciones.
+    \item \textbf{Ejecución inicial:} Las celdas de definición deben ejecutarse en orden descendente la primera vez para inicializar la arquitectura, las funciones de pérdida y el bucle principal.
+    \item \textbf{Prueba con imágenes propias:} Para estilizar una pareja concreta, basta con actualizar las rutas de entrada en la celda de ejemplo (por defecto apunta a imágenes de \texttt{examples/}) y ejecutar la llamada de transferencia. El cuaderno muestra en pantalla la comparativa final junto con la evolución intermedia, el mapa de desplazamiento vectorial y la curva de convergencia.
+    \item \textbf{Reproducción del estudio experimental:} Las secciones finales permiten lanzar las tres etapas del \textit{benchmark} (guardando los registros CSV en Google Drive cuando se usa Colab, o en \texttt{resultados/} en local) y editar las listas de imágenes del caso de estudio para generar matrices personalizadas.
+\end{enumerate}
+
+\subsection{Uso por línea de comandos (\texttt{style\_transfer\_v2.py})}
+
+\noindent El script \texttt{style\_transfer\_v2.py} traslada a consola nuestras ampliaciones utilizando por defecto la configuración óptima validada en la Etapa~3 ($512\times512$~px, $1000$ épocas, matrices de Gram, regularización \texttt{grad} y consistencia de luminancia). Admite tanto parejas individuales como múltiples rutas simultáneas para generar automáticamente una matriz de cruces. Sus opciones principales son:
+
+\begin{itemize}
+    \item \texttt{--content} y \texttt{--style} (obligatorios): una o varias rutas a las imágenes de contenido y estilo.
+    \item \texttt{--size} y \texttt{--epochs}: resolución cuadrada de trabajo y número de iteraciones (por defecto \texttt{512} y \texttt{1000}).
+    \item \texttt{--output\_dir} y \texttt{--show}: carpeta de salida donde se guardan las imágenes generadas (junto con la matriz comparativa si hay varios cruces), o visualización directa en pantalla sin escritura en disco si se añade \texttt{--show}.
+    \item \textbf{Ajuste de pérdidas:} mediante argumentos opcionales como \texttt{--style\_mode}, \texttt{--reg\_mode} o los pesos de cada término (por ejemplo, \texttt{--lambda\_lum}) es posible personalizar la fuerza del estilo, la suavidad del campo o reproducir la base original.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\noindent \textbf{Ejemplos de ejecución:}
+
+\begin{itemize}
+    \item Ejecución estándar con la configuración por defecto (genera el archivo \texttt{plaza\_espana\_\_grito.jpg} en el directorio actual):
+{\small
+\begin{verbatim}
+python style_transfer_v2.py --content examples/plaza_espana.jpg \
+    --style examples/grito.jpg
+\end{verbatim}
+}
+    \item Prueba rápida a menor resolución y visualización directa en pantalla sin guardar en disco:
+{\small
+\begin{verbatim}
+python style_transfer_v2.py --content examples/leon.jpg \
+    --style examples/noche_estrellada.jpg --size 256 --epochs 500 --show
+\end{verbatim}
+}
+    \item Generación por lotes de una matriz de combinaciones en una carpeta dedicada:
+{\small
+\begin{verbatim}
+python style_transfer_v2.py \
+    --content examples/leon.jpg examples/catedral_san_basilio.jpg \
+    --style examples/grabado.jpg examples/comic.jpg \
+    --output_dir salidas_matriz/
+\end{verbatim}
+}
+\end{itemize}
 
 \section{Uso de IA en este trabajo}
 
