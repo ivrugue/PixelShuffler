@@ -577,16 +577,16 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \section{Manual de usuario}
 
-\noindent El código del repositorio (\href{https://github.com/ivrugue/PixelShuffler}{ivrugue/PixelShuffler}) se ofrece en dos formatos: el cuaderno interactivo \texttt{notebook\_didactico.ipynb}, orientado a explorar el método paso a paso y reproducir los experimentos, y el script de consola \texttt{style\_transfer\_v2.py}, pensado para lanzar transferencias directas. Los detalles técnicos de instalación, estructura y configuración avanzada se recogen en el archivo \texttt{README.md}. En ambos casos se recomienda disponer de una GPU con soporte CUDA.
+\noindent El código del repositorio se ofrece en dos formatos: el cuaderno interactivo \texttt{notebook\_didactico.ipynb}, orientado a explorar el método paso a paso y reproducir los experimentos, y el script de consola \texttt{style\_transfer\_v2.py}, pensado para lanzar transferencias directas. Los detalles técnicos de instalación, estructura y configuración avanzada se recogen en el archivo \texttt{README.md}. En ambos casos se recomienda disponer de una GPU con soporte CUDA.
 
 \subsection{Uso del cuaderno didáctico (\texttt{notebook\_didactico.ipynb})}
 
-\noindent El cuaderno está diseñado para ejecutarse preferentemente en Google Colab, aunque también funciona en local (Jupyter o VS Code):
+\noindent El cuaderno está diseñado para ejecutarse preferentemente en Google Colab, debido a la disponibilidad de GPU ofrecida por Google, aunque es posible ejecutar localmente, aunque se debe tener en cuenta la diferencia de rendimiento. La ejecución del cuaderno se realiza en los siguientes pasos:
 
 \begin{enumerate}
-    \item \textbf{Apertura y puesta en marcha:} El archivo \texttt{notebook\_didactico.ipynb} puede abrirse directamente en Google Colab desde GitHub; basta con activar la aceleración por hardware (\textit{Entorno de ejecución} $\rightarrow$ \textit{Cambiar tipo de entorno de ejecución} $\rightarrow$ \textbf{GPU}) y lanzar la primera celda, que clona el proyecto e instala las dependencias. En un equipo local ya configurado, debe omitirse esa primera celda y comenzar directamente por las importaciones.
+    \item \textbf{Apertura y puesta en marcha:} El archivo \texttt{notebook\_didactico.ipynb} puede abrirse directamente en Google Colab desde GitHub; basta con activar la aceleración por hardware y lanzar la primera celda, que clona el proyecto e instala las dependencias. En un equipo local ya configurado, debe omitirse esa primera celda y comenzar directamente por las importaciones.
     \item \textbf{Ejecución inicial:} Las celdas de definición deben ejecutarse en orden descendente la primera vez para inicializar la arquitectura, las funciones de pérdida y el bucle principal.
-    \item \textbf{Prueba con imágenes propias:} Para estilizar una pareja concreta, basta con actualizar las rutas de entrada en la celda de ejemplo (por defecto apunta a imágenes de \texttt{examples/}) y ejecutar la llamada de transferencia. El cuaderno muestra en pantalla la comparativa final junto con la evolución intermedia, el mapa de desplazamiento vectorial y la curva de convergencia.
+    \item \textbf{Prueba con imágenes propias:} Para estilizar una pareja concreta, basta con actualizar las rutas de entrada en la celda de ejemplo y ejecutar la llamada de transferencia. El cuaderno muestra en pantalla la comparativa final junto con la evolución intermedia, el mapa de desplazamiento vectorial y la curva de convergencia.
     \item \textbf{Reproducción del estudio experimental:} Las secciones finales permiten lanzar las tres etapas del \textit{benchmark} (guardando los registros CSV en Google Drive cuando se usa Colab, o en \texttt{resultados/} en local) y editar las listas de imágenes del caso de estudio para generar matrices personalizadas.
 \end{enumerate}
 
