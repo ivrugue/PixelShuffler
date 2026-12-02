@@ -3,6 +3,9 @@ import itertools
 import os
 import warnings
 
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+warnings.filterwarnings("ignore", category=UserWarning)
+
 import lpips
 import matplotlib.pyplot as plt
 import numpy as np
@@ -25,8 +28,6 @@ from utils import (
     tensor_to_numpy,
 )
 
-# Silencia el aviso repetitivo de MONAI Warp
-warnings.filterwarnings("ignore", message=".*Using PyTorch native grid_sample.*")
 
 # Configuración de semilla y dispositivo
 SEED = 42
@@ -118,7 +119,7 @@ def luminance_loss(img1, img2):
 
 
 loss_fn_MI = GlobalMutualInformationLoss()
-loss_fn_LPIPS = lpips.LPIPS(net="alex").to(device)
+loss_fn_lpips = lpips.LPIPS(net="alex", verbose=False).to(device)
 loss_fn_adain = compute_style_loss
 loss_fn_gram = gram_style_loss_rapida
 loss_fn_grad = GradEnergyLoss()
