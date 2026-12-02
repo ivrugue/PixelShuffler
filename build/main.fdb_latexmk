@@ -1,19 +1,19 @@
 # Fdb version 4
-["bibtex build/main"] 1796239832.8801 "build/main.aux" "build/main.bbl" "build/main" 1796239979.57696 0
+["bibtex build/main"] 1796243821.00445 "build/main.aux" "build/main.bbl" "build/main" 1796244287.95607 0
   "./referencias.bib" 1795432961.93302 6025 f9d216870a623e97d2d510db2ecef1cc ""
-  "build/main.aux" 1796239978.01157 11720 cdcdb3f77d1e645e098c9c129e9486c6 "pdflatex"
+  "build/main.aux" 1796244286.76762 11386 b2b5c305f45dcf17599249356ddeb415 "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bst/base/plain.bst" 1794307852.5145 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
   (generated)
   "build/main.bbl"
   "build/main.blg"
   (rewritten before read)
-["pdflatex"] 1796239975.10703 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796239979.5802 0
-  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796239978.01157 11720 cdcdb3f77d1e645e098c9c129e9486c6 "pdflatex"
-  "build/main.aux" 1796239978.01157 11720 cdcdb3f77d1e645e098c9c129e9486c6 "pdflatex"
-  "build/main.bbl" 1796239833.20447 4750 a24a2b5720e7f802519f0eb170c8e5b4 "bibtex build/main"
-  "build/main.out" 1796239978.01354 7238 11affaf06b5cbce0b3c9efed7cd942bc "pdflatex"
-  "build/main.toc" 1796239978.01354 3392 29231dca705170c27eb794a298c21da5 "pdflatex"
-  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796239969.58171 68881 4f772e9fafc170160958de338baeb4f6 ""
+["pdflatex"] 1796244283.74479 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796244287.95865 0
+  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796244286.76762 11386 b2b5c305f45dcf17599249356ddeb415 "pdflatex"
+  "build/main.aux" 1796244286.76762 11386 b2b5c305f45dcf17599249356ddeb415 "pdflatex"
+  "build/main.bbl" 1796243821.31262 4750 a24a2b5720e7f802519f0eb170c8e5b4 "bibtex build/main"
+  "build/main.out" 1796244286.77666 6575 65e0a67e46a0090159f055f470776da3 "pdflatex"
+  "build/main.toc" 1796244286.78442 3075 a47e03de8ca1f8c86c9d849faa8a3da7 "pdflatex"
+  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796244281.38655 68007 7422c2d013dd4d5a7162a18f22e992f5 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1794308033.58779 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1794308033.59082 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1794308033.59145 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
