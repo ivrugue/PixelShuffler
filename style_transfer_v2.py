@@ -148,7 +148,7 @@ def calcular_total_loss(
         total_loss += alpha_MI * img_loss_MI
 
     if beta_LPIPS > 0:
-        img_loss_LPIPS = loss_fn_LPIPS(moved_image, fixed_image).mean()
+        img_loss_LPIPS = loss_fn_lpips(moved_image, fixed_image).mean()
         total_loss += beta_LPIPS * w * img_loss_LPIPS
 
     if gamma_style > 0:
