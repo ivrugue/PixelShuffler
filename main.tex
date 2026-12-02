@@ -290,27 +290,28 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 \end{itemize}
 
 \section{Experimentación}
-\noindent Con el fin de comparar el comportamiento del método en diversos experimentos y comprobar el efecto de los distintos parámetros de nuestra función \texttt{style\_transfer}, hemos creado un apartado de \textit{benchmarking} formado por una primera parte que descarga y filtra datos de \textbf{COCO} y \textbf{WikiArt}, un motor de pruebas que ejecuta y registra cada entrenamiento y, sobre ellos, un procedimiento experimental en tres etapas secuenciales.
+\noindent Con el fin de comparar el comportamiento del método en diversos experimentos y comprobar el efecto de los distintos parámetros de nuestra implementación de \texttt{style\_transfer}, hemos creado un apartado de \textit{benchmarking} formado por una primera parte que descarga y filtra datos de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, un motor de pruebas que ejecuta y registra cada entrenamiento y, sobre ellos, un procedimiento experimental en tres etapas secuenciales.
 
 \subsection{Datos}
 
-\noindent Las imágenes del benchmark se obtienen mediante carga en \textit{streaming} y se guardan únicamente en el directorio \texttt{/content/datasets\_benchmark}, separado de las imágenes usadas en las pruebas individuales.
+\noindent Las imágenes del \textit{benchmark} se obtienen mediante carga en \textit{streaming} y se guardan en un directorio independiente (\texttt{/content/datasets\_benchmark} por defecto en Colab), separado de las imágenes usadas en las pruebas individuales (Tabla~\ref{tab:datos}).
 
 \begin{table}[h]
 \centering
-\begin{tabularx}{\textwidth}{|l|X|X|}
+\begin{tabularx}{\textwidth}{|l|l|X|}
 \hline
 \textbf{Rol} & \textbf{Origen} & \textbf{Subconjunto} \\
 \hline
 Contenido & COCO \cite{lin2014microsoft} & \texttt{n\_por\_categoria} imágenes (2 por defecto) en cada dominio: animales, urbano y deporte, filtradas por etiquetas de objeto (en animales y urbano se excluyen las fotografías con personas) \\
 \hline
-Estilo & WikiArt \cite{saleh2015large} & \texttt{n\_por\_categoria} imágenes en cada corriente: impresionismo, expresionismo y cubismo \\
+Estilo & WikiArt \cite{saleh2015large} & \texttt{n\_por\_categoria} imágenes en cada corriente: impresionismo, expresionismo y cubismo (excluyendo post-impresionismo y expresionismo abstracto) \\
 \hline
 \end{tabularx}
-\caption{Conjuntos de datos del benchmark.}
+\caption{Conjuntos de datos del \textit{benchmark}.}
+\label{tab:datos}
 \end{table}
 
-\noindent Con \texttt{n\_por\_categoria=2} se obtienen 6 imágenes de contenido y 6 obras de estilo. Las imágenes se convierten a RGB, se descartan las de menos de 64\,px de lado y se guardan como JPG. Para evitar el reemplazo de los datos por cada ejecución, se añade una semilla para poder reproducir ejecuciones previas. Nuestro muestreo es reproducible con \texttt{seed=42}.
+\noindent Con \texttt{n\_por\_categoria=2} se obtienen 6 imágenes de contenido y 6 obras de estilo. Las imágenes se convierten a RGB, se descartan las de menos de 64\,px de lado y se guardan como JPG. Si las imágenes ya existen en disco se reutilizan directamente para evitar descargas repetidas, y el muestreo aleatorio en \textit{streaming} es completamente reproducible fijando la semilla \texttt{seed=42}.
 
 \subsection{Procedimiento experimental en tres etapas}
 
