@@ -29,13 +29,11 @@
 \maketitle
 
 \begin{abstract}
- \noindent El resumen debe tener como máximo 250 palabras y ser un único párrafo. El resumen debe describir lo más fielmente posible el trabajo realizado (no el propuesto inicialmente, que podría ser distinto).
- En esta plantilla se presentan las indicaciones para realizar el trabajo de PID, al mismo tiempo que la estructura que debe tener la documentación a presentar.
+Este trabajo analiza, explica de forma didáctica y amplía experimentalmente \textit{PixelShuffler}, un método de transferencia de estilo basado en el reordenamiento espacial continuo de los píxeles de la imagen de estilo mediante una red \texttt{UNet} optimizada sin preentrenamiento previo para maximizar la Información Mutua con la imagen de contenido. Sobre la implementación original en Python, hemos desarrollado un cuaderno interactivo en Jupyter Notebook para inspeccionar paso a paso la evolución del entrenamiento y del campo de deformación, junto con el módulo \texttt{style\_transfer\_v2.py} y un entorno de experimentación reproducible sobre subconjuntos de COCO y WikiArt. Entre las aportaciones principales destacan la incorporación de una pérdida de consistencia de luminancia ($L_1$) para evitar inversiones de brillo, la optimización de las matrices de Gram, la integración de términos de regularización espacial (\texttt{grad} y \texttt{bending}) y un seguimiento detallado de la convergencia y los vectores de desplazamiento. Mediante un procedimiento experimental en tres etapas (cribado unifactorial, cruce factorial dirigido a $256\times256$ px y validación final de $6\times6$ cruces a $512\times512$ px y 1000 épocas), la configuración seleccionada ($\gamma_{\text{Gram}}=2{,}5$, $\lambda_{\text{Lum}}=5$ y $\delta_{\text{Grad}}=0{,}002$) reduce notablemente el error de luminancia y la energía de deformación manteniendo una alta fidelidad estructural (LPIPS medio de $0{,}2197$ y error de luminancia de $0{,}0530$ en la validación final), aunque presenta limitaciones al sintetizar texturas ausentes en la imagen original o trazos muy marcados.
 
 \hspace{1cm}
 
 \noindent \textbf{Palabras clave:}
-%(hasta cinco palabras que clasifiquen el trabajo)
 PixelShuffler, transferencia de estilo, traducción imagen a imagen, Información Mutua, deformación continua.
 \end{abstract}
 
@@ -614,8 +612,11 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \section{Uso de IA en este trabajo}
 
-...
+\noindent Durante el desarrollo de este proyecto se han empleado herramientas de inteligencia artificial generativa como apoyo puntual a la redacción, estructuración y revisión del código y de la documentación técnica en \LaTeX{}, así como para contrastar ideas de organización del experimento y depuración de errores.
 
+\vspace{0.3cm}
+
+\noindent Todas las decisiones técnicas, metodológicas y de diseño han sido tomadas y verificadas por los autores del trabajo: la selección y adaptación del código base de \textit{PixelShuffler}, la implementación y prueba de las funciones de pérdida (incluida la consistencia de luminancia y la optimización de matrices de Gram), la arquitectura modular del cuaderno y de \texttt{style\_transfer\_v2.py}, el diseño del \textit{benchmark} en tres etapas y la interpretación crítica de los resultados experimentales y cualitativos. Asimismo, todo el código, los parámetros y las afirmaciones incluidas en la memoria han sido revisados y validados directamente mediante ejecución real y contraste con las fuentes bibliográficas.
 \section{Conclusiones}
 
 ...
@@ -717,7 +718,9 @@ Fecha de la actividad
 02/12/2026 & 0,25 & Iván & Memoria: Revisión del manual de usuario\\\hline
 02/12/2026 & 0,25 & Iván & Memoria: Actualización de implementación\\\hline
 02/12/2026 & 0,5 & Iván & Memoria: Revisión de experimentación\\\hline
-& & & \\\hline
+02/12/2026 & 0,5 & Adrián & Memoria: Redacción resumen \\\hline
+02/12/2026 & 0,5 & Adrián & Memoria: Redacción uso de IA \\\hline
+02/12/2026 & 1,5 & Adrián & Notebook: Animación \\\hline
 & & & \\\hline
 & & & \\\hline
 \end{longtable}
