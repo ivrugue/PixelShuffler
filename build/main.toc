@@ -4,38 +4,38 @@
 \contentsline {subsection}{\numberline {2.1}Planteamiento del problema}{3}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Transformación espacial de la imagen}{3}{subsection.2.2}%
 \contentsline {subsubsection}{\numberline {2.2.1}Estimación del campo de deformación}{3}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}Remuestreo continuo y obtención de la imagen deformada}{5}{subsubsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.3}Criterio de optimización}{5}{subsection.2.3}%
-\contentsline {subsubsection}{\numberline {2.3.1}Fundamentos de teoría de la información}{5}{subsubsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {2.3.2}Formulación de las funciones de coste}{6}{subsubsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.4}Optimización iterativa}{6}{subsection.2.4}%
-\contentsline {section}{\numberline {3}Implementación}{7}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Entorno tecnológico}{7}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Arquitectura y modularización del proyecto}{7}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Flujo de ejecución}{8}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Aportaciones originales}{9}{subsection.3.4}%
-\contentsline {section}{\numberline {4}Experimentación}{10}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Datos}{10}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Métricas de comparación}{10}{subsection.4.2}%
-\contentsline {subsubsection}{\numberline {4.2.1}Distancia de Fréchet de Inception (FID)}{10}{subsubsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.3}Registro de resultados}{11}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{11}{subsection.4.4}%
-\contentsline {subsubsection}{\numberline {4.4.1}Etapa 1: cribado inicial (\textit {One-at-a-Time})}{11}{subsubsection.4.4.1}%
-\contentsline {subsubsection}{\numberline {4.4.2}Etapa 2: cruce factorial dirigido}{13}{subsubsection.4.4.2}%
-\contentsline {subsubsection}{\numberline {4.4.3}Etapa 3: escalabilidad y validación final}{14}{subsubsection.4.4.3}%
-\contentsline {subsection}{\numberline {4.5}Ejemplos cualitativos}{15}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Manual de usuario}{16}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Uso del cuaderno didáctico (\texttt {notebook\_didactico.ipynb})}{16}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Uso por línea de comandos e importación en Python}{17}{subsection.5.2}%
-\contentsline {section}{\numberline {6}Uso de IA en este trabajo}{17}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Herramientas empleadas}{17}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Objetivo y alcance por archivos y apartados}{17}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Verificación de las respuestas y errores corregidos}{18}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Datos, permisos y material generado o modificado}{18}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Trazabilidad}{19}{subsection.6.5}%
-\contentsline {section}{\numberline {7}Conclusiones}{19}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Síntesis de resultados}{19}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Lecciones aprendidas}{20}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Propuestas de mejora y trabajo futuro}{20}{subsection.7.3}%
-\contentsline {section}{\numberline {8}Autoevaluación}{21}{section.8}%
-\contentsline {section}{\numberline {9}Tabla de tiempos}{21}{section.9}%
+\contentsline {subsubsection}{\numberline {2.2.2}Remuestreo continuo y obtención de la imagen deformada}{6}{subsubsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}Criterio de optimización}{6}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Fundamentos de teoría de la información}{6}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Formulación de las funciones de coste}{7}{subsubsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.4}Optimización iterativa}{8}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Implementación}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Entorno tecnológico}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Arquitectura y modularización del proyecto}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Flujo de ejecución}{10}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Aportaciones originales}{10}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Experimentación}{11}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Datos}{11}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Métricas de comparación}{12}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Distancia de Fréchet de Inception (FID)}{12}{subsubsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.3}Registro de resultados}{13}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{13}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Etapa 1: cribado inicial (\textit {One-at-a-Time})}{13}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Etapa 2: cruce factorial dirigido}{14}{subsubsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.3}Etapa 3: escalabilidad y validación final}{16}{subsubsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.5}Ejemplos cualitativos}{16}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Manual de usuario}{18}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Uso del cuaderno didáctico (\texttt {notebook\_didactico.ipynb})}{19}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Uso por línea de comandos e importación en Python}{19}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Uso de IA en este trabajo}{19}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Herramientas empleadas}{20}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Objetivo y alcance por archivos y apartados}{20}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Verificación de las respuestas y errores corregidos}{20}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Datos, permisos y material generado o modificado}{21}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Trazabilidad}{21}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Conclusiones}{21}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Síntesis de resultados}{21}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Lecciones aprendidas}{22}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Propuestas de mejora y trabajo futuro}{22}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Autoevaluación}{23}{section.8}%
+\contentsline {section}{\numberline {9}Tabla de tiempos}{23}{section.9}%
