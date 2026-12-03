@@ -40,6 +40,11 @@ Leon~A. Gatys, Alexander~S. Ecker, and Matthias Bethge.
 \newblock A neural algorithm of artistic style.
 \newblock {\em arXiv preprint arXiv:1508.06576}, 2015.
 
+\bibitem{geminiteam2023gemini}
+{Gemini Team, Google}.
+\newblock Gemini: A family of highly capable multimodal models.
+\newblock {\em arXiv preprint arXiv:2312.11805}, 2023.
+
 \bibitem{heusel2017gans}
 Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter.
 \newblock {GANs} trained by a two time-scale update rule converge to a local nash equilibrium.

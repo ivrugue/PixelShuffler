@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: plain.bst
 Database file #1: referencias.bib
-You've used 30 entries,
+You've used 31 entries,
             2118 wiz_defined-function locations,
-            664 strings with 9474 characters,
-and the built_in function-call counts, 12158 in all, are:
-= -- 1235
-> -- 492
+            669 strings with 9602 characters,
+and the built_in function-call counts, 12362 in all, are:
+= -- 1255
+> -- 499
 < -- 20
-+ -- 197
-- -- 164
-* -- 749
-:= -- 1832
-add.period$ -- 95
-call.type$ -- 30
-change.case$ -- 168
++ -- 200
+- -- 166
+* -- 757
+:= -- 1871
+add.period$ -- 98
+call.type$ -- 31
+change.case$ -- 172
 chr.to.int$ -- 0
-cite$ -- 30
-duplicate$ -- 531
-empty$ -- 1001
-format.name$ -- 164
-if$ -- 2702
+cite$ -- 31
+duplicate$ -- 541
+empty$ -- 1018
+format.name$ -- 166
+if$ -- 2743
 int.to.chr$ -- 0
-int.to.str$ -- 30
-missing$ -- 28
-newline$ -- 153
-num.names$ -- 60
-pop$ -- 218
+int.to.str$ -- 31
+missing$ -- 29
+newline$ -- 158
+num.names$ -- 62
+pop$ -- 222
 preamble$ -- 1
-purify$ -- 138
+purify$ -- 141
 quote$ -- 0
-skip$ -- 445
+skip$ -- 452
 stack$ -- 0
-substring$ -- 846
-swap$ -- 208
+substring$ -- 851
+swap$ -- 209
 text.length$ -- 20
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 118
+type$ -- 122
 warning$ -- 0
-while$ -- 118
-width$ -- 32
-write$ -- 333
+while$ -- 120
+width$ -- 33
+write$ -- 343
