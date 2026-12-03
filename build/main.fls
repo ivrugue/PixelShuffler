@@ -217,14 +217,24 @@ INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt10.tfm
 OUTPUT C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.toc
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbx12.tfm
+INPUT ./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png
+INPUT ./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png
+INPUT ./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png
+INPUT ./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png
+INPUT ./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/rm-lmbx10.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/rm-lmbx7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/rm-lmbx5.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmr5.tfm
+INPUT ./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png
+INPUT ./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png
+INPUT ./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png
+INPUT ./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png
+INPUT ./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri7.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri7.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtk10.tfm
 INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd

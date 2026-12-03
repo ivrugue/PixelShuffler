@@ -81,6 +81,13 @@ PixelShuffler, transferencia de estilo, traducción imagen a imagen, Informació
 D = \mathcal{N}_\theta(C, S)
 \]
 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png}\caption{Diagrama de flujo para mostrar el funcionamiento de la red neuronal}
+    \label{fig:cruces}
+\end{figure}
+
+
 \begin{definicion}
 Definimos una transformación espacial $\mathbf{d}$ como una función continua de dos variables sobre el dominio de coordenadas $\Omega \subset \mathbb{R}^2$:
 
@@ -112,6 +119,8 @@ D : \Omega &\longrightarrow \mathbb{R}^2 \\
 
 \noindent En el caso práctico, $D$ vendrá dado por un tensor $M_D \in \mathbb{R}^{H \times W \times 2}$, donde el canal 1 almacenará los desplazamientos horizontales $\Delta x$ y el canal 2 contendrá los desplazamientos verticales $\Delta y$ \cite{zamzam2025pixelshuffler}.
 
+\newpage 
+
 \subsubsection{Remuestreo continuo y obtención de la imagen deformada}
 
 \noindent Una vez estimado el campo vectorial de desplazamientos $D$, se obtiene la imagen transformada $S_{\text{deformed}}$ evaluando la imagen de estilo original en las coordenadas desplazadas \cite{zamzam2025pixelshuffler}:
@@ -119,6 +128,14 @@ D : \Omega &\longrightarrow \mathbb{R}^2 \\
 \[
 S_{\text{deformed}}(x, y) = S\big(x + \Delta x, \, y + \Delta y\big)
 \]
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png}
+    \caption{Linea temporal}
+    \label{fig:cruces}
+\end{figure}
+
 
 \noindent Dado que los desplazamientos $(\Delta x, \Delta y)$ toman valores reales continuos y no necesariamente enteros, las coordenadas destino suelen recaer en posiciones intermedias entre píxeles. Para evaluar estas coordenadas continuas sobre la rejilla discreta de la imagen, se aplica interpolación bilineal a partir de los cuatro píxeles vecinos más cercanos, replicando los valores del borde si algún desplazamiento sale del dominio $\Omega$. Esta operación resulta suave y diferenciable, lo que permite que los gradientes fluyan durante el entrenamiento para actualizar los pesos de la red.
 
@@ -786,6 +803,7 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 03/12/2026 & 0,5 & Luis & Memoria: Redacción de conclusiones \\\hline
 03/12/2026 & 0,5 & Iván & Memoria: Revisión de conclusiones \\\hline
 03/12/2026 & 0,25 & Luis & Inicio de presentación \\\hline
+03/12/2026 & 1,5 & Adrián & Memoria: Inserción de nuevos gráficos \\\hline
 03/12/2026 & 0,5 & Iván & Seguimiento 3: Redacción del documento\\\hline
 03/12/2026 & 0,5 & Adrián & Seguimiento 3: Redacción del documento\\\hline
 03/12/2026 & 0,5 & Luis & Seguimiento 3: Redacción del documento\\\hline
