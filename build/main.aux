@@ -47,6 +47,8 @@
 \citation{zhang2018unreasonable}
 \citation{huang2017arbitrary}
 \citation{gatys2015neural}
+\citation{balakrishnan2019voxelmorph}
+\citation{bookstein1989principal}
 \citation{itur1995bt601}
 \citation{zamzam2025pixelshuffler}
 \citation{zamzam2025pixelshuffler}
@@ -54,6 +56,9 @@
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {2.3.2}Formulación de las funciones de coste}{5}{subsubsection.2.3.2}\protected@file@percent }
 \citation{zamzam2025pixelshuffler}
 \citation{zamzam2025repo}
+\citation{kluyver2016jupyter}
+\citation{bisong2019google}
+\citation{nickolls2008scalable}
 \citation{paszke2019pytorch}
 \citation{kingma2015adam}
 \citation{simonyan2015very}
@@ -62,6 +67,10 @@
 \citation{ronneberger2015unet}
 \citation{zhang2018unreasonable}
 \citation{krizhevsky2012imagenet}
+\citation{szegedy2016rethinking}
+\citation{heusel2017gans}
+\citation{seitzer2020pytorchfid}
+\citation{lhoest2021datasets}
 \citation{lin2014microsoft}
 \citation{saleh2015large}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Optimización iterativa}{6}{subsection.2.4}\protected@file@percent }
@@ -72,12 +81,28 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Arquitectura y modularización del proyecto}{7}{subsection.3.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Flujo de ejecución}{7}{subsection.3.3}\protected@file@percent }
 \citation{gatys2015neural}
+\citation{balakrishnan2019voxelmorph}
+\citation{bookstein1989principal}
 \citation{itur1995bt601}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Aportaciones originales}{8}{subsection.3.4}\protected@file@percent }
+\citation{lhoest2021datasets}
 \citation{lin2014microsoft}
 \citation{saleh2015large}
+\citation{heusel2017gans}
 \citation{lin2014microsoft}
 \citation{saleh2015large}
+\citation{lhoest2021datasets}
+\citation{lin2014microsoft}
+\citation{saleh2015large}
+\citation{krizhevsky2012imagenet}
+\citation{zhang2018unreasonable}
+\citation{viola1997alignment}
+\citation{cardoso2022monai}
+\citation{itur1995bt601}
+\citation{balakrishnan2019voxelmorph}
+\citation{bookstein1989principal}
+\citation{szegedy2016rethinking}
+\citation{heusel2017gans}
 \citation{heusel2017gans}
 \citation{szegedy2016rethinking}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Experimentación}{9}{section.4}\protected@file@percent }
@@ -85,61 +110,100 @@
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Conjuntos de datos del \textit  {benchmark}.}}{9}{table.1}\protected@file@percent }
 \newlabel{tab:datos}{{1}{9}{Conjuntos de datos del \textit {benchmark}}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Métricas de comparación}{9}{subsection.4.2}\protected@file@percent }
+\citation{montgomery2017design}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Métricas registradas en cada ejecución.}}{10}{table.2}\protected@file@percent }
 \newlabel{tab:metricas}{{2}{10}{Métricas registradas en cada ejecución}{table.2}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}Distancia de Fréchet de Inception (FID)}{10}{subsubsection.4.2.1}\protected@file@percent }
 \newlabel{sec:fid}{{4.2.1}{10}{Distancia de Fréchet de Inception (FID)}{subsubsection.4.2.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Registro de resultados}{10}{subsection.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{11}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{10}{subsection.4.4}\protected@file@percent }
+\citation{zamzam2025pixelshuffler}
+\citation{huang2017arbitrary}
+\citation{gatys2015neural}
+\citation{huang2017arbitrary}
+\citation{itur1995bt601}
+\citation{montgomery2017design}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.1}Etapa 1: cribado inicial (\textit  {One-at-a-Time})}{11}{subsubsection.4.4.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Configuraciones de la Etapa 1. Cada una modifica un solo factor respecto a la base.}}{11}{table.3}\protected@file@percent }
 \newlabel{tab:etapa1_cfg}{{3}{11}{Configuraciones de la Etapa 1. Cada una modifica un solo factor respecto a la base}{table.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Etapa 1 (\textit  {One-at-a-Time}, $256\times 256$ px, 500 épocas salvo en el factor de convergencia): media sobre las 6 parejas. Las desviaciones típicas y tiempos se conservan en \texttt  {resultados\_etapa1.csv}.}}{12}{table.4}\protected@file@percent }
 \newlabel{tab:etapa1}{{4}{12}{Etapa 1 (\textit {One-at-a-Time}, $256\times 256$ px, 500 épocas salvo en el factor de convergencia): media sobre las 6 parejas. Las desviaciones típicas y tiempos se conservan en \texttt {resultados\_etapa1.csv}}{table.4}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.2}Etapa 2: cruce factorial dirigido}{12}{subsubsection.4.4.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Rejilla de la Etapa 2.}}{12}{table.5}\protected@file@percent }
-\newlabel{tab:etapa2_cfg}{{5}{12}{Rejilla de la Etapa 2}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Rejilla factorial de hiperparámetros evaluada en la Etapa 2.}}{12}{table.5}\protected@file@percent }
+\newlabel{tab:etapa2_cfg}{{5}{12}{Rejilla factorial de hiperparámetros evaluada en la Etapa 2}{table.5}{}}
+\citation{zamzam2025pixelshuffler}
+\citation{lin2014microsoft}
+\citation{saleh2015large}
+\citation{zamzam2025pixelshuffler}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Etapa 2 (cruce factorial dirigido, $256\times 256$ px, 500 épocas, \texttt  {gram} + \texttt  {grad}): media sobre las 6 parejas. El nivel codifica $\gamma _{\text  {Estilo}}$, $\lambda _{\text  {Lum}}$ y $\delta _{\text  {Reg}}$.}}{13}{table.6}\protected@file@percent }
 \newlabel{tab:etapa2}{{6}{13}{Etapa 2 (cruce factorial dirigido, $256\times 256$ px, 500 épocas, \texttt {gram} + \texttt {grad}): media sobre las 6 parejas. El nivel codifica $\gamma _{\text {Estilo}}$, $\lambda _{\text {Lum}}$ y $\delta _{\text {Reg}}$}{table.6}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.3}Etapa 3: escalabilidad y validación final}{13}{subsubsection.4.4.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Etapa 3 (\texttt  {validacion\_512}, $512\times 512$ px, 1000 épocas): media $\pm $ desviación típica sobre las 36 parejas. El FID es un único valor para todo el lote (36 imágenes generadas frente a 6 obras de estilo).}}{14}{table.7}\protected@file@percent }
-\newlabel{tab:etapa3}{{7}{14}{Etapa 3 (\texttt {validacion\_512}, $512\times 512$ px, 1000 épocas): media $\pm $ desviación típica sobre las 36 parejas. El FID es un único valor para todo el lote (36 imágenes generadas frente a 6 obras de estilo)}{table.7}{}}
+\citation{chong2020effectively}
+\citation{zamzam2025pixelshuffler}
+\citation{chung2024style}
+\citation{lin2014microsoft}
+\citation{saleh2015large}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Etapa 3 (validación final, $512\times 512$ px, 1000 épocas): media $\pm $ desviación típica sobre las 36 parejas. El FID es un único valor para todo el lote (36 imágenes generadas frente a 6 obras de estilo).}}{14}{table.7}\protected@file@percent }
+\newlabel{tab:etapa3}{{7}{14}{Etapa 3 (validación final, $512\times 512$ px, 1000 épocas): media $\pm $ desviación típica sobre las 36 parejas. El FID es un único valor para todo el lote (36 imágenes generadas frente a 6 obras de estilo)}{table.7}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Evolución de las métricas medias desde la configuración base hasta la configuración final. Las filas E1 y E2 usan $256\times 256$ px y 500 épocas; la fila E3 usa $512\times 512$ px y 1000 épocas, por lo que solo es comparable de forma orientativa.}}{14}{table.8}\protected@file@percent }
 \newlabel{tab:comparativa}{{8}{14}{Evolución de las métricas medias desde la configuración base hasta la configuración final. Las filas E1 y E2 usan $256\times 256$ px y 500 épocas; la fila E3 usa $512\times 512$ px y 1000 épocas, por lo que solo es comparable de forma orientativa}{table.8}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Ejemplos cualitativos}{14}{subsection.4.5}\protected@file@percent }
+\citation{nickolls2008scalable}
+\citation{bisong2019google}
+\citation{kluyver2016jupyter}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Resultados de la configuración final sobre $3\times 5$ combinaciones. La fila superior muestra las cinco imágenes de estilo y la columna izquierda las tres imágenes de contenido; el bloque interior contiene los $15$ resultados.}}{15}{figure.1}\protected@file@percent }
 \newlabel{fig:cruces}{{1}{15}{Resultados de la configuración final sobre $3\times 5$ combinaciones. La fila superior muestra las cinco imágenes de estilo y la columna izquierda las tres imágenes de contenido; el bloque interior contiene los $15$ resultados}{figure.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Manual de usuario}{15}{section.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Uso del cuaderno didáctico (\texttt  {notebook\_didactico.ipynb})}{15}{subsection.5.1}\protected@file@percent }
-\gdef \LT@i {\LT@entry 
-    {1}{105.71709pt}\LT@entry 
-    {1}{62.67737pt}\LT@entry 
-    {1}{51.31662pt}\LT@entry 
-    {1}{234.33331pt}}
+\citation{gatys2015neural}
+\citation{balakrishnan2019voxelmorph}
+\citation{itur1995bt601}
+\citation{zamzam2025pixelshuffler}
+\citation{zamzam2025repo}
+\citation{itur1995bt601}
+\citation{gatys2015neural}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Uso por línea de comandos e importación en Python}{16}{subsection.5.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {6}Uso de IA en este trabajo}{16}{section.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Conclusiones}{16}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8}Autoevaluación}{16}{section.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9}Tabla de tiempos}{16}{section.9}\protected@file@percent }
+\gdef \LT@i {\LT@entry 
+    {1}{119.06316pt}\LT@entry 
+    {1}{70.07323pt}\LT@entry 
+    {1}{57.92102pt}\LT@entry 
+    {1}{208.72687pt}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Autoevaluación}{17}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Tabla de tiempos}{17}{section.9}\protected@file@percent }
 \bibstyle{plain}
 \bibdata{referencias}
-\bibcite{cardoso2022monai}{1}
-\bibcite{chung2024style}{2}
-\bibcite{deng2009imagenet}{3}
-\bibcite{gatys2015neural}{4}
-\bibcite{huang2017arbitrary}{5}
-\bibcite{itur1995bt601}{6}
-\bibcite{kingma2015adam}{7}
-\bibcite{krizhevsky2012imagenet}{8}
-\bibcite{lin2014microsoft}{9}
-\bibcite{paszke2019pytorch}{10}
-\bibcite{ronneberger2015unet}{11}
-\bibcite{saleh2015large}{12}
-\bibcite{shannon1948mathematical}{13}
-\bibcite{simonyan2015very}{14}
-\bibcite{viola1997alignment}{15}
-\bibcite{zamzam2025pixelshuffler}{16}
-\bibcite{zamzam2025repo}{17}
-\bibcite{zhang2018unreasonable}{18}
-\bibcite{zhu2017unpaired}{19}
-\gdef \@abspage@last{19}
+\bibcite{balakrishnan2019voxelmorph}{1}
+\bibcite{bisong2019google}{2}
+\bibcite{bookstein1989principal}{3}
+\bibcite{cardoso2022monai}{4}
+\bibcite{chong2020effectively}{5}
+\bibcite{chung2024style}{6}
+\bibcite{deng2009imagenet}{7}
+\bibcite{gatys2015neural}{8}
+\bibcite{heusel2017gans}{9}
+\bibcite{huang2017arbitrary}{10}
+\bibcite{itur1995bt601}{11}
+\bibcite{kingma2015adam}{12}
+\bibcite{kluyver2016jupyter}{13}
+\bibcite{krizhevsky2012imagenet}{14}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}}{19}{table.9}\protected@file@percent }
+\newlabel{tab:tiempos}{{9}{19}{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto}{table.9}{}}
+\bibcite{lhoest2021datasets}{15}
+\bibcite{lin2014microsoft}{16}
+\bibcite{montgomery2017design}{17}
+\bibcite{nickolls2008scalable}{18}
+\bibcite{paszke2019pytorch}{19}
+\bibcite{ronneberger2015unet}{20}
+\bibcite{saleh2015large}{21}
+\bibcite{seitzer2020pytorchfid}{22}
+\bibcite{shannon1948mathematical}{23}
+\bibcite{simonyan2015very}{24}
+\bibcite{szegedy2016rethinking}{25}
+\bibcite{viola1997alignment}{26}
+\bibcite{zamzam2025pixelshuffler}{27}
+\bibcite{zamzam2025repo}{28}
+\bibcite{zhang2018unreasonable}{29}
+\bibcite{zhu2017unpaired}{30}
+\gdef \@abspage@last{20}

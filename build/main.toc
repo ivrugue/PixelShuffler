@@ -19,7 +19,7 @@
 \contentsline {subsection}{\numberline {4.2}Métricas de comparación}{9}{subsection.4.2}%
 \contentsline {subsubsection}{\numberline {4.2.1}Distancia de Fréchet de Inception (FID)}{10}{subsubsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.3}Registro de resultados}{10}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{11}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{10}{subsection.4.4}%
 \contentsline {subsubsection}{\numberline {4.4.1}Etapa 1: cribado inicial (\textit {One-at-a-Time})}{11}{subsubsection.4.4.1}%
 \contentsline {subsubsection}{\numberline {4.4.2}Etapa 2: cruce factorial dirigido}{12}{subsubsection.4.4.2}%
 \contentsline {subsubsection}{\numberline {4.4.3}Etapa 3: escalabilidad y validación final}{13}{subsubsection.4.4.3}%
@@ -29,5 +29,5 @@
 \contentsline {subsection}{\numberline {5.2}Uso por línea de comandos e importación en Python}{16}{subsection.5.2}%
 \contentsline {section}{\numberline {6}Uso de IA en este trabajo}{16}{section.6}%
 \contentsline {section}{\numberline {7}Conclusiones}{16}{section.7}%
-\contentsline {section}{\numberline {8}Autoevaluación}{16}{section.8}%
-\contentsline {section}{\numberline {9}Tabla de tiempos}{16}{section.9}%
+\contentsline {section}{\numberline {8}Autoevaluación}{17}{section.8}%
+\contentsline {section}{\numberline {9}Tabla de tiempos}{17}{section.9}%

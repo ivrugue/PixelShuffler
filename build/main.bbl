@@ -1,9 +1,29 @@
 \begin{thebibliography}{10}
 
+\bibitem{balakrishnan2019voxelmorph}
+Guha Balakrishnan, Amy Zhao, Mert~R. Sabuncu, John Guttag, and Adrian~V. Dalca.
+\newblock {VoxelMorph}: A learning framework for deformable medical image registration.
+\newblock {\em IEEE Transactions on Medical Imaging}, 38(8):1788--1800, 2019.
+
+\bibitem{bisong2019google}
+Ekaba Bisong.
+\newblock Google colaboratory.
+\newblock In {\em Building Machine Learning and Deep Learning Models on Google Cloud Platform: A Comprehensive Guide for Beginners}, pages 59--64. Apress, 2019.
+
+\bibitem{bookstein1989principal}
+Fred~L. Bookstein.
+\newblock Principal warps: Thin-plate splines and the decomposition of deformations.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence}, 11(6):567--585, 1989.
+
 \bibitem{cardoso2022monai}
 M.~Jorge Cardoso et~al.
 \newblock Monai: An open-source framework for deep learning in healthcare.
 \newblock {\em arXiv preprint arXiv:2211.02701}, 2022.
+
+\bibitem{chong2020effectively}
+Min~Jin Chong and David Forsyth.
+\newblock Effectively unbiased {FID} and inception score and where to find them.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 6070--6079, 2020.
 
 \bibitem{chung2024style}
 Jiwoo Chung, Sangeek Hyun, and Jae-Pil Heo.
@@ -20,6 +40,11 @@ Leon~A. Gatys, Alexander~S. Ecker, and Matthias Bethge.
 \newblock A neural algorithm of artistic style.
 \newblock {\em arXiv preprint arXiv:1508.06576}, 2015.
 
+\bibitem{heusel2017gans}
+Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter.
+\newblock {GANs} trained by a two time-scale update rule converge to a local nash equilibrium.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}, volume~30, pages 6626--6637, 2017.
+
 \bibitem{huang2017arbitrary}
 Xun Huang and Serge Belongie.
 \newblock Arbitrary style transfer in real-time with adaptive instance normalization.
@@ -35,15 +60,35 @@ Diederik~P. Kingma and Jimmy Ba.
 \newblock Adam: A method for stochastic optimization.
 \newblock In {\em International Conference on Learning Representations (ICLR)}, 2015.
 
+\bibitem{kluyver2016jupyter}
+Thomas Kluyver et~al.
+\newblock Jupyter notebooks -- a publishing format for reproducible computational workflows.
+\newblock In {\em Positioning and Power in Academic Publishing: Players, Agents and Agendas}, pages 87--90. IOS Press, 2016.
+
 \bibitem{krizhevsky2012imagenet}
 Alex Krizhevsky, Ilya Sutskever, and Geoffrey~E. Hinton.
 \newblock Imagenet classification with deep convolutional neural networks.
 \newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}, volume~25, pages 1097--1105, 2012.
 
+\bibitem{lhoest2021datasets}
+Quentin Lhoest et~al.
+\newblock Datasets: A community library for natural language processing.
+\newblock In {\em Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing: System Demonstrations}, pages 175--184, 2021.
+
 \bibitem{lin2014microsoft}
 Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Doll{\'a}r, and C.~Lawrence Zitnick.
 \newblock Microsoft coco: Common objects in context.
 \newblock In {\em European Conference on Computer Vision (ECCV)}, pages 740--755. Springer, 2014.
+
+\bibitem{montgomery2017design}
+Douglas~C. Montgomery.
+\newblock {\em Design and Analysis of Experiments}.
+\newblock John Wiley \& Sons, 9th edition, 2017.
+
+\bibitem{nickolls2008scalable}
+John Nickolls, Ian Buck, Michael Garland, and Kevin Skadron.
+\newblock Scalable parallel programming with {CUDA}.
+\newblock {\em ACM Queue}, 6(2):40--53, 2008.
 
 \bibitem{paszke2019pytorch}
 Adam Paszke et~al.
@@ -60,6 +105,11 @@ Babak Saleh and Ahmed Elgammal.
 \newblock Large-scale classification of fine-art paintings: Learning the right metric on the right feature.
 \newblock {\em arXiv preprint arXiv:1505.00855}, 2015.
 
+\bibitem{seitzer2020pytorchfid}
+Maximilian Seitzer.
+\newblock {pytorch-fid: FID Score for PyTorch}.
+\newblock \url{https://github.com/mseitzer/pytorch-fid}, 2020.
+
 \bibitem{shannon1948mathematical}
 Claude~E. Shannon.
 \newblock A mathematical theory of communication.
@@ -69,6 +119,11 @@ Claude~E. Shannon.
 Karen Simonyan and Andrew Zisserman.
 \newblock Very deep convolutional networks for large-scale image recognition.
 \newblock In {\em International Conference on Learning Representations (ICLR)}, 2015.
+
+\bibitem{szegedy2016rethinking}
+Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jon Shlens, and Zbigniew Wojna.
+\newblock Rethinking the inception architecture for computer vision.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 2818--2826, 2016.
 
 \bibitem{viola1997alignment}
 Paul Viola and William~M. Wells~III.

@@ -1,14 +1,13 @@
 \documentclass[a4paper]{article}
 
 %% Language and font encodings
-\usepackage[spanish]{babel}
+\usepackage[spanish,es-tabla]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{longtable}
 \usepackage[table]{xcolor}
 \usepackage{tabularx}
-
 
 %% Sets page size and margins
 \usepackage[a4paper,top=3cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=2cm]{geometry}
@@ -29,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-Este trabajo analiza, explica de forma didáctica y amplía experimentalmente \textit{PixelShuffler}, un método de transferencia de estilo basado en el reordenamiento espacial continuo de los píxeles de la imagen de estilo mediante una red \texttt{UNet} optimizada sin preentrenamiento previo para maximizar la Información Mutua con la imagen de contenido. Sobre la implementación original en Python, hemos desarrollado un cuaderno interactivo en Jupyter Notebook para inspeccionar paso a paso la evolución del entrenamiento y del campo de deformación, junto con el módulo \texttt{style\_transfer\_v2.py} y un entorno de experimentación reproducible sobre subconjuntos de COCO y WikiArt. Entre las aportaciones principales destacan la incorporación de una pérdida de consistencia de luminancia ($L_1$) para evitar inversiones de brillo, la optimización de las matrices de Gram, la integración de términos de regularización espacial (\texttt{grad} y \texttt{bending}) y un seguimiento detallado de la convergencia y los vectores de desplazamiento. Mediante un procedimiento experimental en tres etapas (cribado unifactorial, cruce factorial dirigido a $256\times256$ px y validación final de $6\times6$ cruces a $512\times512$ px y 1000 épocas), la configuración seleccionada ($\gamma_{\text{Gram}}=2{,}5$, $\lambda_{\text{Lum}}=5$ y $\delta_{\text{Grad}}=0{,}002$) reduce notablemente el error de luminancia y la energía de deformación manteniendo una alta fidelidad estructural (LPIPS medio de $0{,}2197$ y error de luminancia de $0{,}0530$ en la validación final), aunque presenta limitaciones al sintetizar texturas ausentes en la imagen original o trazos muy marcados.
+Este trabajo analiza, explica de forma didáctica y amplía experimentalmente \textit{PixelShuffler}, un método de transferencia de estilo basado en el reordenamiento espacial continuo de los píxeles de la imagen de estilo mediante una red U-Net optimizada sin preentrenamiento para maximizar la Información Mutua con la imagen de contenido. Sobre la implementación original en Python, hemos desarrollado un cuaderno interactivo en Jupyter Notebook para inspeccionar paso a paso la evolución del entrenamiento y del campo de deformación, junto con un script ampliado de línea de comandos y un entorno de experimentación reproducible sobre subconjuntos de COCO y WikiArt. Entre las aportaciones principales destacan la incorporación de una pérdida de consistencia de luminancia ($L_1$) para evitar inversiones de brillo, la integración y aceleración de la pérdida de estilo mediante matrices de Gram, la incorporación de términos de regularización espacial de primer y segundo orden y un seguimiento detallado de la convergencia y los vectores de desplazamiento. Mediante un procedimiento experimental en tres etapas (cribado unifactorial, cruce factorial dirigido y validación final sobre $36$ combinaciones a $512\times512$ px), la configuración óptima seleccionada reduce notablemente el error de brillo y la energía de deformación manteniendo una alta fidelidad estructural (LPIPS medio de $0{,}2197$ y error de luminancia de $0{,}0530$). No obstante, al reordenar los píxeles mediante interpolación continua en lugar de generarlos desde cero, tiende a suavizar los trazos muy marcados y a producir acabados cercanos a una recoloración en zonas uniformes.
 
 \hspace{1cm}
 
@@ -170,7 +169,7 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 \begin{itemize}
     \item $\mathcal{L}_{\text{LPIPS}}$ mide la distancia perceptual estructural entre $C$ y $S_{\text{deformed}}$ comparando las activaciones internas de una red preentrenada en cada posición de la imagen, evitando distorsiones geométricas graves \cite{zhang2018unreasonable}.
     \item $\mathcal{L}_{\text{Estilo}}$ evalúa la similitud cromática y textural respecto a $S$ a partir de los mapas de características $F \in \mathbb{R}^{N_c \times M}$ (con $N_c$ canales y $M = H \cdot W$ posiciones espaciales) extraídos por una red preentrenada, bien mediante sus estadísticos globales de activación (medias y desviaciones típicas) \cite{huang2017arbitrary}, o bien mediante matrices de correlación de Gram ($G = F \cdot F^T$) \cite{gatys2015neural}.
-    \item $\mathcal{L}_{\text{Reg}}$ penaliza sobre el campo $D$ las variaciones espaciales bruscas de primer orden (que evita estiramientos o compresiones excesivas entre píxeles vecinos) o las curvaturas pronunciadas de segundo orden (que evita pliegues o dobleces irregulares), garantizando desplazamientos suaves y continuos.
+    \item $\mathcal{L}_{\text{Reg}}$ penaliza sobre el campo $D$ las variaciones espaciales bruscas de primer orden (que evita estiramientos o compresiones excesivas entre píxeles vecinos) o las curvaturas pronunciadas de segundo orden (que evita pliegues o dobleces irregulares), garantizando desplazamientos suaves y continuos \cite{balakrishnan2019voxelmorph, bookstein1989principal}.
     \item $\mathcal{L}_{\text{Lum}}$ mide la diferencia media absoluta ($L_1$) entre los mapas de luminancia ($Y = 0.299R + 0.587G + 0.114B$) \cite{itur1995bt601} de $C$ y $S_{\text{deformed}}$. Dado que la información mutua evalúa solo dependencias estadísticas sin distinguir si una región es clara u oscura, en ocasiones invierte el brillo natural de la escena, oscureciendo zonas iluminadas o viceversa. Este término penaliza dichas discrepancias para asegurar que la distribución de luces y sombras respete la de la imagen de contenido.
     \item $w_i \in [0, 0.1]$ es un factor de ponderación temporal creciente a lo largo de las iteraciones $i$ que permite que en las primeras épocas domine $\mathcal{L}_{\text{MI}}$ para desplazar libremente los píxeles hacia la estructura de $C$, introduciendo de forma progresiva las restricciones perceptuales ($\mathcal{L}_{\text{LPIPS}}$ y $\mathcal{L}_{\text{Estilo}}$) \cite{zamzam2025pixelshuffler}.
 \end{itemize}
@@ -193,11 +192,11 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \subsection{Entorno tecnológico}
 
-\noindent El desarrollo práctico de este proyecto parte de una bifurcación del repositorio oficial publicado por el autor del artículo original (\href{https://github.com/OmarSZamzam/PixelShuffler}{OmarSZamzam/PixelShuffler} \cite{zamzam2025repo}), alojada en nuestro repositorio de GitHub (\href{https://github.com/ivrugue/PixelShuffler}{ivrugue/PixelShuffler}). Sobre esta base de código en Python, se ha estructurado la refactorización modular de los archivos fuente, un entorno de ejecución interactivo en Jupyter Notebook diseñado para Google Colab y un script ampliado de línea de comandos (\texttt{style\_transfer\_v2.py}).
+\noindent El desarrollo práctico de este proyecto parte de una bifurcación del repositorio oficial publicado por el autor del artículo original (\href{https://github.com/OmarSZamzam/PixelShuffler}{OmarSZamzam/PixelShuffler} \cite{zamzam2025repo}), alojada en nuestro repositorio de GitHub (\href{https://github.com/ivrugue/PixelShuffler}{ivrugue/PixelShuffler}). Sobre esta base de código en Python, se ha estructurado la refactorización modular de los archivos fuente, un entorno de ejecución interactivo en Jupyter Notebook \cite{kluyver2016jupyter} diseñado para Google Colab \cite{bisong2019google} y un script ampliado de línea de comandos (\texttt{style\_transfer\_v2.py}).
 
 \vspace{0.3cm}
 
-\noindent Para la ejecución eficiente del algoritmo de deformación continua se ha utilizado aceleración por hardware mediante GPU (CUDA), garantizando además la reproducibilidad exacta de los experimentos mediante el bloqueo determinista de los generadores de números pseudoaleatorios en Python, NumPy, PyTorch y cuDNN (\texttt{set\_seed}).
+\noindent Para la ejecución eficiente del algoritmo de deformación continua se ha utilizado aceleración por hardware mediante GPU (CUDA) \cite{nickolls2008scalable}, garantizando además la reproducibilidad exacta de los experimentos mediante el bloqueo determinista de los generadores de números pseudoaleatorios en Python, NumPy, PyTorch y cuDNN (\texttt{set\_seed}).
 
 \vspace{0.3cm}
 
@@ -210,11 +209,11 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
     \item \textbf{Torchinfo (\texttt{torchinfo}):} Utilizada para auditar la estructura interna de la red \texttt{UNet}, verificar las dimensiones tensoriales intermedias y cuantificar su número de parámetros entrenables y huella de memoria gráfica.
 
-    \item \textbf{LPIPS y PyTorch-FID (\texttt{lpips}, \texttt{pytorch-fid}):} Implementan las métricas de similitud perceptual (\textit{Learned Perceptual Image Patch Similarity}) \cite{zhang2018unreasonable} y evaluación estadística mediante redes preentrenadas y congeladas: AlexNet \cite{krizhevsky2012imagenet} (para restringir y medir la distorsión estructural mediante LPIPS) e Inception-v3 (para extraer los descriptores utilizados en el cálculo del FID).
+    \item \textbf{LPIPS y PyTorch-FID (\texttt{lpips}, \texttt{pytorch-fid}):} Implementan las métricas de similitud perceptual (\textit{Learned Perceptual Image Patch Similarity}) \cite{zhang2018unreasonable} y evaluación estadística mediante redes preentrenadas y congeladas: AlexNet (para restringir y medir la distorsión estructural mediante LPIPS) \cite{krizhevsky2012imagenet} e Inception-v3 (para extraer los descriptores utilizados en el cálculo del FID) \cite{szegedy2016rethinking, heusel2017gans, seitzer2020pytorchfid}.
 
     \item \textbf{Pillow, NumPy y Matplotlib (\texttt{PIL}, \texttt{numpy}, \texttt{matplotlib}):} Encargadas de la decodificación y preprocesamiento inicial de archivos de imagen (redimensionado, recorte centrado y conversión de espacios), la manipulación matricial de los campos vectoriales en CPU y la generación de las gráficas de convergencia, mapas de calor y campos de flechas (\textit{quiver plots}).
 
-    \item \textbf{Datasets y Pandas (\texttt{datasets}, \texttt{pandas}):} Incorporadas en nuestra extensión experimental para automatizar la descarga y filtrado en \textit{streaming} de subconjuntos de validación de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, y registrar de forma estructurada en formato CSV las métricas de cada ejecución del \textit{benchmark}.
+    \item \textbf{Datasets y Pandas (\texttt{datasets}, \texttt{pandas}):} Incorporadas en nuestra extensión experimental para automatizar la descarga y filtrado en \textit{streaming} \cite{lhoest2021datasets} de subconjuntos de validación de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, y registrar de forma estructurada en formato CSV las métricas de cada ejecución del \textit{benchmark}.
 \end{itemize}
 
 \subsection{Arquitectura y modularización del proyecto}
@@ -271,7 +270,7 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
     \item \textbf{Integración y optimización de módulos desacoplados:} Se han añadido al flujo principal dos formulaciones matemáticas presentes en los archivos auxiliares del repositorio pero sin uso en su ejecución original:
     \begin{itemize}
         \item \textbf{Matrices de Gram:} Se ha incluido la función de pérdida de estilo por correlación espacial (\texttt{gram\_style\_loss} de \texttt{utils.py}) como alternativa a los estadísticos de activación por defecto \cite{gatys2015neural}. Además, al detectar que la implementación original reinstanciaba la red VGG-19 en cada iteración, lo que penalizaba el tiempo de cómputo, se ha reprogramado en \texttt{gram\_style\_loss\_rapida} precargando y congelando el extractor una única vez en memoria gráfica.
-        \item \textbf{Regularización espacial del campo vectorial:} Se han conectado las funciones \texttt{GradEnergyLoss} (derivada de primer orden) y \texttt{BendingEnergyLoss} (curvatura de segundo orden) del módulo \texttt{networks/deform\_losses.py} para permitir suavizar el campo de desplazamientos $D(x, y)$ y prevenir estiramientos o pliegues irregulares entre píxeles vecinos.
+        \item \textbf{Regularización espacial del campo vectorial:} Se han conectado las funciones \texttt{GradEnergyLoss} (derivada de primer orden) \cite{balakrishnan2019voxelmorph} y \texttt{BendingEnergyLoss} (curvatura de segundo orden) \cite{bookstein1989principal} del módulo \texttt{networks/deform\_losses.py} para permitir suavizar el campo de desplazamientos $D(x, y)$ y prevenir estiramientos o pliegues irregulares entre píxeles vecinos.
     \end{itemize}
 
     \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Probando el código original, detectamos que en ocasiones se asignaban tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa), dando resultados poco naturales a pesar de mantener la estructura original, ya que la Información Mutua evalúa únicamente dependencias estadísticas y es invariante frente a inversiones de contraste. Por ello se ha diseñado e incorporado una función de pérdida propia (\texttt{luminance\_loss}) que calcula la diferencia media absoluta ($L_1$) sobre el canal de luminancia perceptual \cite{itur1995bt601} entre $S_{\text{deformed}}$ y $C$ para preservar la distribución natural de luces y sombras.
@@ -279,10 +278,10 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
     \item \textbf{Seguimiento de la evolución y visualización del movimiento:} A diferencia del script original, que solo devuelve la imagen final, hemos añadido herramientas para ver qué ocurre durante el entrenamiento:
     \begin{itemize}
         \item \textbf{Registro de etapas intermedias:} Pasamos como parámetro al bucle principal una función observadora (\texttt{crear\_observador\_evolucion}) que guarda en memoria cómo va cambiando la pérdida en cada época y captura tanto la imagen como el campo de desplazamientos en varias etapas clave.
-        \item \textbf{Gráficas de evolución y vectores:} A partir de esos datos guardados, hemos creado una función para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}) y otra para mostrar, junto a cada imagen intermedia, un mapa de calor y las flechas del campo de deformación que indican hacia dónde y con qué intensidad se mueven los píxeles (\texttt{visualizar\_evolucion\_y\_campo}).
+        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), mostrar cuadrículas estáticas junto a mapas de calor y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}), y generar animaciones interactivas fotograma a fotograma del proceso completo (\texttt{crear\_animacion\_evolucion}).    
     \end{itemize}
 
-    \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} de COCO y WikiArt (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y calcula el FID global mediante descomposición en valores singulares (SVD) para evitar inestabilidades numéricas con muestras reducidas.
+    \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} \cite{lhoest2021datasets} de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y calcula el FID global \cite{heusel2017gans} mediante descomposición en valores singulares (SVD) para evitar inestabilidades numéricas con muestras reducidas.
 
     \item \textbf{Script ampliado de consola y módulo Python (\texttt{style\_transfer\_v2.py}):} Se ha desarrollado una interfaz reutilizable que traslada fuera del cuaderno todas las mejoras anteriores (matrices de Gram rápidas, regularización espacial y pérdida de luminancia) con los hiperparámetros óptimos preconfigurados, permitiendo procesar tanto parejas individuales como matrices $N \times M$ completas desde terminal o desde otros scripts.
 \end{itemize}
@@ -292,7 +291,7 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \subsection{Datos}
 
-\noindent Las imágenes del \textit{benchmark} se obtienen mediante carga en \textit{streaming} y se guardan en un directorio independiente (\texttt{/content/datasets\_benchmark} por defecto en Colab), separado de las imágenes usadas en las pruebas individuales (Tabla~\ref{tab:datos}).
+\noindent Las imágenes del \textit{benchmark} se obtienen mediante carga en \textit{streaming} \cite{lhoest2021datasets} y se guardan en un directorio independiente (\texttt{/content/datasets\_benchmark} por defecto en Colab), separado de las imágenes usadas en las pruebas individuales (Tabla~\ref{tab:datos}).
 
 \begin{table}[h]
 \centering
@@ -321,19 +320,19 @@ Estilo & WikiArt \cite{saleh2015large} & \texttt{n\_por\_categoria} imágenes en
 \hline
 \textbf{Métrica (columna)} & \textbf{Qué mide y cómo se calcula} & \textbf{Sentido} \\
 \hline
-\texttt{lpips\_final} & Distancia perceptual LPIPS (AlexNet) entre la imagen deformada y la de contenido & Menor es mejor \\
+\texttt{lpips\_final} & Distancia perceptual LPIPS (AlexNet) entre la imagen deformada y la de contenido \cite{krizhevsky2012imagenet, zhang2018unreasonable} & Menor es mejor \\
 \hline
-\texttt{mi\_final} & Información mutua global entre ambas imágenes; se calcula como $-\texttt{loss\_fn\_MI}$, porque MONAI devuelve $-\mathrm{MI}$ & Mayor es mejor \\
+\texttt{mi\_final} & Información mutua global entre ambas imágenes; se calcula como $-\texttt{loss\_fn\_MI}$, porque MONAI devuelve $-\mathrm{MI}$ \cite{viola1997alignment, cardoso2022monai} & Mayor es mejor \\
 \hline
-\texttt{lum\_error\_L1} & Error $L_1$ medio entre las luminancias (escala de grises) de la imagen deformada y la de contenido & Menor es mejor \\
+\texttt{lum\_error\_L1} & Error $L_1$ medio entre las luminancias (escala de grises) de la imagen deformada y la de contenido \cite{itur1995bt601} & Menor es mejor \\
 \hline
-\texttt{grad\_energy} & Energía de primer orden del \texttt{ddf} (\texttt{GradEnergyLoss}): variación del desplazamiento entre píxeles vecinos & Menor es mejor \\
+\texttt{grad\_energy} & Energía de primer orden del \texttt{ddf} (\texttt{GradEnergyLoss}): variación del desplazamiento entre píxeles vecinos \cite{balakrishnan2019voxelmorph} & Menor es mejor \\
 \hline
-\texttt{bending\_energy} & Energía de segundo orden del \texttt{ddf} (\texttt{BendingEnergyLoss}): curvatura del campo & Menor es mejor \\
+\texttt{bending\_energy} & Energía de segundo orden del \texttt{ddf} (\texttt{BendingEnergyLoss}): curvatura del campo \cite{bookstein1989principal} & Menor es mejor \\
 \hline
 \texttt{tiempo\_s} & Tiempo real de ejecución del entrenamiento & Menor es mejor \\
 \hline
-FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lote de imágenes generadas y las de las obras de estilo (solo Etapa 3) & Menor es mejor \\
+FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lote de imágenes generadas y las de las obras de estilo (solo Etapa 3) \cite{szegedy2016rethinking, heusel2017gans} & Menor es mejor \\
 \hline
 \end{tabularx}
 \caption{Métricas registradas en cada ejecución.}
@@ -343,13 +342,17 @@ FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lo
 \subsubsection{Distancia de Fréchet de Inception (FID)}
 \label{sec:fid}
 
-\noindent Para evaluar la proximidad estadística del lote completo de imágenes generadas respecto a las obras de estilo se calcula el FID (\textit{Fréchet Inception Distance}) \cite{heusel2017gans}. En lugar de comparar píxeles, se comparan las distribuciones de las activaciones de una red preentrenada: cada imagen se pasa por Inception-v3 \cite{szegedy2016rethinking} y se toma el vector de 2048 dimensiones de la última capa de \textit{pooling} (en el código, con la biblioteca \texttt{pytorch-fid}). Se modelan los vectores de las imágenes generadas y de las de referencia como dos distribuciones gaussianas, de medias $\mu_g$, $\mu_r$ y matrices de covarianza $\Sigma_g$, $\Sigma_r$, y se calcula la distancia de Fréchet entre ambas:
+\noindent Para evaluar si el conjunto de imágenes generadas se asemeja estadísticamente a las obras de estilo se calcula el FID (\textit{Fréchet Inception Distance}) \cite{heusel2017gans}. En lugar de comparar píxel a píxel, este indicador compara las distribuciones de rasgos visuales extraídos por una red preentrenada: cada imagen se pasa por Inception-v3 \cite{szegedy2016rethinking} y se obtiene un vector de 2048 características que resume sus patrones y texturas.
+
+\vspace{0.3cm}
+
+\noindent Modelando los vectores de las imágenes generadas y de las obras de referencia como dos distribuciones gaussianas, con medias $\mu_g$, $\mu_r$ y matrices de covarianza $\Sigma_g$, $\Sigma_r$, la distancia de Fréchet entre ambas se define como:
 
 \[
 \text{FID} = \|\mu_g - \mu_r\|^2 + \text{Tr}\!\left(\Sigma_g + \Sigma_r - 2(\Sigma_g \Sigma_r)^{1/2}\right)
 \]
 
-\noindent Un valor menor indica que ambas distribuciones son más parecidas. El término crítico es la raíz cuadrada matricial de $\Sigma_g\Sigma_r$, que con matrices de $2048\times2048$ estimadas a partir de muy pocas muestras resulta numéricamente delicada. Si $A$ y $B$ son las matrices de descriptores centrados (de dimensión $2048\times n$ y $2048\times m$, para $n$ imágenes generadas y $m$ de referencia), se cumple $\Sigma_g=AA^\top/(n-1)$ y $\Sigma_r=BB^\top/(m-1)$, y la traza de la raíz cuadrada coincide con la suma de los valores singulares de $A^\top B$ dividida entre $\sqrt{(n-1)(m-1)}$. Esto nos permite calcular el término de forma exacta mediante una descomposición en valores singulares (SVD) de una matriz de tamaño $n\times m$, sin necesidad de construir ni descomponer las covarianzas completas.
+\noindent donde el primer término mide la diferencia entre los rasgos promedio de ambos conjuntos y el segundo compara su variabilidad interna. Un valor menor indica que ambos lotes comparten una distribución visual más parecida. El cálculo directo de la raíz cuadrada matricial $(\Sigma_g \Sigma_r)^{1/2}$ sobre matrices de $2048\times2048$ resulta numéricamente inestable cuando se dispone de pocas imágenes, como ocurre en nuestro lote de validación. Para evitar este problema sin perder exactitud, en lugar de construir las covarianzas completas se aplica una descomposición en valores singulares (SVD) directamente sobre los descriptores centrados, reduciendo el cálculo a una matriz compacta de tamaño $n\times m$ (siendo $n$ el número de imágenes generadas y $m$ el de obras de referencia).
 
 \subsection{Registro de resultados}
 
@@ -357,19 +360,15 @@ FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lo
 
 \vspace{0.3cm}
 
-\noindent Cada fila contiene el factor y el nivel evaluados, los nombres de las imágenes de contenido y estilo, los diez hiperparámetros de \texttt{style\_transfer} (\texttt{size}, \texttt{epochs}, \texttt{lr}, \texttt{alpha\_MI}, \texttt{beta\_LPIPS}, \texttt{gamma\_style}, \texttt{delta\_reg}, \texttt{lambda\_lum}, \texttt{style\_mode} y \texttt{reg\_mode}), las cinco métricas de evaluación (\texttt{lpips\_final}, \texttt{mi\_final}, \texttt{lum\_error\_L1}, \texttt{grad\_energy} y \texttt{bending\_energy}) y el tiempo de ejecución en segundos (\texttt{tiempo\_s}). Antes de lanzar una ejecución se comprueba si su clave de trazabilidad (imágenes e hiperparámetros) ya figura en el CSV, y en ese caso se omite; esto permite reanudar una ejecución interrumpida (\texttt{reanudar=True}). El FID no se guarda en los CSV, ya que se calcula a posteriori sobre el lote de imágenes de la Etapa 3.
+\noindent Cada fila registra el factor y el nivel evaluados, las imágenes de entrada, los diez hiperparámetros configurados en \texttt{style\_transfer} (resolución, épocas, tasa de aprendizaje, modos de estilo y regularización y pesos de cada pérdida), las cinco métricas individuales de la Tabla~\ref{tab:metricas} y el tiempo de ejecución. Antes de lanzar una prueba se comprueba si esa combinación ya figura en el CSV para omitirla, lo que permite reanudar una ejecución interrumpida (\texttt{reanudar=True}). El FID no se guarda en estos archivos, ya que se calcula a posteriori sobre el lote completo de la Etapa 3.
 
 \subsection{Procedimiento y resultados por etapas}
 
-\noindent Evaluar el producto cartesiano de un número de imágenes con diferentes hiperparámetros en las funciones supondría un coste computacional muy elevado. Por ello, la experimentación se organiza en tres etapas secuenciales, de modo que cada una acota el espacio de búsqueda de la siguiente: primero se descartan valores inestables y se identifican los factores más influyentes, después se estudian las interacciones entre ellos y, por último, se realiza la validación final sobre el conjunto completo ($6\times6$) de imágenes.
-
-\vspace{0.3cm}
-
-\noindent En todas las etapas, antes de cada entrenamiento se fija la semilla (\texttt{seed=42}) con \texttt{set\_seed}, de forma que todas las variantes parten de los mismos pesos iniciales de la \texttt{UNet}.
+\noindent Evaluar todas las combinaciones posibles de imágenes e hiperparámetros supondría un coste computacional muy elevado. Por ello, la experimentación se organiza en tres etapas secuenciales \cite{montgomery2017design}, de modo que cada una acota el espacio de búsqueda de la siguiente: primero se descartan valores inestables y se identifican los factores más influyentes, después se estudian las interacciones entre ellos y, por último, se realiza la validación final sobre el conjunto completo ($6\times6$) de imágenes. En todas las etapas, antes de cada entrenamiento se fija la semilla (\texttt{seed=42}) con \texttt{set\_seed}, de forma que todas las variantes parten de los mismos pesos iniciales de la \texttt{UNet}.
 
 \subsubsection{Etapa 1: cribado inicial (\textit{One-at-a-Time})}
 
-\noindent \textit{Qué se hizo.} Se emparejaron 1 a 1 las 6 imágenes de contenido con las 6 obras de estilo y, partiendo de la configuración base del artículo ($\eta=3\cdot10^{-3}$, $\alpha=1$, $\beta=10$, $\gamma=0{,}01$, estilo \texttt{adain}, $\delta=0$, $\lambda=0$), se varió un único factor cada vez, a resolución intermedia ($256\times256$ px) y 500 épocas salvo en el estudio de convergencia (Tabla~\ref{tab:etapa1_cfg}). En total son 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
+\noindent \textit{Qué se hizo.} Se emparejaron 1 a 1 las 6 imágenes de contenido con las 6 obras de estilo y, partiendo de la configuración base del artículo \cite{zamzam2025pixelshuffler} ($\eta=3\cdot10^{-3}$, $\alpha=1$, $\beta=10$, $\gamma=0{,}01$, estilo \texttt{adain} \cite{huang2017arbitrary}, $\delta=0$, $\lambda=0$), se varió un único factor cada vez, a resolución intermedia ($256\times256$ px) y 500 épocas salvo en el estudio de convergencia (Tabla~\ref{tab:etapa1_cfg}). En total son 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
 
 \begin{table}[h]
 \centering
@@ -394,7 +393,7 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
 \label{tab:etapa1_cfg}
 \end{table}
 
-\noindent \textit{Por qué.} El cribado de un factor cada vez es la forma más barata de descartar valores inestables y de saber qué parámetros producen las variaciones más significativas en las métricas antes de cruzarlos. Se eligió $256\times256$ px y 500 épocas por ser un compromiso entre coste y fidelidad: la calidad mejora de forma continua hasta las 1000 épocas (LPIPS de 0,3599 a 0,2689 entre 250 y 1000 épocas), pero con 500 épocas (unos 30 s por ejecución) se captura el comportamiento relativo entre variantes en la mitad de tiempo. Las 1000 épocas se reservaron para la validación final.
+\noindent \textit{Por qué.} El cribado de un factor cada vez es la forma más barata de descartar valores inestables y de saber qué parámetros producen las variaciones más significativas en las métricas antes de cruzarlos. Cabe señalar que los cuatro niveles de convergencia se ejecutaron como entrenamientos independientes y no como instantáneas de una única ejecución larga, ya que el planificador temporal $w_i$ escala linealmente con el total de épocas fijado (alcanzando $w=0{,}1$ en la época 250 de un entrenamiento corto frente a $w=0{,}025$ en esa misma época dentro de uno de 1000). Se eligió $256\times256$ px y 500 épocas por ser un compromiso entre coste y fidelidad: la calidad mejora de forma continua hasta las 1000 épocas (LPIPS de 0,3599 a 0,2689 entre 250 y 1000 épocas), pero con 500 épocas (unos 30 s por ejecución) se captura el comportamiento relativo entre variantes en la mitad de tiempo. Las 1000 épocas se reservaron para la validación final.
 
 \vspace{0.3cm}
 
@@ -439,14 +438,14 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
 \begin{itemize}
     \item \textbf{Tasa de aprendizaje:} como previamente ya se afirmaba en el artículo, el valor original ($3\cdot10^{-3}$) ofrece el mejor equilibrio; subirlo a $10^{-2}$ inestabiliza el campo (mayor energía de deformación y dispersión) y bajarlo a $5\cdot10^{-4}$ ralentiza la convergencia.
     \item \textbf{Pérdida estructural:} prescindir de LPIPS (\texttt{solo\_MI}) degrada la geometría, mientras que subir $\beta$ a 25 apenas mejora la métrica perceptual y empeora la información mutua y el error de brillo. Se mantiene $\beta=10$.
-    \item \textbf{Estilo:} las matrices de Gram con $\gamma=1$ superan a \texttt{adain} en todas las métricas, mientras que $\gamma=5$ empieza a degradar la estructura (LPIPS 0,3231); por su parte, \texttt{adain} con $\gamma=0{,}5$ desestabiliza la deformación (la energía de curvatura se dispara). Se selecciona \texttt{gram}.
+    \item \textbf{Estilo:} las matrices de Gram \cite{gatys2015neural} con $\gamma=1$ superan a \texttt{adain} \cite{huang2017arbitrary} en todas las métricas, mientras que $\gamma=5$ empieza a degradar la estructura (LPIPS 0,3231); por su parte, \texttt{adain} con $\gamma=0{,}5$ desestabiliza la deformación (la energía de curvatura se dispara). Se selecciona \texttt{gram}.
     \item \textbf{Regularización:} incluso con pesos suaves, ambos términos frenan en exceso el desplazamiento y empeoran LPIPS; solo \texttt{grad} con $\delta=0{,}01$ mantiene una buena información mutua y mejora el error de luminancia. Se selecciona \texttt{grad}.
-    \item \textbf{Luminancia:} es la mejora más determinante; con $\lambda=5$ el error de brillo cae más de un 70\,\% respecto a la base y se obtienen además los mejores valores de LPIPS e información mutua de la etapa.
+    \item \textbf{Luminancia:} es la mejora más determinante; con $\lambda=5$ el error de brillo \cite{itur1995bt601} cae más de un 70\,\% respecto a la base y se obtienen además los mejores valores de LPIPS e información mutua de la etapa.
 \end{itemize}
 
 \subsubsection{Etapa 2: cruce factorial dirigido}
 
-\noindent \textit{Qué se hizo.} Se fijaron los hiperparámetros que dieron mejor estabilidad en la Etapa 1 ($256\times256$ px, 500 épocas, $\eta=3\cdot10^{-3}$, $\beta=10$, \texttt{gram} y \texttt{grad}), se descartaron \texttt{adain} y \texttt{bending}, y se cruzó en rejilla $3\times3\times2$ los tres términos activos cuya variación producía mayor sensibilidad en la convergencia (Tabla~\ref{tab:etapa2_cfg}), sobre las mismas 6 parejas: 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
+\noindent \textit{Qué se hizo.} Se fijaron los hiperparámetros que dieron mejor estabilidad en la Etapa 1 ($256\times256$ px, 500 épocas, $\eta=3\cdot10^{-3}$, $\beta=10$, \texttt{gram} y \texttt{grad}), se descartaron \texttt{adain} y \texttt{bending}, y se cruzó en rejilla $3\times3\times2$ \cite{montgomery2017design} los tres términos activos cuya variación producía mayor sensibilidad en la convergencia (Tabla~\ref{tab:etapa2_cfg}), sobre las mismas 6 parejas: 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
 
 \begin{table}[h]
 \centering
@@ -461,15 +460,21 @@ $\lambda_{\text{Lum}}$ & 1,0; 2,5; 5,0 & Ver cómo compite la preservación del 
 $\delta_{\text{Reg}}$ (\texttt{grad}) & 0,0; 0,002 & Comprobar si un peso cinco veces menor que el 0,01 de la Etapa 1 suaviza el campo sin frenar los píxeles \\
 \hline
 \end{tabularx}
-\caption{Rejilla de la Etapa 2.}
+\caption{Rejilla factorial de hiperparámetros evaluada en la Etapa 2.}
 \label{tab:etapa2_cfg}
 \end{table}
 
-\noindent \textit{Por qué.} El objetivo esencial es comprobar la alteración de los resultados tomando los datos en un entorno cercano a los valores prefijados en la Etapa 1, únicamente entre los factores más sensibles, manteniendo el número de ejecuciones acotado.
+\noindent \textit{Por qué.} El objetivo es estudiar cómo interactúan los factores más sensibles en un entorno cercano a los valores seleccionados en la Etapa 1, manteniendo acotado el número de entrenamientos.
 
 \vspace{0.3cm}
 
 \noindent Los resultados medios de cada combinación se muestran en la Tabla~\ref{tab:etapa2}. A partir de ellos se seleccionó la configuración ganadora ($\gamma=2{,}5$ con \texttt{gram}, $\lambda=5$ y $\delta=0{,}002$ con \texttt{grad}), porque ofreció el mejor equilibrio entre fidelidad estructural, consistencia lumínica y suavidad del campo:
+
+\begin{itemize}
+    \item \textbf{$\lambda_{\text{Lum}}=5$:} al pasar de $\lambda=1$ a $\lambda=5$, el error $L_1$ desciende de entre 0,0735 y 0,0817 a entre 0,0513 y 0,0525, y LPIPS se sitúa entre 0,219 y 0,232, con variaciones de la información mutua inferiores a 0,02. Actúa como un ancla que evita las inversiones tonales.
+    \item \textbf{$\gamma_{\text{Estilo}}=2{,}5$ con \texttt{gram}:} con $\lambda=5$ y sin regularización, los tres pesos ensayados dan resultados prácticamente idénticos (LPIPS 0,2241, 0,2192 y 0,2207 para $\gamma=0{,}5$, $1$ y $2{,}5$; error de brillo de 0,0515, 0,0513 y 0,0514). Elegimos el mayor de ellos porque la luminancia compensa la presión textural adicional, de modo que se transfiere más estilo sin penalizar la geometría del contenido.
+    \item \textbf{$\delta_{\text{Reg}}=0{,}002$ con \texttt{grad}:} con $\gamma=2{,}5$ y $\lambda=5$, pasar de $\delta=0$ a $\delta=0{,}002$ reduce la energía de primer orden de 0,4285 a 0,1670 ($-61$\,\%) y la de curvatura de 1,3605 a 0,5371 ($-61$\,\%), a cambio de una variación mínima de LPIPS (0,2207 a 0,2225) y del error de brillo (0,0514 a 0,0522). Frente al frenado excesivo observado con $\delta=0{,}01$ en la Etapa 1, el valor 0,002 consigue suavidad sin congelar el movimiento de los píxeles.
+\end{itemize}
 
 \begin{table}[h]
 \centering
@@ -501,13 +506,7 @@ $\delta_{\text{Reg}}$ (\texttt{grad}) & 0,0; 0,002 & Comprobar si un peso cinco 
 \label{tab:etapa2}
 \end{table}
 
-\begin{itemize}
-    \item \textbf{$\lambda_{\text{Lum}}=5$:} al pasar de $\lambda=1$ a $\lambda=5$, el error $L_1$ desciende de entre 0,0735 y 0,0817 a entre 0,0513 y 0,0525, y LPIPS se sitúa entre 0,219 y 0,232, con variaciones de la información mutua inferiores a 0,02. Actúa como un ancla que evita las inversiones tonales.
-    \item \textbf{$\gamma_{\text{Estilo}}=2{,}5$ con \texttt{gram}:} con $\lambda=5$ y sin regularización, los tres pesos ensayados dan resultados prácticamente idénticos (LPIPS 0,2241, 0,2192 y 0,2207 para $\gamma=0{,}5$, $1$ y $2{,}5$; error de brillo de 0,0515, 0,0513 y 0,0514). Elegimos el mayor de ellos porque la luminancia compensa la presión textural adicional, de modo que se transfiere más estilo sin penalizar la geometría del contenido.
-    \item \textbf{$\delta_{\text{Reg}}=0{,}002$ con \texttt{grad}:} con $\gamma=2{,}5$ y $\lambda=5$, pasar de $\delta=0$ a $\delta=0{,}002$ reduce la energía de primer orden de 0,4285 a 0,1670 ($-61$\,\%) y la de curvatura de 1,3605 a 0,5371 ($-61$\,\%), a cambio de una variación mínima de LPIPS (0,2207 a 0,2225) y del error de brillo (0,0514 a 0,0522). Frente al frenado excesivo observado con $\delta=0{,}01$ en la Etapa 1, el valor 0,002 consigue suavidad sin congelar el movimiento de los píxeles.
-\end{itemize}
-
-\noindent Respecto a la configuración base de la Etapa 1 (mismas condiciones de $256\times256$ px y 500 épocas), la configuración ganadora reduce LPIPS un 31,6\,\% (de 0,3254 a 0,2225), el error de luminancia un 71,9\,\% (de 0,1860 a 0,0522), la energía de primer orden un 76,5\,\% (de 0,7095 a 0,1670) y la de curvatura un 74,0\,\% (de 2,0639 a 0,5371), y aumenta la información mutua un 5,2\,\% (de 0,8956 a 0,9421), con un coste temporal casi idéntico (30,1\,s frente a 32,6\,s por ejecución). Además, presenta la menor energía de primer orden de toda la rejilla de la Etapa 2.
+\noindent Frente a la configuración base de la Etapa 1 (en las mismas condiciones de $256\times256$ px y 500 épocas), la configuración ganadora logra una mejora generalizada: reduce el error de luminancia un 71,9\,\% (de 0,1860 a 0,0522) y la distancia perceptual LPIPS un 31,6\,\% (de 0,3254 a 0,2225), a la vez que eleva la información mutua un 5,2\,\% (de 0,8956 a 0,9421). Además, suaviza drásticamente el campo de desplazamiento, recortando la energía de primer orden un 76,5\,\% (de 0,7095 a 0,1670) y la de curvatura un 74,0\,\% (de 2,0639 a 0,5371), con un tiempo de ejecución prácticamente idéntico (30,1\,s frente a 32,6\,s).
 
 \vspace{0.3cm}
 
@@ -515,11 +514,15 @@ $\delta_{\text{Reg}}$ (\texttt{grad}) & 0,0; 0,002 & Comprobar si un peso cinco 
 
 \subsubsection{Etapa 3: escalabilidad y validación final}
 
-\noindent \textit{Qué se hizo.} La configuración ganadora de las dos etapas anteriores ($\eta=3\cdot10^{-3}$, $\alpha=1$, $\beta=10$, $\gamma=2{,}5$ con \texttt{gram}, $\delta=0{,}002$ con \texttt{grad} y $\lambda=5$) se evaluó a la resolución de trabajo del artículo ($512\times512$ px) y con las 1000 épocas reservadas al cerrar la Etapa 1. Frente al emparejamiento 1 a 1 de las etapas anteriores, se cruzaron con \texttt{itertools.product} las 6 fotografías de COCO con las 6 obras de WikiArt, de modo que se evaluaron las 36 combinaciones posibles (1 configuración $\times$ 36 parejas). Sobre el lote completo se calculó además el FID (apartado~\ref{sec:fid}).
+\noindent \textit{Qué se hizo.} La configuración ganadora de las dos etapas anteriores ($\eta=3\cdot10^{-3}$, $\alpha=1$, $\beta=10$, $\gamma=2{,}5$ con \texttt{gram}, $\delta=0{,}002$ con \texttt{grad} y $\lambda=5$) se evaluó a la resolución de trabajo del artículo ($512\times512$ px) \cite{zamzam2025pixelshuffler} y con las 1000 épocas reservadas al cerrar la Etapa 1. Frente al emparejamiento 1 a 1 de las etapas anteriores, se cruzaron todas las fotografías de COCO \cite{lin2014microsoft} con todas las obras de WikiArt \cite{saleh2015large}, evaluando las 36 combinaciones posibles (1 configuración $\times$ 36 parejas). Sobre el lote completo se calculó además el FID (apartado~\ref{sec:fid}).
 
 \vspace{0.3cm}
 
 \noindent \textit{Por qué.} Comprobar que la configuración elegida con resoluciones y número de épocas reducidos generaliza a resolución completa y a todas las combinaciones de contenido y estilo, y no solo a las 6 parejas con las que se seleccionó.
+
+\vspace{0.3cm}
+
+\noindent Como recoge la Tabla~\ref{tab:etapa3}, al escalar a $512\times512$ px y 1000 épocas, LPIPS (0,2197) y error de brillo (0,0530) se mantienen en prácticamente los mismos valores que en la Etapa 2 (0,2225 y 0,0522), las energías de deformación son bajas (0,0981 y 0,3290) y el tiempo por pareja es de $201{,}1\pm1{,}4$ s (unos 3,3 minutos en una GPU T4 de Google Colab), con una variabilidad mínima. Asimismo, al contrastar este valor de LPIPS (0,2197) con el reportado en el artículo original (0,4271) \cite{zamzam2025pixelshuffler}, se aprecia el compromiso propio de nuestra selección: priorizar la fidelidad estructural ($\beta=10$) y el ancla de luminancia ($\lambda=5$) evita distorsiones geométricas e inversiones tonales, aunque modera la deformación pictórica agresiva en fondos amplios o zonas homogéneas. En conjunto, los resultados confirman que la configuración generaliza de forma estable a las 36 combinaciones. La Tabla~\ref{tab:comparativa} sintetiza la progresión completa desde la configuración base hasta esta validación final.
 
 \begin{table}[h]
 \centering
@@ -535,15 +538,11 @@ $\delta_{\text{Reg}}$ (\texttt{grad}) & 0,0; 0,002 & Comprobar si un peso cinco 
 \texttt{tiempo\_s} & 201,1 $\pm$ 1,4 \\ \hline
 FID global $\downarrow$ & 385,28 \\ \hline
 \end{tabular}
-\caption{Etapa 3 (\texttt{validacion\_512}, $512\times512$ px, 1000 épocas): media $\pm$ desviación típica sobre las 36 parejas. El FID es un único valor para todo el lote (36 imágenes generadas frente a 6 obras de estilo).}
+\caption{Etapa 3 (validación final, $512\times512$ px, 1000 épocas): media $\pm$ desviación típica sobre las 36 parejas. El FID es un único valor para todo el lote (36 imágenes generadas frente a 6 obras de estilo).}
 \label{tab:etapa3}
 \end{table}
 
-\noindent Como recoge la Tabla~\ref{tab:etapa3}, al escalar a $512\times512$ px y 1000 épocas, LPIPS (0,2197) y error de brillo (0,0530) se mantienen en prácticamente los mismos valores que en la Etapa 2 (0,2225 y 0,0522), las energías de deformación son bajas (0,0981 y 0,3290) y el tiempo por pareja es de $201{,}1\pm1{,}4$ s (unos 3,3 minutos en una GPU T4 de Google Colab), con una variabilidad mínima. Esto indica que la configuración generaliza de forma estable a las 36 combinaciones. La Tabla~\ref{tab:comparativa} sintetiza la progresión completa desde la configuración base hasta esta validación final.
-
-\vspace{0.3cm}
-
-\noindent Respecto al FID global, al comparar las $n=36$ imágenes generadas en la Etapa 3 con las $m=6$ obras de estilo, todas a $512\times512$ px, se obtiene un valor de 385,28. Este valor es elevado, y la causa principal es el reducido número de muestras. El FID compara distribuciones en un espacio de 2048 dimensiones, por lo que necesita cientos de imágenes para estabilizarse: con solo 6 imágenes de referencia, $\Sigma_r$ tiene rango como máximo 5, y con 36 generadas, $\Sigma_g$ tiene rango como máximo 35, de modo que ambas covarianzas están muy mal estimadas y la cifra se infla. Por comparación, el artículo original evalúa 800 cruces ($20\times40$). Por tanto, el valor absoluto no es comparable con los reportados en el estudio original, y lo interpretamos únicamente como una referencia interna del lote, no como una medida fiable de la calidad.
+\noindent Respecto al FID global, al comparar las $n=36$ imágenes generadas en la Etapa 3 con las $m=6$ obras de estilo, todas a $512\times512$ px, se obtiene un valor de 385,28. Esta cifra es elevada debido principalmente al reducido tamaño muestral. El FID estima distribuciones en un espacio de 2048 características, por lo que requiere cientos de imágenes para estabilizarse: con solo 6 obras de referencia y 36 generadas, las matrices de covarianza quedan muy infraestimadas y el indicador se dispara artificialmente \cite{chong2020effectively}. A modo de contraste, el artículo original evalúa 800 cruces ($20\times40$) \cite{zamzam2025pixelshuffler, chung2024style}. Por ello, este valor no es comparable con los del estudio original y se utiliza únicamente como referencia interna del lote.
 
 \begin{table}[h]
 \centering
@@ -565,7 +564,7 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \subsection{Ejemplos cualitativos}
 
-\noindent Como complemento a la evaluación sistemática sobre COCO y WikiArt, se aplicó la configuración final de la Etapa 3 a un conjunto reducido de $3\times5=15$ combinaciones seleccionadas manualmente: tres imágenes de contenido y cinco de estilo (Figura~\ref{fig:cruces}). Este mosaico compacto permite inspeccionar con mayor detalle el comportamiento visual sobre geometrías y técnicas gráficas distintas a las de las etapas anteriores.
+\noindent Como complemento a la evaluación sistemática sobre COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, se aplicó la configuración final de la Etapa 3 a un conjunto reducido de $3\times5=15$ combinaciones seleccionadas manualmente: tres imágenes de contenido y cinco de estilo (Figura~\ref{fig:cruces}). Este mosaico compacto permite inspeccionar con mayor detalle el comportamiento visual sobre geometrías y técnicas gráficas distintas a las de las etapas anteriores.
 
 \newpage
 
@@ -586,11 +585,11 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \section{Manual de usuario}
 
-\noindent El código del repositorio se ofrece en dos formatos: el cuaderno interactivo \texttt{notebook\_didactico.ipynb}, orientado a explorar el método paso a paso y reproducir los experimentos, y el script de Python \texttt{style\_transfer\_v2.py}, pensado para lanzar transferencias directas. En ambos casos se recomienda disponer de una GPU con soporte CUDA. Las instrucciones detalladas de instalación de dependencias (\texttt{requirements.txt}) y la referencia completa de parámetros se encuentran documentadas en el fichero \texttt{README.md} del repositorio.
+\noindent El código del repositorio se ofrece en dos formatos: el cuaderno interactivo \texttt{notebook\_didactico.ipynb}, orientado a explorar el método paso a paso y reproducir los experimentos, y el script de Python \texttt{style\_transfer\_v2.py}, pensado para lanzar transferencias directas. En ambos casos se recomienda disponer de una GPU con soporte CUDA \cite{nickolls2008scalable}. Las instrucciones detalladas de instalación de dependencias (\texttt{requirements.txt}) y la referencia completa de parámetros se encuentran documentadas en el fichero \texttt{README.md} del repositorio.
 
 \subsection{Uso del cuaderno didáctico (\texttt{notebook\_didactico.ipynb})}
 
-\noindent El cuaderno está diseñado para ejecutarse preferentemente en Google Colab por su disponibilidad gratuita de GPU, aunque también puede ejecutarse en un entorno local de Jupyter asumiendo tiempos de cómputo mayores si no se dispone de aceleración gráfica. Su ejecución se realiza en los siguientes pasos:
+\noindent El cuaderno está diseñado para ejecutarse preferentemente en Google Colab \cite{bisong2019google} por su disponibilidad gratuita de GPU, aunque también puede ejecutarse en un entorno local de Jupyter \cite{kluyver2016jupyter} asumiendo tiempos de cómputo mayores si no se dispone de aceleración gráfica. Su ejecución se realiza en los siguientes pasos:
 
 \begin{enumerate}
     \item \textbf{Apertura y puesta en marcha:} El archivo \texttt{notebook\_didactico.ipynb} puede abrirse directamente en Google Colab desde GitHub; basta con activar la aceleración por hardware y lanzar la primera celda, que clona el proyecto e instala las dependencias. En un equipo local ya configurado, debe omitirse esa primera celda y comenzar directamente por las importaciones.
@@ -601,7 +600,7 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \subsection{Uso por línea de comandos e importación en Python}
 
-\noindent El script \texttt{style\_transfer\_v2.py} traslada a consola nuestras ampliaciones utilizando por defecto la configuración óptima validada en la Etapa~3 ($512\times512$~px, $1000$ épocas, matrices de Gram, regularización \texttt{grad} y consistencia de luminancia). Admite tanto parejas individuales como múltiples rutas simultáneas para generar automáticamente una matriz de cruces, y sus funciones principales (\texttt{style\_transfer} y \texttt{ejecutar\_cruces}) también pueden importarse directamente desde otros scripts en Python. Sus opciones principales en terminal son:
+\noindent El script \texttt{style\_transfer\_v2.py} traslada a consola nuestras ampliaciones utilizando por defecto la configuración óptima validada en la Etapa~3 ($512\times512$~px, $1000$ épocas, matrices de Gram \cite{gatys2015neural}, regularización \texttt{grad} \cite{balakrishnan2019voxelmorph} y consistencia de luminancia \cite{itur1995bt601}). Admite tanto parejas individuales como múltiples rutas simultáneas para generar automáticamente una matriz de cruces, y sus funciones principales (\texttt{style\_transfer} y \texttt{ejecutar\_cruces}) también pueden importarse directamente desde otros scripts en Python. Sus opciones principales en terminal son:
 
 \begin{itemize}
     \item \texttt{--content} y \texttt{--style} (obligatorios): una o varias rutas a las imágenes de contenido y estilo.
@@ -616,7 +615,8 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \vspace{0.3cm}
 
-\noindent Todas las decisiones técnicas, metodológicas y de diseño han sido tomadas y verificadas por los autores del trabajo: la selección y adaptación del código base de \textit{PixelShuffler}, la implementación y prueba de las funciones de pérdida (incluida la consistencia de luminancia y la optimización de matrices de Gram), la arquitectura modular del cuaderno y de \texttt{style\_transfer\_v2.py}, el diseño del \textit{benchmark} en tres etapas y la interpretación crítica de los resultados experimentales y cualitativos. Asimismo, todo el código, los parámetros y las afirmaciones incluidas en la memoria han sido revisados y validados directamente mediante ejecución real y contraste con las fuentes bibliográficas.
+\noindent Todas las decisiones técnicas, metodológicas y de diseño han sido tomadas y verificadas por los autores del trabajo: la selección y adaptación del código base de \textit{PixelShuffler} \cite{zamzam2025pixelshuffler, zamzam2025repo}, la implementación y prueba de las funciones de pérdida (incluida la consistencia de luminancia \cite{itur1995bt601} y la optimización de matrices de Gram \cite{gatys2015neural}), la arquitectura modular del cuaderno y de \texttt{style\_transfer\_v2.py}, el diseño del \textit{benchmark} en tres etapas y la interpretación crítica de los resultados experimentales y cualitativos. Asimismo, todo el código, los parámetros y las afirmaciones incluidas en la memoria han sido revisados y validados directamente mediante ejecución real y contraste con las fuentes bibliográficas.
+
 \section{Conclusiones}
 
 ...
@@ -627,29 +627,19 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \section{Tabla de tiempos}
 
-\begin{longtable}{|c|c|c|>{\centering\arraybackslash}p{0.52\textwidth}|}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{|c|c|c|>{\centering\arraybackslash}p{0.46\textwidth}|}
 \hline
-\rowcolor{gray!20}
-Fecha de la actividad
-& Tiempo (h)
-& Miembro
-& Actividad realizada
-\\\hline
+\textbf{Fecha de la actividad} & \textbf{Tiempo (h)} & \textbf{Miembro} & \textbf{Actividad realizada} \\\hline
 \endfirsthead
 
 \hline
-\rowcolor{gray!20}
-Fecha de la actividad
-& Tiempo (h)
-& Miembro
-& Actividad realizada
-\\\hline
+\textbf{Fecha de la actividad} & \textbf{Tiempo (h)} & \textbf{Miembro} & \textbf{Actividad realizada} \\\hline
 \endhead
 
 \hline
 \endfoot
 
-\hline
 \endlastfoot
 
 07/10/2026 & 2 & Iván & Búsqueda de tema\\\hline
@@ -718,13 +708,15 @@ Fecha de la actividad
 02/12/2026 & 0,25 & Iván & Memoria: Revisión del manual de usuario\\\hline
 02/12/2026 & 0,25 & Iván & Memoria: Actualización de implementación\\\hline
 02/12/2026 & 0,5 & Iván & Memoria: Revisión de experimentación\\\hline
-02/12/2026 & 0,5 & Adrián & Memoria: Redacción resumen \\\hline
-02/12/2026 & 0,5 & Adrián & Memoria: Redacción uso de IA \\\hline
-02/12/2026 & 1,5 & Adrián & Notebook: Animación \\\hline
-& & & \\\hline
-& & & \\\hline
+02/12/2026 & 0,5 & Adrián & Memoria: Redacción del resumen \\\hline
+02/12/2026 & 0,5 & Adrián & Memoria: Inicio de redacción del uso de IA \\\hline
+02/12/2026 & 1,5 & Adrián & Notebook: Creación de animación \\\hline
+03/12/2026 & 1 & Iván & Memoria: Revisión general \\\hline
+03/12/2026 & 0,5 & Iván & Memoria: Búsqueda e inserción de referencias \\\hline
+\noalign{\vspace{6pt}}
+\caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
+\label{tab:tiempos}
 \end{longtable}
-
 
 \bibliographystyle{plain}
 \bibliography{referencias}

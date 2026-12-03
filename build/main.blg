@@ -3,47 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: plain.bst
 Database file #1: referencias.bib
-Warning--I didn't find a database entry for "heusel2017gans"
-Warning--I didn't find a database entry for "szegedy2016rethinking"
-You've used 19 entries,
+You've used 30 entries,
             2118 wiz_defined-function locations,
-            603 strings with 7566 characters,
-and the built_in function-call counts, 7681 in all, are:
-= -- 775
-> -- 318
-< -- 13
-+ -- 128
-- -- 106
-* -- 466
-:= -- 1162
-add.period$ -- 60
-call.type$ -- 19
-change.case$ -- 108
+            664 strings with 9474 characters,
+and the built_in function-call counts, 12158 in all, are:
+= -- 1235
+> -- 492
+< -- 20
++ -- 197
+- -- 164
+* -- 749
+:= -- 1832
+add.period$ -- 95
+call.type$ -- 30
+change.case$ -- 168
 chr.to.int$ -- 0
-cite$ -- 19
-duplicate$ -- 338
-empty$ -- 627
-format.name$ -- 106
-if$ -- 1705
+cite$ -- 30
+duplicate$ -- 531
+empty$ -- 1001
+format.name$ -- 164
+if$ -- 2702
 int.to.chr$ -- 0
-int.to.str$ -- 19
-missing$ -- 17
-newline$ -- 98
-num.names$ -- 38
-pop$ -- 141
+int.to.str$ -- 30
+missing$ -- 28
+newline$ -- 153
+num.names$ -- 60
+pop$ -- 218
 preamble$ -- 1
-purify$ -- 89
+purify$ -- 138
 quote$ -- 0
-skip$ -- 285
+skip$ -- 445
 stack$ -- 0
-substring$ -- 516
-swap$ -- 135
-text.length$ -- 13
+substring$ -- 846
+swap$ -- 208
+text.length$ -- 20
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 76
+type$ -- 118
 warning$ -- 0
-while$ -- 72
-width$ -- 21
-write$ -- 210
-(There were 2 warnings)
+while$ -- 118
+width$ -- 32
+write$ -- 333

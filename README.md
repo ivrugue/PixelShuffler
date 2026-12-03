@@ -25,7 +25,7 @@ Sobre la implementación base del autor, este repositorio incorpora un **cuadern
 
 Frente al repositorio original, se han incorporado las siguientes mejoras y extensiones:
 
-- **Entorno interactivo y modular (`notebook_didactico.ipynb`):** Refactorización del flujo monolítico de `style_transfer.py` en funciones independientes, con explicaciones teóricas paso a paso, visualización de la evolución por épocas, mapas de calor, campos vectoriales (*quiver*) y curvas de convergencia.
+- **Entorno interactivo y modular (`notebook_didactico.ipynb`):** Refactorización del flujo monolítico de `style_transfer.py` en funciones independientes, con explicaciones teóricas paso a paso, visualización de la evolución por épocas, mapas de calor, campos vectoriales (*quiver*), curvas de convergencia y animaciones interactivas.
 - **Parametrización dinámica de la función de coste:** Desacoplamiento de los cinco pesos de pérdida ($\alpha, \beta, \gamma, \delta, \lambda$), lo que permite activar, combinar o anular selectivamente cada término sin evaluaciones innecesarias.
 - **Matrices de Gram optimizadas (`gram_style_loss_rapida`):** Integración en el flujo principal de la pérdida de estilo por correlación de Gram (presente en `utils.py` pero sin enlazar en el script original), precargando y congelando VGG-19 una única vez en GPU para evitar reinstanciar la red en cada época.
 - **Regularización espacial del campo de desplazamiento:** Conexión de `GradEnergyLoss` (1.er orden) y `BendingEnergyLoss` (2.º orden) de `networks/deform_losses.py` sobre el mapa `ddf` para suavizar el movimiento de los píxeles.
