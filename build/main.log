@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.10)  3 DEC 2026 16:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.10)  3 DEC 2026 17:43
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -366,19 +366,7 @@ File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (c:/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count323
-) (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux
-LaTeX Info: Redefining \. on input line 11.
-LaTeX Info: Redefining \% on input line 11.
-Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 11.
-
-
-LaTeX Warning: Label `fig:cruces' multiply defined.
-
-
-LaTeX Warning: Label `fig:cruces' multiply defined.
-
-)
+) (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
@@ -401,6 +389,8 @@ LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
 LaTeX Font Info:    ... okay on input line 27.
 LaTeX Info: Redefining \. on input line 27.
 LaTeX Info: Redefining \% on input line 27.
+Package babel Info: 'spanish' activates 'spanish' shorthands.
+(babel)             Reported on input line 27.
  (c:/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count324
@@ -455,13 +445,12 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package hyperref Info: Link coloring ON on input line 27.
-(C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.out) (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
 Package babel Info: Main language set to 'spanish'.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 31.
- (c:/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd
+(c:/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 31.
@@ -491,53 +480,324 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 31.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
-{c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.toc
-LaTeX Info: Redefining \. on input line 1.
-LaTeX Info: Redefining \% on input line 1.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 4.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 4.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 28.
- (c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-))
+{c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
+No file main.toc.
 \tf@toc=\write4
 \openout4 = `main.toc'.
 
- [2] [3]
-<./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png, id=262, 867.24pt x 469.755pt>
-File: ./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png Graphic file (type png)
-<use ./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png>
-Package pdftex.def Info: ./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png  used on input line 86.
-(pdftex.def)             Requested size: 426.79135pt x 231.1783pt.
- [4 <./resultados/cruces_imagenes/diagrama_pipeline_mac_impresionismo.png>]
-<./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png, id=275, 1300.86pt x 404.712pt>
-File: ./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png Graphic file (type png)
-<use ./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png>
-Package pdftex.def Info: ./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png  used on input line 134.
-(pdftex.def)             Requested size: 426.79135pt x 132.77727pt.
- [5{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc} <./resultados/cruces_imagenes/linea_temporal_mac_impresionismo.png>] [6]
+[2]
+
+LaTeX Warning: Citation `gatys2015neural' on page 3 undefined on input line 46.
+
+
+LaTeX Warning: Citation `gatys2015neural' on page 3 undefined on input line 50.
+
+
+LaTeX Warning: Citation `zhu2017unpaired' on page 3 undefined on input line 50.
+
+
+LaTeX Warning: Citation `chung2024style' on page 3 undefined on input line 50.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 3 undefined on input line 50.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 3 undefined on input line 54.
+
+
+LaTeX Warning: Citation `ronneberger2015unet' on page 3 undefined on input line 54.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 3 undefined on input line 54.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 3 undefined on input line 58.
+
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 64.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 64.
+
+LaTeX Warning: Citation `gatys2015neural' on page 3 undefined on input line 64.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 3 undefined on input line 64.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 3 undefined on input line 64.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 3 undefined on input line 68.
+
+
+LaTeX Warning: Citation `ronneberger2015unet' on page 3 undefined on input line 74.
+
+
+LaTeX Warning: Citation `ronneberger2015unet' on page 3 undefined on input line 74.
+
+[3]
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 4 undefined on input line 78.
+
+
+LaTeX Warning: File `./Figures/diagrama_pipeline_mac_impresionismo.png' not found on input line 86.
+
+
+c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex:86: Package pdftex.def Error: File `./Figures/diagrama_pipeline_mac_impresionismo.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.86 ...s/diagrama_pipeline_mac_impresionismo.png}
+                                                  \caption{Diagrama de flujo...
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 86.
+(c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+) [4]
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 5 undefined on input line 120.
+
+[5]
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 6 undefined on input line 126.
+
+
+LaTeX Warning: File `./Figures/linea_temporal_mac_impresionismo.png' not found on input line 134.
+
+
+c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex:134: Package pdftex.def Error: File `./Figures/linea_temporal_mac_impresionismo.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.134 ...res/linea_temporal_mac_impresionismo.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Citation `shannon1948mathematical' on page 6 undefined on input line 146.
+
+
+LaTeX Warning: Citation `viola1997alignment' on page 6 undefined on input line 146.
+
+
+LaTeX Warning: Citation `shannon1948mathematical' on page 6 undefined on input line 149.
+
+[6{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+
+LaTeX Warning: Citation `shannon1948mathematical' on page 7 undefined on input line 153.
+
+
+LaTeX Warning: Citation `shannon1948mathematical' on page 7 undefined on input line 158.
+
+
+LaTeX Warning: Citation `viola1997alignment' on page 7 undefined on input line 158.
+
+
+LaTeX Warning: Citation `viola1997alignment' on page 7 undefined on input line 173.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 7 undefined on input line 173.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 7 undefined on input line 177.
+
+
+LaTeX Warning: Citation `zhang2018unreasonable' on page 7 undefined on input line 187.
+
+
+LaTeX Warning: Citation `huang2017arbitrary' on page 7 undefined on input line 188.
+
+
+LaTeX Warning: Citation `gatys2015neural' on page 7 undefined on input line 188.
+
+
+LaTeX Warning: Citation `balakrishnan2019voxelmorph' on page 7 undefined on input line 189.
+
+
+LaTeX Warning: Citation `bookstein1989principal' on page 7 undefined on input line 189.
+
+
+LaTeX Warning: Citation `itur1995bt601' on page 7 undefined on input line 190.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 7 undefined on input line 191.
+
+[7]
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 8 undefined on input line 196.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 8 undefined on input line 200.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 8 undefined on input line 206.
+
+
+LaTeX Warning: Citation `zamzam2025repo' on page 8 undefined on input line 212.
+
+
+LaTeX Warning: Citation `kluyver2016jupyter' on page 8 undefined on input line 212.
+
+
+LaTeX Warning: Citation `bisong2019google' on page 8 undefined on input line 212.
+
+
+LaTeX Warning: Citation `nickolls2008scalable' on page 8 undefined on input line 216.
+
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 223.
- [7]
+
+LaTeX Warning: Citation `paszke2019pytorch' on page 8 undefined on input line 223.
+
+
+LaTeX Warning: Citation `kingma2015adam' on page 8 undefined on input line 223.
+
+
+LaTeX Warning: Citation `simonyan2015very' on page 8 undefined on input line 223.
+
+
+LaTeX Warning: Citation `deng2009imagenet' on page 8 undefined on input line 223.
+
+
+LaTeX Warning: Citation `cardoso2022monai' on page 8 undefined on input line 225.
+
+
+LaTeX Warning: Citation `ronneberger2015unet' on page 8 undefined on input line 225.
+
+[8]
+
+LaTeX Warning: Citation `zhang2018unreasonable' on page 9 undefined on input line 229.
+
+
+LaTeX Warning: Citation `krizhevsky2012imagenet' on page 9 undefined on input line 229.
+
+
+LaTeX Warning: Citation `szegedy2016rethinking' on page 9 undefined on input line 229.
+
+
+LaTeX Warning: Citation `heusel2017gans' on page 9 undefined on input line 229.
+
+
+LaTeX Warning: Citation `seitzer2020pytorchfid' on page 9 undefined on input line 229.
+
+
+LaTeX Warning: Citation `lhoest2021datasets' on page 9 undefined on input line 233.
+
+
+LaTeX Warning: Citation `lin2014microsoft' on page 9 undefined on input line 233.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 9 undefined on input line 233.
+
+
+LaTeX Warning: Citation `zamzam2025repo' on page 9 undefined on input line 238.
+
+
 Overfull \hbox (24.40202pt too wide) in paragraph at lines 245--246
 \T1/lmr/m/n/10 or-den so-bre cam-pos de de-for-ma-ci�n (\T1/lmtt/m/n/10 deform_losses.py\T1/lmr/m/n/10 : \T1/lmtt/m/n/10 GradEnergyLoss \T1/lmr/m/n/10 y \T1/lmtt/m/n/10 BendingEnergyLoss\T1/lmr/m/n/10 ). 
  []
 
-[8]
+[9]
+
+LaTeX Warning: Citation `kingma2015adam' on page 10 undefined on input line 271.
+
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 289.
- (c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
+(c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
+
+LaTeX Warning: Citation `gatys2015neural' on page 10 undefined on input line 289.
+
+
+LaTeX Warning: Citation `balakrishnan2019voxelmorph' on page 10 undefined on input line 290.
+
+
+LaTeX Warning: Citation `bookstein1989principal' on page 10 undefined on input line 290.
+
+[10{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+LaTeX Warning: Citation `itur1995bt601' on page 11 undefined on input line 293.
+
+
 Overfull \hbox (6.45836pt too wide) in paragraph at lines 298--299
 \T1/lmr/m/n/10 do fun-cio-nes pa-ra di-bu-jar la cur-va con la evo-lu-ci�n del error (\T1/lmtt/m/n/10 visualizar_convergencia\T1/lmr/m/n/10 ),
  []
 
-[9{c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+LaTeX Warning: Citation `lhoest2021datasets' on page 11 undefined on input line 301.
+
+
+LaTeX Warning: Citation `lin2014microsoft' on page 11 undefined on input line 301.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 11 undefined on input line 301.
+
+
+LaTeX Warning: Citation `heusel2017gans' on page 11 undefined on input line 301.
+
+
+LaTeX Warning: Citation `lin2014microsoft' on page 11 undefined on input line 307.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 11 undefined on input line 307.
+
+
+LaTeX Warning: Citation `lhoest2021datasets' on page 11 undefined on input line 311.
+
+
+LaTeX Warning: Reference `tab:datos' on page 11 undefined on input line 311.
+
+
+LaTeX Warning: Citation `lin2014microsoft' on page 11 undefined on input line 323.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 11 undefined on input line 323.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: Reference `tab:metricas' on page 11 undefined on input line 332.
+
+[11]
+
+LaTeX Warning: Citation `krizhevsky2012imagenet' on page 12 undefined on input line 354.
+
+
+LaTeX Warning: Citation `zhang2018unreasonable' on page 12 undefined on input line 354.
+
+
+LaTeX Warning: Citation `viola1997alignment' on page 12 undefined on input line 354.
+
+
+LaTeX Warning: Citation `cardoso2022monai' on page 12 undefined on input line 354.
+
+
+LaTeX Warning: Citation `itur1995bt601' on page 12 undefined on input line 354.
+
+
+LaTeX Warning: Citation `balakrishnan2019voxelmorph' on page 12 undefined on input line 354.
+
+
+LaTeX Warning: Citation `bookstein1989principal' on page 12 undefined on input line 354.
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 354--354
 []|\T1/lmr/m/n/10 Energ�a de se-gun-do or-den del \T1/lmtt/m/n/10 ddf
  []
+
+
+LaTeX Warning: Citation `szegedy2016rethinking' on page 12 undefined on input line 354.
+
+
+LaTeX Warning: Citation `heusel2017gans' on page 12 undefined on input line 354.
 
 
 Underfull \hbox (badness 2285) in paragraph at lines 354--354
@@ -545,48 +805,286 @@ Underfull \hbox (badness 2285) in paragraph at lines 354--354
  []
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+LaTeX Warning: Citation `heusel2017gans' on page 12 undefined on input line 362.
 
-[10] [11]
+
+LaTeX Warning: Citation `szegedy2016rethinking' on page 12 undefined on input line 362.
+
+[12]
+
+LaTeX Warning: Reference `tab:metricas' on page 13 undefined on input line 380.
+
+
+LaTeX Warning: Citation `montgomery2017design' on page 13 undefined on input line 384.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 13 undefined on input line 388.
+
+
+LaTeX Warning: Citation `huang2017arbitrary' on page 13 undefined on input line 388.
+
+
+LaTeX Warning: Reference `tab:etapa1_cfg' on page 13 undefined on input line 388.
+
+
+LaTeX Warning: Reference `tab:etapa1' on page 13 undefined on input line 417.
+
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 423.
- [12]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [13]
 
+LaTeX Warning: Citation `gatys2015neural' on page 14 undefined on input line 458.
+
+
+LaTeX Warning: Citation `huang2017arbitrary' on page 14 undefined on input line 458.
+
+
+LaTeX Warning: Citation `itur1995bt601' on page 14 undefined on input line 460.
+
+
+LaTeX Warning: Citation `montgomery2017design' on page 14 undefined on input line 465.
+
+
+LaTeX Warning: Reference `tab:etapa2_cfg' on page 14 undefined on input line 465.
+
+
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+
+LaTeX Warning: Reference `tab:etapa2' on page 14 undefined on input line 488.
+
 [14]
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 15 undefined on input line 534.
+
+
+LaTeX Warning: Citation `lin2014microsoft' on page 15 undefined on input line 534.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 15 undefined on input line 534.
+
+
+LaTeX Warning: Reference `sec:fid' on page 15 undefined on input line 534.
+
+[15]
+
+LaTeX Warning: Reference `tab:etapa3' on page 16 undefined on input line 542.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 16 undefined on input line 542.
+
+
+LaTeX Warning: Reference `tab:comparativa' on page 16 undefined on input line 542.
+
+
+LaTeX Warning: Citation `chong2020effectively' on page 16 undefined on input line 562.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 16 undefined on input line 562.
+
+
+LaTeX Warning: Citation `chung2024style' on page 16 undefined on input line 562.
+
+
 Overfull \hbox (17.79456pt too wide) in paragraph at lines 568--578
  [][] 
  []
 
-[15]
-<resultados/cruces_imagenes/cruces_propios.png, id=495, 847.7271pt x 574.5465pt>
-File: resultados/cruces_imagenes/cruces_propios.png Graphic file (type png)
-<use resultados/cruces_imagenes/cruces_propios.png>
-Package pdftex.def Info: resultados/cruces_imagenes/cruces_propios.png  used on input line 590.
-(pdftex.def)             Requested size: 426.79135pt x 289.25385pt.
+
+LaTeX Warning: Citation `lin2014microsoft' on page 16 undefined on input line 584.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 16 undefined on input line 584.
+
+
+LaTeX Warning: Reference `fig:cruces' on page 16 undefined on input line 584.
+
+[16] [17]
+
+LaTeX Warning: File `Figures/cruces_propios.png' not found on input line 590.
+
+
+c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex:590: Package pdftex.def Error: File `Figures/cruces_propios.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.590 ...h=\textwidth]{Figures/cruces_propios.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Citation `nickolls2008scalable' on page 18 undefined on input line 605.
+
 
 Overfull \hbox (17.79523pt too wide) in paragraph at lines 605--606
 \T1/lmr/m/n/10 El c�-di-go del re-po-si-to-rio se ofre-ce en dos for-ma-tos: el cua-derno in-ter-ac-ti-vo \T1/lmtt/m/n/10 notebook_didactico.ipynb\T1/lmr/m/n/10 ,
  []
 
+[18]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 607.
-[16 <./resultados/cruces_imagenes/cruces_propios.png>]
-Overfull \hbox (17.23344pt too wide) in paragraph at lines 642--643
+
+
+LaTeX Warning: Citation `bisong2019google' on page 19 undefined on input line 609.
+
+
+LaTeX Warning: Citation `kluyver2016jupyter' on page 19 undefined on input line 609.
+
+
+LaTeX Warning: Citation `gatys2015neural' on page 19 undefined on input line 620.
+
+
+LaTeX Warning: Citation `balakrishnan2019voxelmorph' on page 19 undefined on input line 620.
+
+
+LaTeX Warning: Citation `itur1995bt601' on page 19 undefined on input line 620.
+
+
+LaTeX Warning: Citation `geminiteam2023gemini' on page 19 undefined on input line 635.
+
+
+LaTeX Warning: Citation `bisong2019google' on page 19 undefined on input line 635.
+
+[19]
+
+LaTeX Warning: Citation `cardoso2022monai' on page 20 undefined on input line 642.
+
+
+LaTeX Warning: Citation `ronneberger2015unet' on page 20 undefined on input line 642.
+
+
+LaTeX Warning: Citation `balakrishnan2019voxelmorph' on page 20 undefined on input line 642.
+
+
+LaTeX Warning: Citation `bookstein1989principal' on page 20 undefined on input line 642.
+
+
+LaTeX Warning: Citation `huang2017arbitrary' on page 20 undefined on input line 642.
+
+
+LaTeX Warning: Citation `gatys2015neural' on page 20 undefined on input line 642.
+
+
+LaTeX Warning: Citation `zamzam2025repo' on page 20 undefined on input line 642.
+
+
+Overfull \hbox (17.66394pt too wide) in paragraph at lines 642--643
 \T1/lmr/m/n/10 ti-mi-za-ci�n con MO-NAI (\T1/lmtt/m/n/10 style_transfer.py\T1/lmr/m/n/10 ) [[]], la ar-qui-tec-tu-ra \T1/lmtt/m/n/10 UNet \T1/lmr/m/n/10 (\T1/lmtt/m/n/10 networks/networks.py\T1/lmr/m/n/10 )
  []
 
-[17]
-Overfull \hbox (4.83249pt too wide) in paragraph at lines 644--645
+
+LaTeX Warning: Citation `simonyan2015very' on page 20 undefined on input line 643.
+
+
+LaTeX Warning: Citation `lin2014microsoft' on page 20 undefined on input line 643.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 20 undefined on input line 643.
+
+
+LaTeX Warning: Citation `itur1995bt601' on page 20 undefined on input line 644.
+
+
+LaTeX Warning: Citation `gatys2015neural' on page 20 undefined on input line 644.
+
+
+LaTeX Warning: Citation `simonyan2015very' on page 20 undefined on input line 644.
+
+
+LaTeX Warning: Citation `heusel2017gans' on page 20 undefined on input line 644.
+
+
+Overfull \hbox (0.26299pt too wide) in paragraph at lines 644--645
 \T1/lmr/m/n/10 de lu-mi-nan-cia \T1/lmtt/m/n/10 luminance_loss \T1/lmr/m/n/10 [[]], pre-car-ga r�-pi-da de VGG-19 en \T1/lmtt/m/n/10 gram_style_loss_rapida
  []
 
-[18] [19] [20]
+
+LaTeX Warning: Citation `bisong2019google' on page 20 undefined on input line 649.
+
+
+LaTeX Warning: Citation `nickolls2008scalable' on page 20 undefined on input line 649.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 20 undefined on input line 649.
+
+
+LaTeX Warning: Citation `paszke2019pytorch' on page 20 undefined on input line 649.
+
+
+LaTeX Warning: Citation `cardoso2022monai' on page 20 undefined on input line 649.
+
+
+LaTeX Warning: Citation `seitzer2020pytorchfid' on page 20 undefined on input line 649.
+
+
+LaTeX Warning: Citation `cardoso2022monai' on page 20 undefined on input line 653.
+
+
+LaTeX Warning: Citation `zhang2018unreasonable' on page 20 undefined on input line 653.
+
+
+LaTeX Warning: Citation `lhoest2021datasets' on page 20 undefined on input line 653.
+
+
+LaTeX Warning: Citation `seitzer2020pytorchfid' on page 20 undefined on input line 653.
+
+
+LaTeX Warning: Citation `lin2014microsoft' on page 20 undefined on input line 654.
+
+[20]
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 21 undefined on input line 661.
+
+
+LaTeX Warning: Citation `zamzam2025repo' on page 21 undefined on input line 661.
+
+
+LaTeX Warning: Citation `lin2014microsoft' on page 21 undefined on input line 662.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 21 undefined on input line 662.
+
+
+LaTeX Warning: Citation `itur1995bt601' on page 21 undefined on input line 670.
+
+
+LaTeX Warning: Citation `heusel2017gans' on page 21 undefined on input line 671.
+
+
+LaTeX Warning: Citation `huang2017arbitrary' on page 21 undefined on input line 671.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 21 undefined on input line 679.
+
+
+LaTeX Warning: Citation `zamzam2025repo' on page 21 undefined on input line 679.
+
+[21]
+
+LaTeX Warning: Citation `lin2014microsoft' on page 22 undefined on input line 683.
+
+
+LaTeX Warning: Citation `saleh2015large' on page 22 undefined on input line 683.
+
+
+LaTeX Warning: Citation `zamzam2025pixelshuffler' on page 22 undefined on input line 687.
+
+
+LaTeX Warning: Reference `fig:cruces' on page 22 undefined on input line 687.
+
+
+LaTeX Warning: Citation `chong2020effectively' on page 22 undefined on input line 687.
+
+
+LaTeX Warning: Citation `chong2020effectively' on page 22 undefined on input line 706.
+
+[22]
 Overfull \hbox (28.99292pt too wide) in alignment at lines 717--720
  [] [] [] [] 
  []
@@ -611,7 +1109,7 @@ Overfull \hbox (28.99292pt too wide) in alignment at lines 729--817
  [] [] [] [] 
  []
 
-[21] [22] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.bbl [23] [24]) [25] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux
+[23] [24] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.bbl [25] [26]) [27] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -621,24 +1119,33 @@ L3 programming layer <2026-09-09>
  ***********
 
 
-LaTeX Warning: There were multiply-defined labels.
+LaTeX Warning: There were undefined references.
 
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: F4A8BD5E6CAC001C5D848B3156A0B944;8401.
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  F4A8BD5E6CAC001C5D848B3156A0B944;8401.
  ) 
 Here is how much of TeX's memory you used:
- 13008 strings out of 468448
- 207415 string characters out of 5442048
- 726961 words of memory out of 5000000
- 41913 multiletter control sequences out of 15000+600000
+ 13030 strings out of 468448
+ 209374 string characters out of 5442048
+ 724831 words of memory out of 5000000
+ 41939 multiletter control sequences out of 15000+600000
  741049 words of font info for 105 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 74i,14n,83p,1901b,605s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,14n,83p,1901b,608s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" (25 pages, 6297629 bytes).
+Output written on "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" (27 pages, 648949 bytes).
 PDF statistics:
- 769 PDF objects out of 1000 (max. 8388607)
- 641 compressed objects within 7 object streams
- 125 named destinations out of 1000 (max. 500000)
- 336 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 429 PDF objects out of 1000 (max. 8388607)
+ 330 compressed objects within 4 object streams
+ 127 named destinations out of 1000 (max. 500000)
+ 1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
