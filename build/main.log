@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.10)  3 DEC 2026 10:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.10)  3 DEC 2026 11:44
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -541,7 +541,7 @@ Overfull \hbox (17.79456pt too wide) in paragraph at lines 551--561
  []
 
 [14]
-<resultados/cruces_imagenes/cruces_propios.png, id=443, 847.7271pt x 574.5465pt>
+<resultados/cruces_imagenes/cruces_propios.png, id=469, 847.7271pt x 574.5465pt>
 File: resultados/cruces_imagenes/cruces_propios.png Graphic file (type png)
 <use resultados/cruces_imagenes/cruces_propios.png>
 Package pdftex.def Info: resultados/cruces_imagenes/cruces_propios.png  used on input line 573.
@@ -553,32 +553,37 @@ Overfull \hbox (17.79523pt too wide) in paragraph at lines 588--589
 
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 590.
-[15 <./resultados/cruces_imagenes/cruces_propios.png>] [16]
-Overfull \hbox (28.99292pt too wide) in alignment at lines 631--634
+[15 <./resultados/cruces_imagenes/cruces_propios.png>]
+Overfull \hbox (7.23347pt too wide) in paragraph at lines 625--626
+\T1/lmr/m/n/10 ti-mi-za-ci�n con MO-NAI (\T1/lmtt/m/n/10 style_transfer.py\T1/lmr/m/n/10 ), la ar-qui-tec-tu-ra \T1/lmtt/m/n/10 UNet \T1/lmr/m/n/10 (\T1/lmtt/m/n/10 networks/networks.py\T1/lmr/m/n/10 ),
+ []
+
+[16] [17]
+Overfull \hbox (28.99292pt too wide) in alignment at lines 669--672
  [] [] [] [] 
  []
 
 
-Overfull \hbox (28.99292pt too wide) in alignment at lines 634--638
+Overfull \hbox (28.99292pt too wide) in alignment at lines 672--676
  [] [] [] [] 
  []
 
 
-Overfull \hbox (28.99292pt too wide) in alignment at lines 638--641
+Overfull \hbox (28.99292pt too wide) in alignment at lines 676--679
  [] [] [] [] 
  []
 
 
-Overfull \hbox (28.99292pt too wide) in alignment at lines 641--643
+Overfull \hbox (28.99292pt too wide) in alignment at lines 679--681
  [] [] [] [] 
  []
 
 
-Overfull \hbox (28.99292pt too wide) in alignment at lines 643--719
+Overfull \hbox (28.99292pt too wide) in alignment at lines 681--757
  [] [] [] [] 
  []
 
-[17] [18] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.bbl [19]) [20] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux
+[18] [19] [20] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.bbl [21]) [22] (C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -587,21 +592,21 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 65E0A67E46A0090159F055F470776DA3;6575.
+(rerunfilecheck)             Checksum: 257EC7F248FF224FC66426C8C91EECD4;7805.
  ) 
 Here is how much of TeX's memory you used:
- 12965 strings out of 468448
- 205990 string characters out of 5442048
- 715872 words of memory out of 5000000
- 41886 multiletter control sequences out of 15000+600000
+ 12980 strings out of 468448
+ 206199 string characters out of 5442048
+ 720875 words of memory out of 5000000
+ 41894 multiletter control sequences out of 15000+600000
  741049 words of font info for 105 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  74i,14n,83p,1901b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbxi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy9.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" (20 pages, 2288873 bytes).
+Output written on "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" (22 pages, 2302977 bytes).
 PDF statistics:
- 660 PDF objects out of 1000 (max. 8388607)
- 542 compressed objects within 6 object streams
- 109 named destinations out of 1000 (max. 500000)
- 262 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 697 PDF objects out of 1000 (max. 8388607)
+ 577 compressed objects within 6 object streams
+ 116 named destinations out of 1000 (max. 500000)
+ 302 words of extra memory for PDF output out of 10000 (max. 10000000)
 
