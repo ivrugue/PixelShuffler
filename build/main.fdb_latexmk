@@ -1,19 +1,19 @@
 # Fdb version 4
-["bibtex build/main"] 1796296356.10443 "build/main.aux" "build/main.bbl" "build/main" 1796296652.24341 0
+["bibtex build/main"] 1796310880.95139 "build/main.aux" "build/main.bbl" "build/main" 1796310893.2316 0
   "./referencias.bib" 1796294905.07424 9809 d377b9b054660ac7779f36651353968d ""
-  "build/main.aux" 1796296651.19212 15998 1778886e5324c3e81fa9488d736082cd "pdflatex"
+  "build/main.aux" 1796310891.93776 15998 d4312cd70a106e5e05f0942e426407bb "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bst/base/plain.bst" 1794307852.5145 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
   (generated)
   "build/main.bbl"
   "build/main.blg"
   (rewritten before read)
-["pdflatex"] 1796296648.47152 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796296652.24899 0
-  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796296651.19212 15998 1778886e5324c3e81fa9488d736082cd "pdflatex"
-  "build/main.aux" 1796296651.19212 15998 1778886e5324c3e81fa9488d736082cd "pdflatex"
-  "build/main.bbl" 1796296356.36565 7662 5ad9d330c6c8d1b91c4169c6be9be145 "bibtex build/main"
-  "build/main.out" 1796296651.19812 8401 f4a8bd5e6cac001c5d848b3156a0b944 "pdflatex"
-  "build/main.toc" 1796296651.20012 3868 f42c988bf59de0e942cbab736f34c7b3 "pdflatex"
-  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796296646.66166 87899 1b7cb131c6e903b4eb423609a3da129d ""
+["pdflatex"] 1796310889.02168 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796310893.23558 0
+  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796310891.93776 15998 d4312cd70a106e5e05f0942e426407bb "pdflatex"
+  "build/main.aux" 1796310891.93776 15998 d4312cd70a106e5e05f0942e426407bb "pdflatex"
+  "build/main.bbl" 1796310881.61504 7662 5ad9d330c6c8d1b91c4169c6be9be145 "bibtex build/main"
+  "build/main.out" 1796310891.94544 8401 f4a8bd5e6cac001c5d848b3156a0b944 "pdflatex"
+  "build/main.toc" 1796310891.94744 3868 f42c988bf59de0e942cbab736f34c7b3 "pdflatex"
+  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796310886.8701 88194 058310355a16c51fec91c55494950fd2 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1794308033.58779 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1794308033.59082 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1794308033.59145 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
