@@ -274,11 +274,11 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
     \end{itemize}
 
     \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Probando el código original, detectamos que en ocasiones se asignaban tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa), dando resultados poco naturales a pesar de mantener la estructura original, ya que la Información Mutua evalúa únicamente dependencias estadísticas y es invariante frente a inversiones de contraste. Por ello se ha diseñado e incorporado una función de pérdida propia (\texttt{luminance\_loss}) que calcula la diferencia media absoluta ($L_1$) sobre el canal de luminancia perceptual \cite{itur1995bt601} entre $S_{\text{deformed}}$ y $C$ para preservar la distribución natural de luces y sombras.
-    
+
     \item \textbf{Seguimiento de la evolución y visualización del movimiento:} A diferencia del script original, que solo devuelve la imagen final, hemos añadido herramientas para ver qué ocurre durante el entrenamiento:
     \begin{itemize}
         \item \textbf{Registro de etapas intermedias:} Pasamos como parámetro al bucle principal una función observadora (\texttt{crear\_observador\_evolucion}) que guarda en memoria cómo va cambiando la pérdida en cada época y captura tanto la imagen como el campo de desplazamientos en varias etapas clave.
-        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), mostrar cuadrículas estáticas junto a mapas de calor y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}), y generar animaciones interactivas fotograma a fotograma del proceso completo (\texttt{crear\_animacion\_evolucion}).    
+        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), mostrar cuadrículas estáticas junto a mapas de calor y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}), y generar animaciones interactivas fotograma a fotograma del proceso completo (\texttt{crear\_animacion\_evolucion}).
     \end{itemize}
 
     \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} \cite{lhoest2021datasets} de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y calcula el FID global \cite{heusel2017gans} mediante descomposición en valores singulares (SVD) para evitar inestabilidades numéricas con muestras reducidas.
@@ -619,7 +619,30 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 
 \section{Conclusiones}
 
-...
+\noindent En este trabajo se ha analizado, explicado de forma didáctica y ampliado experimentalmente \textit{PixelShuffler} \cite{zamzam2025pixelshuffler, zamzam2025repo}, demostrando que la transferencia de estilo mediante reordenación continua de píxeles constituye una alternativa ligera, interpretable y libre de preentrenamiento frente a los modelos generativos convencionales. A partir de la refactorización modular en el cuaderno didactico y de su encapsulación en el nuevo script con nuestras adiciones, no solo se ha hecho transparente el funcionamiento interno de la \texttt{UNet} y del campo de deformación mediante curvas de convergencia, mapas vectoriales y animaciones, sino que también se han corregido limitaciones prácticas detectadas en el código original.
+
+\vspace{0.3cm}
+
+\noindent Desde el punto de vista experimental, el diseño secuencial en tres etapas sobre COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} permitió acotar de manera eficiente un espacio amplio de hiperparámetros y confirmar cuantitativamente el impacto de nuestras aportaciones. En la Etapa 2, la combinación de matrices de Gram optimizadas ($\gamma=2{,}5$), regularización espacial de primer orden ($\delta=0{,}002$) y consistencia de luminancia ($\lambda=5$) redujo frente a la configuración base el error de brillo un 71,9\,\%, la distancia perceptual LPIPS un 31,6\,\% y las energías de deformación de primer y segundo orden un 76,5\,\% y un 74,0\,\%, incrementando a la vez la Información Mutua un 5,2\,\% sin penalizar el tiempo de cómputo. Al escalar en la Etapa 3 la cantidad y resulucoón de las imágenes, los indicadores mantuvieron su estabilidad (LPIPS medio de $0{,}2197$ y error de luminancia de $0{,}0530$ en unos $201{,}1\pm1{,}4$ s por imagen en GPU T4).
+
+\vspace{0.3cm}
+
+\noindent Al contrastar estos resultados con los esperados inicialmente y con el artículo de referencia \cite{zamzam2025pixelshuffler}, se observa un compromiso relevante que explica tanto la mejora numérica en LPIPS ($0{,}2197$ frente al $0{,}4271$ reportado en el estudio original) como las limitaciones cualitativas del mosaico de la Figura~\ref{fig:cruces}. Priorizar la preservación estructural y el ancla de luminancia elimina las inversiones tonales y las deformaciones caóticas, pero modera el desplazamiento agresivo de texturas: en estilos gráficos con contornos muy marcados o en fondos homogéneos, el remuestreo bilineal tiende a suavizar los trazos finos y aproxima el resultado a una recoloración limpia del contenido. Asimismo, en la evaluación de conjunto se comprobó que el reducido tamaño muestral de validación ($36$ cruces frente a $6$ obras de estilo) infraestima las matrices de covarianza en $2048$ dimensiones e infla el FID ($385{,}28$) \cite{chong2020effectively}, haciendo inviable su comparación directa con las $800$ parejas del artículo original.
+
+\vspace{0.3cm}
+
+\noindent En cuanto a la planificación, el descubrimiento de estas limitaciones en la implementación base y la decisión de construir un \textit{benchmark} automatizado con registro incremental y reanudación, animaciones de evolución y el script independiente desplazaron parte del tiempo inicialmente previsto hacia tareas de ingeniería, depuración y validación experimental, manteniendo un reparto equilibrado entre los integrantes del grupo (Tabla~\ref{tab:tiempos}). Como lecciones aprendidas, destaca el valor de inspeccionar las variables internas del método más allá de la imagen final, así como la eficacia del diseño factorial por etapas para validar cambios con recursos limitados. El apoyo puntual de herramientas de IA agilizó la redacción en \LaTeX{}, la refactorización modular y la depuración, pero exigió en todo momento supervisión técnica y comprobación empírica sobre ejecuciones reales en GPU para validar sus propuestas y descartar soluciones inexactas.
+
+\vspace{0.3cm}
+
+\noindent A partir de las limitaciones observadas, se plantean cuatro líneas claras de mejora y extensión futura:
+
+\begin{itemize}
+    \item \textbf{Enfoque híbrido y multiescala:} combinar el reordenamiento continuo de píxeles con una optimización piramidal grueso-a-fino o un refinamiento residual ligero de alta frecuencia que preserve trazos finos y texturas complejas en estilos gráficos.
+    \item \textbf{Luminancia adaptativa por distribución local:} complementar o sustituir la diferencia $L_1$ píxel a píxel por restricciones basadas en histogramas o estadísticos por parches, respetando luces y sombras sin penalizar obras de alto contraste.
+    \item \textbf{Evaluación estadística robusta:} ampliar la Etapa~3 a un conjunto de cruces mayor o incorporar métricas menos sensibles al tamaño de muestra reducido, como KID (\textit{Kernel Inception Distance}) o $\text{FID}_{\infty}$ \cite{chong2020effectively}, para comparar de forma fiable la similitud estilística.
+    \item \textbf{Aceleración de la convergencia:} emplear esquemas de calentamiento multirresolución o aprendizaje amortizado de la \texttt{UNet} para reducir los tiempos de ejecución hacia un uso cercano al tiempo real.
+\end{itemize}
 
 \section{Autoevaluación}
 
