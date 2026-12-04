@@ -184,6 +184,8 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \subsection{Optimización iterativa}
 
+\subsubsection{Actualización de parámetros de la red}
+
 \noindent A diferencia de otros paradigmas basados en redes generativas, la red $\mathcal{N}_\theta$ no requiere ningún preentrenamiento previo sobre grandes bases de datos, sino que sus parámetros $\theta$ se optimizan directamente para el par de imágenes $(C, S)$ dado \cite{zamzam2025pixelshuffler}.
 
 \vspace{0.3cm}
@@ -200,6 +202,26 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
     \centering
     \includegraphics[width=\textwidth]{./Figures/diagrama_pipeline_mac_impresionismo.png}\caption{Diagrama general del flujo de optimización de PixelShuffler}
     \label{fig:cruces}
+\end{figure}
+
+\subsubsection{Criterio de parada y análisis de convergencia}
+\label{sec:convergencia}
+
+\noindent Aunque el artículo de referencia describe el proceso hasta alcanzar la convergencia de la pérdida, en la práctica el algoritmo no emplea ningún umbral automático (\textit{threshold}) sobre el error ni sobre el gradiente, sino que fija de antemano un número determinado de iteraciones ($N_{\text{epochs}}$) \cite{zamzam2025pixelshuffler}. Fijar un valor objetivo único de pérdida no sería viable porque la escala numérica de $\mathcal{L}_{\text{total}}$ depende de la entropía propia de cada par de imágenes $(C, S)$, de los pesos elegidos ($\alpha, \beta, \gamma, \delta, \lambda$) y de la rampa $w_i$, que hace que la función objetivo cambie en cada época. Aunque podría plantearse un criterio de parada relativo cuando la variación del campo $\|D(x,y)\|_2$ sea muy pequeña, se opta por mantener un horizonte fijo para garantizar que la rampa $w_i$ complete todo su recorrido y permita refinar los detalles locales hasta el final.
+
+\vspace{0.3cm}
+
+\noindent Matemáticamente, no es posible demostrar que el método converja siempre a un óptimo global. Debido a la interacción entre una red U-Net no lineal, el remuestreo sobre los colores irregulares de la imagen de estilo y el uso de pérdidas estadísticas y perceptuales complejas, la función de coste presenta una superficie no convexa, es decir, con múltiples valles o mínimos locales en lugar de un único mínimo global. Por ello, el descenso de gradiente solo puede aspirar a estabilizarse en una solución local.
+
+\vspace{0.3cm}
+
+\noindent En la práctica, sin embargo, hemos observado que el método converge de forma estable en todas las pruebas realizadas siempre que la tasa de aprendizaje y los pesos de las pérdidas se mantengan dentro de rangos bien calibrados. Como muestra el ejemplo de la Figura~\ref{fig:curva_convergencia}, el error cae con rapidez al inicio mientras se alinean los contornos y se estabiliza en torno a la época $220$ (con un leve ascenso posterior debido al crecimiento lineal de $w_i$), al tiempo que los desplazamientos del campo $D(x,y)$ se atenúan progresivamente. El ajuste adaptativo de Adam, la suavidad de la interpolación bilineal y la contención de saltos bruscos mediante regularización y consistencia de luminancia favorecen esta estabilidad numérica.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/curva_convergencia.png}
+    \caption{Evolución empírica de la función de coste $\mathcal{L}_{\text{total}}$ a lo largo de $1000$ épocas: descenso rápido inicial hasta estabilizarse en torno a la época $220$ y ligero ascenso posterior debido al crecimiento de la rampa temporal $w_i$.}
+    \label{fig:curva_convergencia}
 \end{figure}
 
 \section{Implementación}
@@ -302,13 +324,6 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
     \label{fig:evolucion_campo}
 \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{Figures/curva_convergencia.png}
-    \caption{Curva de convergencia de la función de pérdida a lo largo de las épocas generada mediante \texttt{visualizar\_convergencia}.}
-    \label{fig:curva_convergencia}
-\end{figure}
-
     \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} \cite{lhoest2021datasets} de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y calcula el FID global \cite{heusel2017gans} mediante descomposición en valores singulares (SVD) para evitar inestabilidades numéricas con muestras reducidas.
 
     \item \textbf{Script ampliado de consola y módulo Python (\texttt{style\_transfer\_v2.py}):} Se ha desarrollado una interfaz reutilizable que traslada fuera del cuaderno todas las mejoras anteriores (matrices de Gram rápidas, regularización espacial y pérdida de luminancia) con los hiperparámetros óptimos preconfigurados, permitiendo procesar tanto parejas individuales como matrices $N \times M$ completas desde terminal o desde otros scripts.
@@ -350,7 +365,7 @@ Estilo & WikiArt \cite{saleh2015large} & \texttt{n\_por\_categoria} imágenes en
 \hline
 \texttt{lpips\_final} & Distancia perceptual LPIPS (AlexNet) entre la imagen deformada y la de contenido \cite{krizhevsky2012imagenet, zhang2018unreasonable} & Menor es mejor \\
 \hline
-\texttt{mi\_final} & Información mutua global entre ambas imágenes; se calcula como $-\texttt{loss\_fn\_MI}$, porque MONAI devuelve $-\mathrm{MI}$ \cite{viola1997alignment, cardoso2022monai} & Mayor es mejor \\
+\texttt{mi\_final} & Información mutua global entre ambas imágenes, se calcula como $-\texttt{loss\_fn\_MI}$, porque MONAI devuelve $-\mathrm{MI}$ \cite{viola1997alignment, cardoso2022monai} & Mayor es mejor \\
 \hline
 \texttt{lum\_error\_L1} & Error $L_1$ medio entre las luminancias (escala de grises) de la imagen deformada y la de contenido \cite{itur1995bt601} & Menor es mejor \\
 \hline
@@ -425,7 +440,14 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
 
 \vspace{0.3cm}
 
-\noindent La Tabla~\ref{tab:etapa1} recoge los resultados medios obtenidos en esta primera etapa. A partir de ellos, las conclusiones que acotaron la Etapa 2 fueron:
+\noindent La Tabla~\ref{tab:etapa1} recoge los resultados medios obtenidos en esta primera etapa, confirmando en la práctica la convergencia estable y su dependencia respecto a la calibración de hiperparámetros señaladas en el apartado~\ref{sec:convergencia}. A partir de ellos, las conclusiones que acotaron la Etapa 2 fueron:
+\begin{itemize}
+    \item \textbf{Tasa de aprendizaje:} como previamente ya se afirmaba en el artículo, el valor original ($3\cdot10^{-3}$) ofrece el mejor equilibrio. Subirlo a $10^{-2}$ inestabiliza el campo (mayor energía de deformación y dispersión) y bajarlo a $5\cdot10^{-4}$ ralentiza la convergencia.
+    \item \textbf{Pérdida estructural:} prescindir de LPIPS (\texttt{solo\_MI}) degrada la geometría, mientras que subir $\beta$ a 25 apenas mejora la métrica perceptual y empeora la información mutua y el error de brillo. Se mantiene $\beta=10$.
+    \item \textbf{Estilo:} las matrices de Gram \cite{gatys2015neural} con $\gamma=1$ superan a \texttt{adain} \cite{huang2017arbitrary} en todas las métricas, mientras que $\gamma=5$ empieza a degradar la estructura (LPIPS 0,3231). Por su parte, \texttt{adain} con $\gamma=0{,}5$ desestabiliza la deformación (la energía de curvatura se dispara). Se selecciona \texttt{gram}.
+    \item \textbf{Regularización:} incluso con pesos suaves, ambos términos frenan en exceso el desplazamiento y empeoran LPIPS. Solo \texttt{grad} con $\delta=0{,}01$ mantiene una buena información mutua y mejora el error de luminancia. Se selecciona \texttt{grad}.
+    \item \textbf{Luminancia:} es la mejora más determinante, con $\lambda=5$ el error de brillo \cite{itur1995bt601} cae más de un 70\,\% respecto a la base y se obtienen además los mejores valores de LPIPS e información mutua de la etapa.
+\end{itemize}
 
 \begin{table}[h]
 \centering
@@ -462,14 +484,6 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
 \caption{Etapa 1 (\textit{One-at-a-Time}, $256\times256$ px, 500 épocas salvo en el factor de convergencia): media sobre las 6 parejas. Las desviaciones típicas y tiempos se conservan en \texttt{resultados\_etapa1.csv}.}
 \label{tab:etapa1}
 \end{table}
-
-\begin{itemize}
-    \item \textbf{Tasa de aprendizaje:} como previamente ya se afirmaba en el artículo, el valor original ($3\cdot10^{-3}$) ofrece el mejor equilibrio; subirlo a $10^{-2}$ inestabiliza el campo (mayor energía de deformación y dispersión) y bajarlo a $5\cdot10^{-4}$ ralentiza la convergencia.
-    \item \textbf{Pérdida estructural:} prescindir de LPIPS (\texttt{solo\_MI}) degrada la geometría, mientras que subir $\beta$ a 25 apenas mejora la métrica perceptual y empeora la información mutua y el error de brillo. Se mantiene $\beta=10$.
-    \item \textbf{Estilo:} las matrices de Gram \cite{gatys2015neural} con $\gamma=1$ superan a \texttt{adain} \cite{huang2017arbitrary} en todas las métricas, mientras que $\gamma=5$ empieza a degradar la estructura (LPIPS 0,3231); por su parte, \texttt{adain} con $\gamma=0{,}5$ desestabiliza la deformación (la energía de curvatura se dispara). Se selecciona \texttt{gram}.
-    \item \textbf{Regularización:} incluso con pesos suaves, ambos términos frenan en exceso el desplazamiento y empeoran LPIPS; solo \texttt{grad} con $\delta=0{,}01$ mantiene una buena información mutua y mejora el error de luminancia. Se selecciona \texttt{grad}.
-    \item \textbf{Luminancia:} es la mejora más determinante; con $\lambda=5$ el error de brillo \cite{itur1995bt601} cae más de un 70\,\% respecto a la base y se obtienen además los mejores valores de LPIPS e información mutua de la etapa.
-\end{itemize}
 
 \subsubsection{Etapa 2: cruce factorial dirigido}
 
@@ -538,7 +552,7 @@ $\delta_{\text{Reg}}$ (\texttt{grad}) & 0,0; 0,002 & Comprobar si un peso cinco 
 
 \vspace{0.3cm}
 
-\noindent Conviene matizar esta selección. La configuración ganadora no es la mejor en cada métrica por separado: en la rejilla, el mínimo de LPIPS es 0,2188 y el máximo de información mutua es 0,9665, mientras que la ganadora obtiene 0,2225 y 0,9421. Sin embargo, estas diferencias son muy inferiores a la dispersión entre parejas (desviaciones típicas de en torno a 0,06 en LPIPS y 0,25 en información mutua), por lo que las configuraciones de la rejilla con $\lambda=5$ son prácticamente equivalentes en fidelidad y la elección se decide por el campo de desplazamiento más suave y por poder transferir más estilo.
+\noindent Conviene matizar esta selección, ya que la configuración ganadora no es la mejor en cada métrica por separado. Por ejemplo, en la rejilla el mínimo de LPIPS es 0,2188 y el máximo de información mutua es 0,9665, mientras que la ganadora obtiene 0,2225 y 0,9421. Sin embargo, estas diferencias son muy inferiores a la dispersión entre parejas (desviaciones típicas de en torno a 0,06 en LPIPS y 0,25 en información mutua), por lo que las configuraciones de la rejilla con $\lambda=5$ son prácticamente equivalentes en fidelidad y la elección se decide por el campo de desplazamiento más suave y por poder transferir más estilo.
 
 \subsubsection{Etapa 3: escalabilidad y validación final}
 
@@ -584,9 +598,9 @@ Base (E1, \texttt{base\_500ep}) & 0,3254 & 0,8956 & 0,1860 & 0,7095 & 2,0639 \\ 
 \texttt{grad\_0.01} (E1) & 0,3317 & 0,9178 & 0,1563 & 0,0476 & 0,1273 \\ \hline
 \texttt{lum\_5.0} (E1) & 0,2196 & 0,9427 & 0,0522 & 0,4760 & 1,4622 \\ \hline
 Ganadora \texttt{gram2.5\_lum5.0\_grad0.002} (E2) & 0,2225 & 0,9421 & 0,0522 & 0,1670 & 0,5371 \\ \hline
-Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981 & 0,3290 \\ \hline
+Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981 & 0,3290 \\ \hline
 \end{tabular}
-\caption{Evolución de las métricas medias desde la configuración base hasta la configuración final. Las filas E1 y E2 usan $256\times256$ px y 500 épocas; la fila E3 usa $512\times512$ px y 1000 épocas, por lo que solo es comparable de forma orientativa.}
+\caption{Evolución de las métricas medias desde la configuración base hasta la configuración final. Las filas E1 y E2 usan $256\times256$ px y 500 épocas, la fila E3 usa $512\times512$ px y 1000 épocas, por lo que solo es comparable de forma orientativa.}
 \label{tab:comparativa}
 \end{table}
 
@@ -597,7 +611,7 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 \begin{figure}[h]
 \centering
 \includegraphics[width=\textwidth]{Figures/cruces_propios.png}
-\caption{Resultados de la configuración final sobre $3\times5$ combinaciones. La fila superior muestra las cinco imágenes de estilo y la columna izquierda las tres imágenes de contenido; el bloque interior contiene los $15$ resultados.}
+\caption{Resultados de la configuración final sobre $3\times5$ combinaciones. La fila superior muestra las cinco imágenes de estilo y la columna izquierda las tres imágenes de contenido. El bloque interior contiene los $15$ resultados.}
 \label{fig:cruces}
 \end{figure}
 
@@ -618,7 +632,7 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 \noindent El cuaderno está diseñado para ejecutarse preferentemente en Google Colab \cite{bisong2019google} por su disponibilidad gratuita de GPU, aunque también puede ejecutarse en un entorno local de Jupyter \cite{kluyver2016jupyter} asumiendo tiempos de cómputo mayores si no se dispone de aceleración gráfica. Su ejecución se realiza en los siguientes pasos:
 
 \begin{enumerate}
-    \item \textbf{Apertura y puesta en marcha:} El archivo \texttt{notebook\_didactico.ipynb} puede abrirse directamente en Google Colab desde GitHub; basta con activar la aceleración por hardware y lanzar la primera celda, que clona el proyecto e instala las dependencias. En un equipo local ya configurado, debe omitirse esa primera celda y comenzar directamente por las importaciones.
+    \item \textbf{Apertura y puesta en marcha:} El archivo \texttt{notebook\_didactico.ipynb} puede abrirse directamente en Google Colab desde GitHub, basta con activar la aceleración por hardware y lanzar la primera celda, que clona el proyecto e instala las dependencias. En un equipo local ya configurado, debe omitirse esa primera celda y comenzar directamente por las importaciones.
     \item \textbf{Ejecución inicial:} Las celdas de definición deben ejecutarse en orden descendente la primera vez para inicializar la arquitectura, las funciones de pérdida y el bucle principal.
     \item \textbf{Prueba con imágenes propias:} Para estilizar una pareja concreta, basta con actualizar las rutas de entrada en la celda de ejemplo y ejecutar la llamada de transferencia. El cuaderno muestra en pantalla la comparativa final junto con la evolución intermedia, el mapa de desplazamiento vectorial y la curva de convergencia.
     \item \textbf{Reproducción del estudio experimental:} Las secciones finales permiten lanzar las tres etapas del \textit{benchmark} (guardando los registros CSV en Google Drive cuando se usa Colab, o en \texttt{resultados/} en local) y editar las listas de imágenes del caso de estudio para generar matrices personalizadas.
@@ -676,7 +690,7 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 \noindent A modo de muestra representativa del proceso de trabajo, se resumen tres interacciones significativas indicando qué propuesta se aprovechó y qué se modificó o descartó:
 
 \begin{itemize}
-    \item \textbf{Incorporación de la pérdida de consistencia de luminancia:} Tras observar inversiones de brillo en las pruebas iniciales (\textit{Plaza de España} con \textit{El Grito}), se preguntó: \textit{«¿Lo de la inversión de brillo es algo que se pueda arreglar fácil en el código como aportación propia a nuestro trabajo o mejor no meternos?»}. Aunque en una primera respuesta la IA desaconsejó tocar el algoritmo base para no alterar la formulación original, el equipo decidió explorar la solución. Se aprovechó la formulación $L_1$ sobre luminancia perceptual Rec.~601 ($Y = 0{,}299R + 0{,}587G + 0{,}114B$) \cite{itur1995bt601} aplicada sin rampa temporal desde la época~0, pero se encapsuló en una función propia (\texttt{luminance\_loss}) y se simplificó su redacción en la memoria; esta aportación acabó siendo una de las mejoras más determinantes del estudio.
+    \item \textbf{Incorporación de la pérdida de consistencia de luminancia:} Tras observar inversiones de brillo en las pruebas iniciales (\textit{Plaza de España} con \textit{El Grito}), se preguntó: \textit{«¿Lo de la inversión de brillo es algo que se pueda arreglar fácil en el código como aportación propia a nuestro trabajo o mejor no meternos?»}. Aunque en una primera respuesta la IA desaconsejó tocar el algoritmo base para no alterar la formulación original, el equipo decidió explorar la solución. Se aprovechó la formulación $L_1$ sobre luminancia perceptual Rec.~601 ($Y = 0{,}299R + 0{,}587G + 0{,}114B$) \cite{itur1995bt601} aplicada sin rampa temporal desde la época~0, pero se encapsuló en una función propia (\texttt{luminance\_loss}) y se simplificó su redacción en la memoria. Esta aportación acabó siendo una de las mejoras más determinantes del estudio.
     \item \textbf{Diseño secuencial del \textit{benchmark} y ajuste de hiperparámetros:} Al plantear la evaluación experimental, se solicitó: \textit{«Piensa en si los valores con los que estamos experimentando son los más apropiados y si son la cantidad apropiada»}. Se aprovechó la estructura en tres etapas (cribado \textit{One-at-a-Time}, cruce factorial y validación $6\times6$), el uso de $256\times256$~px para el cribado y el cálculo exacto del FID mediante SVD \cite{heusel2017gans}. Por el contrario, se tuvieron que descartar los niveles iniciales propuestos para regularización ($\delta_{\text{Reg}} \in \{0{,}2;\,1{,}5\}$) y estilo \texttt{adain} \cite{huang2017arbitrary} ($\{1{,}0;\,5{,}0\}$) al comprobar en GPU que congelaban o desestabilizaban la deformación, reajustándolos a $\{0{,}01;\,0{,}05\}$ y $\{0{,}1;\,0{,}5\}$ antes de repetir la Etapa~1.
     \item \textbf{Modularización del bucle de entrenamiento mediante \textit{callbacks}:} Para capturar estados intermedios sin duplicar el código del bucle principal, se consultó: \textit{«Para recoger las etapas lo suyo es explicarlo aparte de la explicación sobre el bucle, ¿habría alguna forma de abordarlo?»}. Se aprovechó la propuesta de introducir un parámetro observador (\texttt{callback=None}) en \texttt{style\_transfer} que almacena instantáneas en CPU sin afectar al grafo de gradientes, permitiendo reutilizar una única función tanto en las gráficas de evolución como en el motor de pruebas. En cambio, se descartó una función redundante que repetía las mismas imágenes intermedias y se modificó \texttt{visualizar\_evolucion\_y\_campo} para extraer la gráfica de pérdida a una función independiente (\texttt{visualizar\_convergencia}).
 \end{itemize}

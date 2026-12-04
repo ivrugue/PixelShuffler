@@ -1,24 +1,24 @@
 # Fdb version 4
-["bibtex build/main"] 1796392936.45234 "build/main.aux" "build/main.bbl" "build/main" 1796392946.57043 0
+["bibtex build/main"] 1796406998.96772 "build/main.aux" "build/main.bbl" "build/main" 1796407136.00353 0
   "./referencias.bib" 1796294905.07424 9809 d377b9b054660ac7779f36651353968d ""
-  "build/main.aux" 1796392944.19642 17538 39cdcb5c8d10af35e1e08ab5bac503d4 "pdflatex"
+  "build/main.aux" 1796407133.7556 18255 3fdd04254e8ceceaba3e9cce5a1e995a "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bst/base/plain.bst" 1794307852.5145 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
   (generated)
   "build/main.bbl"
   "build/main.blg"
   (rewritten before read)
-["pdflatex"] 1796392937.51276 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796392946.5746 0
-  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796392944.19642 17538 39cdcb5c8d10af35e1e08ab5bac503d4 "pdflatex"
+["pdflatex"] 1796407129.04822 "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.pdf" "main" 1796407136.01295 0
+  "C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.aux" 1796407133.7556 18255 3fdd04254e8ceceaba3e9cce5a1e995a "pdflatex"
   "Figures/cruces_propios.png" 1796316271.09392 1303147 e4e638499eda48acf427e9636a22b798 ""
   "Figures/curva_convergencia.png" 1796317872.81891 33501 6677be00bcb014383d27d7c0d2c76b9d ""
   "Figures/diagrama_pipeline_mac_impresionismo.png" 1796316905.70998 1573097 0fa4e93022df7ce8ed14f07acc8f0137 ""
   "Figures/evolucion_y_campo.png" 1796317861.21807 1035841 c02482ee7db80a4ab7d50a2881cffe61 ""
   "Figures/linea_temporal_mac_impresionismo.png" 1796392712.0753 1491924 ebfbc2d3af4f2ac3366c6ab4063cc682 ""
-  "build/main.aux" 1796392944.19642 17538 39cdcb5c8d10af35e1e08ab5bac503d4 "pdflatex"
-  "build/main.bbl" 1796392937.30707 7662 5ad9d330c6c8d1b91c4169c6be9be145 "bibtex build/main"
-  "build/main.out" 1796392944.21192 8401 f4a8bd5e6cac001c5d848b3156a0b944 "pdflatex"
-  "build/main.toc" 1796392944.21291 3871 196ca1938c98a9ff5c6d4110e7fd395f "pdflatex"
-  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796392928.90015 89712 e5a2c7e57a2ff2b611a9e4f858eed1b0 ""
+  "build/main.aux" 1796407133.7556 18255 3fdd04254e8ceceaba3e9cce5a1e995a "pdflatex"
+  "build/main.bbl" 1796406999.45325 7662 5ad9d330c6c8d1b91c4169c6be9be145 "bibtex build/main"
+  "build/main.out" 1796407133.77079 8989 a0bd123537b71d86770384da2f6b4869 "pdflatex"
+  "build/main.toc" 1796407133.77379 4109 67b9b64cb7a40e5b3d9687e3db0bc2d2 "pdflatex"
+  "c:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/main.tex" 1796407126.90575 92457 a4fa34a3af5a627fb99d3ca9f73763bf ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1794308033.58779 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1794308033.59082 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1794308033.59145 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
