@@ -215,7 +215,7 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \vspace{0.3cm}
 
-\noindent En la práctica, sin embargo, hemos observado que el método converge de forma estable en todas las pruebas realizadas siempre que la tasa de aprendizaje y los pesos de las pérdidas se mantengan dentro de rangos bien calibrados. Como muestra el ejemplo de la Figura~\ref{fig:curva_convergencia}, el error cae con rapidez al inicio mientras se alinean los contornos y se estabiliza en torno a la época $220$ (con un leve ascenso posterior debido al crecimiento lineal de $w_i$), al tiempo que los desplazamientos del campo $D(x,y)$ se atenúan progresivamente. El ajuste adaptativo de Adam, la suavidad de la interpolación bilineal y la contención de saltos bruscos mediante regularización y consistencia de luminancia favorecen esta estabilidad numérica.
+\noindent En la práctica, sin embargo, hemos observado que el método converge de forma estable en todas las pruebas realizadas siempre que la tasa de aprendizaje y los pesos de las pérdidas se mantengan dentro de rangos bien calibrados. Como muestra el ejemplo de la Figura~\ref{fig:curva_convergencia}, el error cae con rapidez al inicio mientras se alinean los contornos y se estabiliza en torno a la época $220$ (con un leve ascenso posterior debido al crecimiento lineal de $w_i$), al tiempo que los desplazamientos del campo $D(x,y)$ se atenúan progresivamente. El ajuste adaptativo de Adam \cite{kingma2015adam}, la suavidad de la interpolación bilineal y la contención de saltos bruscos mediante regularización y consistencia de luminancia favorecen esta estabilidad numérica.
 
 \begin{figure}[h]
     \centering
@@ -834,6 +834,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 03/12/2026 & 0,5 & Iván & Seguimiento 3: Sesión en clase\\\hline
 03/12/2026 & 0,5 & Adrián & Seguimiento 3: Sesión en clase\\\hline
 03/12/2026 & 0,5 & Luis & Seguimiento 3: Sesión en clase\\\hline
+04/12/2026 & 0,75 & Iván & Memoria: Explicación de criterio de parada y convergencia \\\hline
 
 \noalign{\vspace{6pt}}
 \caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
