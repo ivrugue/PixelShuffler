@@ -8,6 +8,7 @@
 \usepackage{longtable}
 \usepackage[table]{xcolor}
 \usepackage{tabularx}
+\usepackage{float}
 
 %% Sets page size and margins
 \usepackage[a4paper,top=3cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=2cm]{geometry}
@@ -81,13 +82,6 @@ PixelShuffler, transferencia de estilo, traducción imagen a imagen, Informació
 D = \mathcal{N}_\theta(C, S)
 \]
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=\textwidth]{./Figures/diagrama_pipeline_mac_impresionismo.png}\caption{Diagrama de flujo para mostrar el funcionamiento de la red neuronal}
-    \label{fig:cruces}
-\end{figure}
-
-
 \begin{definicion}
 Definimos una transformación espacial $\mathbf{d}$ como una función continua de dos variables sobre el dominio de coordenadas $\Omega \subset \mathbb{R}^2$:
 
@@ -119,8 +113,6 @@ D : \Omega &\longrightarrow \mathbb{R}^2 \\
 
 \noindent En el caso práctico, $D$ vendrá dado por un tensor $M_D \in \mathbb{R}^{H \times W \times 2}$, donde el canal 1 almacenará los desplazamientos horizontales $\Delta x$ y el canal 2 contendrá los desplazamientos verticales $\Delta y$ \cite{zamzam2025pixelshuffler}.
 
-\newpage 
-
 \subsubsection{Remuestreo continuo y obtención de la imagen deformada}
 
 \noindent Una vez estimado el campo vectorial de desplazamientos $D$, se obtiene la imagen transformada $S_{\text{deformed}}$ evaluando la imagen de estilo original en las coordenadas desplazadas \cite{zamzam2025pixelshuffler}:
@@ -132,10 +124,9 @@ S_{\text{deformed}}(x, y) = S\big(x + \Delta x, \, y + \Delta y\big)
 \begin{figure}[h]
     \centering
     \includegraphics[width=\textwidth]{./Figures/linea_temporal_mac_impresionismo.png}
-    \caption{Linea temporal}
-    \label{fig:cruces}
+    \caption{Evolución progresiva de $S_{\text{deformed}}$ desde la inicialización hasta la convergencia}
+    \label{fig:evolucion}
 \end{figure}
-
 
 \noindent Dado que los desplazamientos $(\Delta x, \Delta y)$ toman valores reales continuos y no necesariamente enteros, las coordenadas destino suelen recaer en posiciones intermedias entre píxeles. Para evaluar estas coordenadas continuas sobre la rejilla discreta de la imagen, se aplica interpolación bilineal a partir de los cuatro píxeles vecinos más cercanos, replicando los valores del borde si algún desplazamiento sale del dominio $\Omega$. Esta operación resulta suave y diferenciable, lo que permite que los gradientes fluyan durante el entrenamiento para actualizar los pesos de la red.
 
@@ -204,6 +195,12 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 \]
 
 \noindent donde $\eta$ representa la tasa de aprendizaje (\textit{learning rate}), que determina la longitud de paso en cada actualización. Tras completar el número de iteraciones fijado, la red converge hacia el campo óptimo $D^*$ que produce la imagen final $S_{\text{deformed}}$ con la estructura de $C$ y los píxeles reordenados de $S$ \cite{zamzam2025pixelshuffler}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{./Figures/diagrama_pipeline_mac_impresionismo.png}\caption{Diagrama general del flujo de optimización de PixelShuffler}
+    \label{fig:cruces}
+\end{figure}
 
 \section{Implementación}
 
@@ -297,6 +294,20 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
         \item \textbf{Registro de etapas intermedias:} Pasamos como parámetro al bucle principal una función observadora (\texttt{crear\_observador\_evolucion}) que guarda en memoria cómo va cambiando la pérdida en cada época y captura tanto la imagen como el campo de desplazamientos en varias etapas clave.
         \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), mostrar cuadrículas estáticas junto a mapas de calor y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}), y generar animaciones interactivas fotograma a fotograma del proceso completo (\texttt{crear\_animacion\_evolucion}).
     \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/evolucion_y_campo.png}
+    \caption{Evolución temporal de la imagen deformada y magnitud/vectores del campo de desplazamiento $D(x,y)$ generados mediante \texttt{visualizar\_evolucion\_y\_campo}.}
+    \label{fig:evolucion_campo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/curva_convergencia.png}
+    \caption{Curva de convergencia de la función de pérdida a lo largo de las épocas generada mediante \texttt{visualizar\_convergencia}.}
+    \label{fig:curva_convergencia}
+\end{figure}
 
     \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} \cite{lhoest2021datasets} de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y calcula el FID global \cite{heusel2017gans} mediante descomposición en valores singulares (SVD) para evitar inestabilidades numéricas con muestras reducidas.
 
@@ -561,7 +572,7 @@ FID global $\downarrow$ & 385,28 \\ \hline
 
 \noindent Respecto al FID global, al comparar las $n=36$ imágenes generadas en la Etapa 3 con las $m=6$ obras de estilo, todas a $512\times512$ px, se obtiene un valor de 385,28. Esta cifra es elevada debido principalmente al reducido tamaño muestral. El FID estima distribuciones en un espacio de 2048 características, por lo que requiere cientos de imágenes para estabilizarse: con solo 6 obras de referencia y 36 generadas, las matrices de covarianza quedan muy infraestimadas y el indicador se dispara artificialmente \cite{chong2020effectively}. A modo de contraste, el artículo original evalúa 800 cruces ($20\times40$) \cite{zamzam2025pixelshuffler, chung2024style}. Por ello, este valor no es comparable con los del estudio original y se utiliza únicamente como referencia interna del lote.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -582,8 +593,6 @@ Misma configuración que E2, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,966
 \subsection{Ejemplos cualitativos}
 
 \noindent Como complemento a la evaluación sistemática sobre COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, se aplicó la configuración final de la Etapa 3 a un conjunto reducido de $3\times5=15$ combinaciones seleccionadas manualmente: tres imágenes de contenido y cinco de estilo (Figura~\ref{fig:cruces}). Este mosaico compacto permite inspeccionar con mayor detalle el comportamiento visual sobre geometrías y técnicas gráficas distintas a las de las etapas anteriores.
-
-\newpage
 
 \begin{figure}[h]
 \centering
