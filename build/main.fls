@@ -191,6 +191,10 @@ INPUT c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm
+INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
+INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
+INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt9.tfm
 INPUT c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map
 INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc
 INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc
@@ -213,9 +217,6 @@ INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm
-INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
-INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
-INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt10.tfm
 OUTPUT C:/Users/USER/Documents/COLEGIO/UNIVERSIDAD/4º CARRERA/PID/PixelShuffler/build/main.toc
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbx12.tfm
@@ -249,12 +250,12 @@ INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ts1-lmr10.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbx7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbx5.tfm
-INPUT ./Figures/evolucion_y_campo.png
-INPUT ./Figures/evolucion_y_campo.png
-INPUT ./Figures/evolucion_y_campo.png
-INPUT ./Figures/evolucion_y_campo.png
-INPUT ./Figures/evolucion_y_campo.png
 INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc
+INPUT ./Figures/evolucion_y_campo.png
+INPUT ./Figures/evolucion_y_campo.png
+INPUT ./Figures/evolucion_y_campo.png
+INPUT ./Figures/evolucion_y_campo.png
+INPUT ./Figures/evolucion_y_campo.png
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtt8.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbxi10.tfm
@@ -296,6 +297,7 @@ INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi9.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr5.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb
@@ -304,10 +306,12 @@ INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri8.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri9.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy5.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy9.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtk10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb
+INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb
 INPUT c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb

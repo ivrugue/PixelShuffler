@@ -6,19 +6,19 @@
 \contentsline {subsubsection}{\numberline {2.2.1}Estimación del campo de deformación}{3}{subsubsection.2.2.1}%
 \contentsline {subsubsection}{\numberline {2.2.2}Remuestreo continuo y obtención de la imagen deformada}{4}{subsubsection.2.2.2}%
 \contentsline {subsection}{\numberline {2.3}Criterio de optimización}{5}{subsection.2.3}%
-\contentsline {subsubsection}{\numberline {2.3.1}Fundamentos de teoría de la información}{5}{subsubsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {2.3.2}Formulación de las funciones de coste}{5}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.1}Información Mutua}{5}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Formulación de las funciones de coste}{6}{subsubsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.4}Optimización iterativa}{6}{subsection.2.4}%
 \contentsline {subsubsection}{\numberline {2.4.1}Actualización de parámetros de la red}{6}{subsubsection.2.4.1}%
 \contentsline {subsubsection}{\numberline {2.4.2}Criterio de parada y análisis de convergencia}{7}{subsubsection.2.4.2}%
 \contentsline {section}{\numberline {3}Implementación}{7}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Entorno tecnológico}{7}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Arquitectura y modularización del proyecto}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.2}Arquitectura y modularización del proyecto}{9}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}Flujo de ejecución}{9}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}Aportaciones originales}{10}{subsection.3.4}%
 \contentsline {section}{\numberline {4}Experimentación}{11}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Datos}{11}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Métricas de comparación}{12}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.2}Métricas de comparación}{11}{subsection.4.2}%
 \contentsline {subsubsection}{\numberline {4.2.1}Distancia de Fréchet de Inception (FID)}{12}{subsubsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.3}Registro de resultados}{12}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{13}{subsection.4.4}%

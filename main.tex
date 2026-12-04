@@ -35,6 +35,10 @@ Este trabajo analiza, explica de forma didáctica y amplía experimentalmente \t
 
 \noindent \textbf{Palabras clave:}
 PixelShuffler, transferencia de estilo, traducción imagen a imagen, Información Mutua, deformación continua.
+
+\vspace{0.3cm}
+
+\noindent \textbf{Repositorio del proyecto:} \url{https://github.com/ivrugue/PixelShuffler}
 \end{abstract}
 
 \newpage
@@ -83,7 +87,7 @@ D = \mathcal{N}_\theta(C, S)
 \]
 
 \begin{definicion}
-Definimos una transformación espacial $\mathbf{d}$ como una función continua de dos variables sobre el dominio de coordenadas $\Omega \subset \mathbb{R}^2$:
+Definimos una transformación espacial $\mathbf{d}$ como una función continua de dos variables sobre el dominio espacial de coordenadas de la imagen $\Omega = [0, W-1] \times [0, H-1] \subset \mathbb{R}^2$:
 
 \[
 \begin{aligned}
@@ -128,11 +132,11 @@ S_{\text{deformed}}(x, y) = S\big(x + \Delta x, \, y + \Delta y\big)
     \label{fig:evolucion}
 \end{figure}
 
-\noindent Dado que los desplazamientos $(\Delta x, \Delta y)$ toman valores reales continuos y no necesariamente enteros, las coordenadas destino suelen recaer en posiciones intermedias entre píxeles. Para evaluar estas coordenadas continuas sobre la rejilla discreta de la imagen, se aplica interpolación bilineal a partir de los cuatro píxeles vecinos más cercanos, replicando los valores del borde si algún desplazamiento sale del dominio $\Omega$. Esta operación resulta suave y diferenciable, lo que permite que los gradientes fluyan durante el entrenamiento para actualizar los pesos de la red.
+\noindent Dado que los desplazamientos $(\Delta x, \Delta y)$ toman valores reales continuos y no necesariamente enteros, las coordenadas destino suelen recaer en posiciones intermedias entre píxeles. Para evaluar estas coordenadas continuas sobre la rejilla discreta de la imagen, se aplica interpolación bilineal como una media ponderada de los cuatro píxeles vecinos más cercanos, replicando los valores del borde si algún desplazamiento sale del dominio $\Omega$. Esta operación resulta suave y diferenciable, lo que permite que los gradientes fluyan durante el entrenamiento para actualizar los pesos de la red.
 
 \subsection{Criterio de optimización}
 
-\subsubsection{Fundamentos de teoría de la información}
+\subsubsection{Información Mutua}
 
 \noindent Para guiar el movimiento de los píxeles sin destruir la coherencia visual, el criterio principal del método se fundamenta en la teoría de la información \cite{shannon1948mathematical, viola1997alignment}.
 
@@ -152,7 +156,7 @@ Sean $X$ e $Y$ dos variables aleatorias, definimos la información mutua entre e
 \noindent Esta magnitud cuantifica la dependencia estadística entre $X$ e $Y$, indicando hasta qué punto conocer el valor de una de las variables nos permite predecir o reducir la incertidumbre sobre la otra.
 \end{definicion}
 
-\vspace{0.3cm}
+\vspace{0.1cm}
 
 \begin{proposicion}
 Sean $X$ e $Y$ dos variables aleatorias. Entonces:
@@ -161,7 +165,24 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 
 \vspace{0.3cm}
 
-\noindent Dado que la información mutua es siempre no negativa, el valor cero marca el límite inferior de ausencia total de relación estructural entre dos imágenes. Por tanto, maximizar $I(C; S_{\text{deformed}})$ aleja ambas imágenes de la independencia estadística, obligando a que los contornos y regiones de $S_{\text{deformed}}$ se alineen con los de $C$ sin exigir que sus colores RGB coincidan numéricamente \cite{viola1997alignment, zamzam2025pixelshuffler}.
+\noindent Dado que la información mutua es siempre no negativa, esta propiedad establece que $I(C; S_{\text{deformed}}) = 0$ marca el límite inferior de ausencia total de relación estructural entre ambas imágenes. Para calcular y maximizar $I(C; S_{\text{deformed}})$ sobre dos imágenes digitales, el rango continuo de intensidades se divide en $B$ intervalos discretos (\textit{bins}) y se construyen histogramas normalizados (estimados de forma suave y diferenciable para permitir el cálculo de gradientes). Denotando por $k_1, k_2 \in \{1, \dots, B\}$ a los índices de dichos niveles en $C$ y $S_{\text{deformed}}$, respectivamente, definimos:
+
+\begin{itemize}
+    \item \textbf{Histogramas marginales ($p_C(k_1)$ y $p_{S'}(k_2)$):} indican qué proporción de píxeles pertenece al nivel de intensidad $k_1$ en $C$ o al nivel $k_2$ en $S_{\text{deformed}}$, observando cada imagen por separado.
+    \item \textbf{Histograma conjunto ($p_{C,S'}(k_1, k_2)$):} mide con qué frecuencia coinciden simultáneamente el nivel $k_1$ en $C$ y el nivel $k_2$ en $S_{\text{deformed}}$ al superponer ambas imágenes y evaluar exactamente la misma coordenada espacial $(x, y)$.
+\end{itemize}
+
+\noindent A partir de estas distribuciones, la información mutua se obtiene sumando la aportación de cada pareja de niveles $(k_1, k_2)$:
+
+\[
+I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2) \ln \left( \frac{p_{C,S'}(k_1, k_2)}{p_C(k_1) \, p_{S'}(k_2)} \right)
+\]
+
+\noindent Aunque la suma recorre niveles de intensidad, la coherencia espacial queda recogida en $p_{C,S'}(k_1, k_2)$, ya que cada emparejamiento se contabiliza posición a posición. El cociente del logaritmo compara esa coincidencia espacial frente al puro azar: si no existe alineamiento geométrico, $p_{C,S'}(k_1, k_2) = p_C(k_1)p_{S'}(k_2)$ y el logaritmo se anula ($I = 0$). En cambio, cuando los contornos de $S_{\text{deformed}}$ encajan con los de $C$, determinados tonos del cuadro se agrupan de forma sistemática sobre las mismas regiones de la escena sin exigir igualdad numérica RGB, elevando el cociente y conservando intacta la paleta cromática de $S$ \cite{viola1997alignment, zamzam2025pixelshuffler}.
+
+\vspace{0.3cm}
+
+\noindent Sin embargo, al evaluar únicamente la regularidad estadística con que se emparejan $(k_1, k_2)$ y no su cercanía numérica, la información mutua es insensible a la polaridad del brillo. Asignar tonos oscuros a regiones iluminadas produce exactamente el mismo valor que la correspondencia inversa, lo que puede provocar una inversión del contraste lumínico de la escena.
 
 \subsubsection{Formulación de las funciones de coste}
 
@@ -201,7 +222,7 @@ Sean $X$ e $Y$ dos variables aleatorias. Entonces:
 \begin{figure}[h]
     \centering
     \includegraphics[width=\textwidth]{./Figures/diagrama_pipeline_mac_impresionismo.png}\caption{Diagrama general del flujo de optimización de PixelShuffler}
-    \label{fig:cruces}
+    \label{fig:esquema_red}
 \end{figure}
 
 \subsubsection{Criterio de parada y análisis de convergencia}
@@ -608,7 +629,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 
 \noindent Como complemento a la evaluación sistemática sobre COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, se aplicó la configuración final de la Etapa 3 a un conjunto reducido de $3\times5=15$ combinaciones seleccionadas manualmente: tres imágenes de contenido y cinco de estilo (Figura~\ref{fig:cruces}). Este mosaico compacto permite inspeccionar con mayor detalle el comportamiento visual sobre geometrías y técnicas gráficas distintas a las de las etapas anteriores.
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Figures/cruces_propios.png}
 \caption{Resultados de la configuración final sobre $3\times5$ combinaciones. La fila superior muestra las cinco imágenes de estilo y la columna izquierda las tres imágenes de contenido. El bloque interior contiene los $15$ resultados.}
