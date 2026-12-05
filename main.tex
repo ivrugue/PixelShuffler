@@ -125,7 +125,7 @@ D : \Omega &\longrightarrow \mathbb{R}^2 \\
 S_{\text{deformed}}(x, y) = S\big(x + \Delta x, \, y + \Delta y\big)
 \]
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{./Figures/linea_temporal_mac_impresionismo.png}
     \caption{Evolución progresiva de $S_{\text{deformed}}$ desde la inicialización hasta la convergencia}
@@ -190,17 +190,30 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
 \[\mathcal{L}_{\text{MI}} = - I(C; S_{\text{deformed}})\]
 
-\noindent Adicionalmente, para controlar el compromiso entre fidelidad geométrica, riqueza textural, suavidad del campo de vectores y consistencia lumínica, la función de coste total $\mathcal{L}_{\text{total}}$ integra términos complementarios ponderados mediante pesos configurables:
+\noindent Adicionalmente, para controlar el compromiso entre fidelidad geométrica, riqueza textural, suavidad del campo de vectores y consistencia lumínica, la función de coste total $\mathcal{L}_{\text{total}}$ integra términos complementarios ponderados mediante hiperparámetros configurables ($\alpha, \beta, \gamma, \delta, \lambda \ge 0$):
 
 \[\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{MI}} + \beta \, (w_i \cdot \mathcal{L}_{\text{LPIPS}}) + \gamma \, (w_i \cdot \mathcal{L}_{\text{Estilo}}) + \delta \, \mathcal{L}_{\text{Reg}} + \lambda \, \mathcal{L}_{\text{Lum}}\]
 
 \noindent donde:
 \begin{itemize}
-    \item $\mathcal{L}_{\text{LPIPS}}$ mide la distancia perceptual estructural entre $C$ y $S_{\text{deformed}}$ comparando las activaciones internas de una red preentrenada en cada posición de la imagen, evitando distorsiones geométricas graves \cite{zhang2018unreasonable}.
-    \item $\mathcal{L}_{\text{Estilo}}$ evalúa la similitud cromática y textural respecto a $S$ a partir de los mapas de características $F \in \mathbb{R}^{N_c \times M}$ (con $N_c$ canales y $M = H \cdot W$ posiciones espaciales) extraídos por una red preentrenada, bien mediante sus estadísticos globales de activación (medias y desviaciones típicas) \cite{huang2017arbitrary}, o bien mediante matrices de correlación de Gram ($G = F \cdot F^T$) \cite{gatys2015neural}.
-    \item $\mathcal{L}_{\text{Reg}}$ penaliza sobre el campo $D$ las variaciones espaciales bruscas de primer orden (que evita estiramientos o compresiones excesivas entre píxeles vecinos) o las curvaturas pronunciadas de segundo orden (que evita pliegues o dobleces irregulares), garantizando desplazamientos suaves y continuos \cite{balakrishnan2019voxelmorph, bookstein1989principal}.
-    \item $\mathcal{L}_{\text{Lum}}$ mide la diferencia media absoluta ($L_1$) entre los mapas de luminancia ($Y = 0.299R + 0.587G + 0.114B$) \cite{itur1995bt601} de $C$ y $S_{\text{deformed}}$. Dado que la información mutua evalúa solo dependencias estadísticas sin distinguir si una región es clara u oscura, en ocasiones invierte el brillo natural de la escena, oscureciendo zonas iluminadas o viceversa. Este término penaliza dichas discrepancias para asegurar que la distribución de luces y sombras respete la de la imagen de contenido.
-    \item $w_i \in [0, 0.1]$ es un factor de ponderación temporal creciente a lo largo de las iteraciones $i$ que permite que en las primeras épocas domine $\mathcal{L}_{\text{MI}}$ para desplazar libremente los píxeles hacia la estructura de $C$, introduciendo de forma progresiva las restricciones perceptuales ($\mathcal{L}_{\text{LPIPS}}$ y $\mathcal{L}_{\text{Estilo}}$) \cite{zamzam2025pixelshuffler}.
+    \item $\mathcal{L}_{\text{LPIPS}}$ mide la similitud estructural perceptual entre $C$ y $S_{\text{deformed}}$ \cite{zhang2018unreasonable}. Para comparar formas sin depender de que los colores RGB coincidan, ambas imágenes pasan por una red convolucional preentrenada cuyas capas intermedias actúan como detectores de bordes, orientaciones y contornos (\textit{activaciones internas}). $\mathcal{L}_{\text{LPIPS}}$ calcula la distancia euclídea entre estos mapas de rasgos zona a zona, penalizando desplazamientos que tuerzan o borren las siluetas principales de $C$.
+
+    \item $\mathcal{L}_{\text{Estilo}}$ evalúa si $S_{\text{deformed}}$ conserva el acabado visual y la textura de la obra original $S$ \cite{gatys2015neural, huang2017arbitrary}. Ambas imágenes pasan por una red preentrenada que extrae $N_c$ filtros de textura a lo largo de los $M = H \cdot W$ píxeles, agrupados en una matriz de características $F \in \mathbb{R}^{N_c \times M}$ (donde cada fila recoge la respuesta espacial de un filtro distinto, como trazos, rugosidad o contrastes). Para comparar ambos estilos sin importar en qué coordenada exacta aparezca cada pincelada, se emplean dos alternativas:
+    \begin{itemize}
+        \item \textbf{Estadísticos globales (AdaIN):} analiza cada filtro $c \in \{1, \dots, N_c\}$ por separado, comparando su media $\mu_c$ (activación promedio) y desviación típica $\sigma_c$ (dispersión o contraste) entre $S_{\text{deformed}}$ y $S$ para alinear la distribución cromática y de contraste global \cite{huang2017arbitrary}.
+        \item \textbf{Matrices de Gram:} calcula el producto matricial normalizado $G = \frac{1}{N_c M} F \cdot F^T \in \mathbb{R}^{N_c \times N_c}$, donde cada celda mide la correlación entre dos filtros distintos (es decir, con qué frecuencia aparecen juntos dos patrones visuales en el cuadro), y minimiza el error cuadrático medio entre las matrices de $S_{\text{deformed}}$ y $S$, capturando mejor las pinceladas y texturas locales \cite{gatys2015neural}.
+    \end{itemize}
+
+    \item $\mathcal{L}_{\text{Reg}}$ mide la regularidad física del campo de desplazamientos $D(x, y) = (\Delta x, \Delta y)$ promediando sobre todos los píxeles la magnitud de sus derivadas espaciales para garantizar movimientos suaves y continuos \cite{balakrishnan2019voxelmorph, bookstein1989principal}:
+    \begin{itemize}
+        \item \textbf{Primer orden (gradiente):} penaliza las diferencias de desplazamiento entre píxeles adyacentes ($\frac{\partial D}{\partial x}, \frac{\partial D}{\partial y}$), evitando estiramientos o compresiones excesivas (que un único píxel se expanda sobre zonas amplias o se aplaste) \cite{balakrishnan2019voxelmorph}.
+        \item \textbf{Segundo orden (curvatura):} penaliza las derivadas segundas del campo vectorial, evitando cambios bruscos de dirección que hagan que los píxeles vecinos se crucen o generen pliegues en la imagen \cite{bookstein1989principal}.
+    \end{itemize}
+
+    \item $\mathcal{L}_{\text{Lum}}$ corrige las inversiones de contraste lumínico provocadas por la información mutua calculando la diferencia media absoluta ($L_1$) entre los mapas de luminancia ($Y = 0.299R + 0.587G + 0.114B$) \cite{itur1995bt601} de $C$ y $S_{\text{deformed}}$, asegurando que la distribución de luces y sombras respete la de la imagen de contenido:
+    \[\mathcal{L}_{\text{Lum}}(C, S_{\text{deformed}}) = \frac{1}{HW} \sum_{x,y} \big| Y(C)_{x,y} - Y(S_{\text{deformed}})_{x,y} \big|\]
+
+    \item $w_i = \frac{i}{10 \cdot N_{\text{epochs}}} \in [0, 0.1)$ es una rampa lineal temporal a lo largo de las épocas $i \in \{0, \dots, N_{\text{epochs}}-1\}$ que introduce de forma gradual $\mathcal{L}_{\text{LPIPS}}$ y $\mathcal{L}_{\text{Estilo}}$ \cite{zamzam2025pixelshuffler}. Si ambas actuaran con fuerza desde la época $0$, bloquearían los desplazamientos largos: $\mathcal{L}_{\text{Estilo}}$ (que parte de error nulo al ser $S_{\text{deformed}} = S$) se opondría a deformar la textura original del cuadro, mientras que $\mathcal{L}_{\text{LPIPS}}$ (al comparar bordes zona a zona) penalizaría los estados intermedios borrosos que se producen mientras $\mathcal{L}_{\text{MI}}$ traslada las masas de color a través del lienzo. Una vez agrupadas las regiones principales, $w_i$ aumenta su peso para refinar los contornos y la textura. Por el contrario, $\mathcal{L}_{\text{Reg}}$ y $\mathcal{L}_{\text{Lum}}$ actúan con peso constante desde el inicio porque permiten traslaciones amplias siempre que sean suaves entre píxeles vecinos y respeten la orientación global de luces y sombras.
 \end{itemize}
 
 \subsection{Optimización iterativa}
@@ -219,7 +232,7 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
 \noindent donde $\eta$ representa la tasa de aprendizaje (\textit{learning rate}), que determina la longitud de paso en cada actualización. Tras completar el número de iteraciones fijado, la red converge hacia el campo óptimo $D^*$ que produce la imagen final $S_{\text{deformed}}$ con la estructura de $C$ y los píxeles reordenados de $S$ \cite{zamzam2025pixelshuffler}.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{./Figures/diagrama_pipeline_mac_impresionismo.png}\caption{Diagrama general del flujo de optimización de PixelShuffler}
     \label{fig:esquema_red}
@@ -238,7 +251,7 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
 \noindent En la práctica, sin embargo, hemos observado que el método converge de forma estable en todas las pruebas realizadas siempre que la tasa de aprendizaje y los pesos de las pérdidas se mantengan dentro de rangos bien calibrados. Como muestra el ejemplo de la Figura~\ref{fig:curva_convergencia}, el error cae con rapidez al inicio mientras se alinean los contornos y se estabiliza en torno a la época $220$ (con un leve ascenso posterior debido al crecimiento lineal de $w_i$), al tiempo que los desplazamientos del campo $D(x,y)$ se atenúan progresivamente. El ajuste adaptativo de Adam \cite{kingma2015adam}, la suavidad de la interpolación bilineal y la contención de saltos bruscos mediante regularización y consistencia de luminancia favorecen esta estabilidad numérica.
 
-\begin{figure}[h]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{Figures/curva_convergencia.png}
     \caption{Evolución empírica de la función de coste $\mathcal{L}_{\text{total}}$ a lo largo de $1000$ épocas: descenso rápido inicial hasta estabilizarse en torno a la época $220$ y ligero ascenso posterior debido al crecimiento de la rampa temporal $w_i$.}
@@ -330,12 +343,12 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
         \item \textbf{Regularización espacial del campo vectorial:} Se han conectado las funciones \texttt{GradEnergyLoss} (derivada de primer orden) \cite{balakrishnan2019voxelmorph} y \texttt{BendingEnergyLoss} (curvatura de segundo orden) \cite{bookstein1989principal} del módulo \texttt{networks/deform\_losses.py} para permitir suavizar el campo de desplazamientos $D(x, y)$ y prevenir estiramientos o pliegues irregulares entre píxeles vecinos.
     \end{itemize}
 
-    \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Probando el código original, detectamos que en ocasiones se asignaban tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa), dando resultados poco naturales a pesar de mantener la estructura original, ya que la Información Mutua evalúa únicamente dependencias estadísticas y es invariante frente a inversiones de contraste. Por ello se ha diseñado e incorporado una función de pérdida propia (\texttt{luminance\_loss}) que calcula la diferencia media absoluta ($L_1$) sobre el canal de luminancia perceptual \cite{itur1995bt601} entre $S_{\text{deformed}}$ y $C$ para preservar la distribución natural de luces y sombras.
+    \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Al probar el código original, detectamos que en ocasiones asignaba tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa) debido a la insensibilidad al contraste de la Información Mutua. Para corregir este efecto, diseñamos e incorporamos la función \texttt{luminance\_loss}, que implementa la penalización $L_1$ sobre el canal de luminancia perceptual ($\mathcal{L}_{\text{Lum}}$) para preservar la distribución natural de luces y sombras.
 
     \item \textbf{Seguimiento de la evolución y visualización del movimiento:} A diferencia del script original, que solo devuelve la imagen final, hemos añadido herramientas para ver qué ocurre durante el entrenamiento:
     \begin{itemize}
         \item \textbf{Registro de etapas intermedias:} Pasamos como parámetro al bucle principal una función observadora (\texttt{crear\_observador\_evolucion}) que guarda en memoria cómo va cambiando la pérdida en cada época y captura tanto la imagen como el campo de desplazamientos en varias etapas clave.
-        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), mostrar cuadrículas estáticas junto a mapas de calor y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}), y generar animaciones interactivas fotograma a fotograma del proceso completo (\texttt{crear\_animacion\_evolucion}).
+        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), mostrar cuadrículas estáticas junto a mapas de calor de magnitud euclídea ($\|D(x,y)\|_2 = \sqrt{(\Delta x)^2 + (\Delta y)^2}$) y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}), y generar animaciones interactivas del proceso completo (\texttt{crear\_animacion\_evolucion}).
     \end{itemize}
 
 \begin{figure}[H]
@@ -856,7 +869,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 03/12/2026 & 0,5 & Adrián & Seguimiento 3: Sesión en clase\\\hline
 03/12/2026 & 0,5 & Luis & Seguimiento 3: Sesión en clase\\\hline
 04/12/2026 & 0,75 & Iván & Memoria: Explicación de criterio de parada y convergencia \\\hline
-
+04/12/2026 & 0,75 & Iván & Memoria: Ampliación de explicación de información mutua \\\hline
 \noalign{\vspace{6pt}}
 \caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
 \label{tab:tiempos}

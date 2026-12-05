@@ -233,6 +233,11 @@ INPUT ./Figures/linea_temporal_mac_impresionismo.png
 INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmri7.tfm
+INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
+INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
+INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
+INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ts1-lmr10.tfm
+INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc
 INPUT ./Figures/diagrama_pipeline_mac_impresionismo.png
 INPUT ./Figures/diagrama_pipeline_mac_impresionismo.png
 INPUT ./Figures/diagrama_pipeline_mac_impresionismo.png
@@ -244,13 +249,8 @@ INPUT ./Figures/curva_convergencia.png
 INPUT ./Figures/curva_convergencia.png
 INPUT ./Figures/curva_convergencia.png
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmtk10.tfm
-INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
-INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
-INPUT c:/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
-INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ts1-lmr10.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbx7.tfm
 INPUT c:/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmbx5.tfm
-INPUT c:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc
 INPUT ./Figures/evolucion_y_campo.png
 INPUT ./Figures/evolucion_y_campo.png
 INPUT ./Figures/evolucion_y_campo.png
