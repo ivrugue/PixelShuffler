@@ -358,7 +358,7 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
     \label{fig:evolucion_campo}
 \end{figure}
 
-    \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} \cite{lhoest2021datasets} de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y calcula el FID global \cite{heusel2017gans} mediante descomposición en valores singulares (SVD) para evitar inestabilidades numéricas con muestras reducidas.
+    \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} \cite{lhoest2021datasets} de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y evalúa tanto métricas por pareja como el FID global del lote \cite{heusel2017gans}.
 
     \item \textbf{Script ampliado de consola y módulo Python (\texttt{style\_transfer\_v2.py}):} Se ha desarrollado una interfaz reutilizable que traslada fuera del cuaderno todas las mejoras anteriores (matrices de Gram rápidas, regularización espacial y pérdida de luminancia) con los hiperparámetros óptimos preconfigurados, permitiendo procesar tanto parejas individuales como matrices $N \times M$ completas desde terminal o desde otros scripts.
 \end{itemize}
@@ -870,6 +870,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 03/12/2026 & 0,5 & Luis & Seguimiento 3: Sesión en clase\\\hline
 04/12/2026 & 0,75 & Iván & Memoria: Explicación de criterio de parada y convergencia \\\hline
 04/12/2026 & 0,75 & Iván & Memoria: Ampliación de explicación de información mutua \\\hline
+05/12/2026 & 1 & Iván & Memoria: Ampliación de explicación de funciones de coste \\\hline
 \noalign{\vspace{6pt}}
 \caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
 \label{tab:tiempos}
