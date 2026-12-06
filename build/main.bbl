@@ -5,6 +5,11 @@ Guha Balakrishnan, Amy Zhao, Mert~R. Sabuncu, John Guttag, and Adrian~V. Dalca.
 \newblock {VoxelMorph}: A learning framework for deformable medical image registration.
 \newblock {\em IEEE Transactions on Medical Imaging}, 38(8):1788--1800, 2019.
 
+\bibitem{binkowski2018demystifying}
+Miko{\l}aj Bi{\'n}kowski, Danica~J. Sutherland, Michael Arbel, and Arthur Gretton.
+\newblock Demystifying {MMD} {GAN}s.
+\newblock In {\em International Conference on Learning Representations (ICLR)}, 2018.
+
 \bibitem{bisong2019google}
 Ekaba Bisong.
 \newblock Google colaboratory.

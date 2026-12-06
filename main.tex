@@ -135,6 +135,7 @@ S_{\text{deformed}}(x, y) = S\big(x + \Delta x, \, y + \Delta y\big)
 \noindent Dado que los desplazamientos $(\Delta x, \Delta y)$ toman valores reales continuos y no necesariamente enteros, las coordenadas destino suelen recaer en posiciones intermedias entre píxeles. Para evaluar estas coordenadas continuas sobre la rejilla discreta de la imagen, se aplica interpolación bilineal como una media ponderada de los cuatro píxeles vecinos más cercanos, replicando los valores del borde si algún desplazamiento sale del dominio $\Omega$. Esta operación resulta suave y diferenciable, lo que permite que los gradientes fluyan durante el entrenamiento para actualizar los pesos de la red.
 
 \subsection{Criterio de optimización}
+\label{sec:criterio_optimizacion}
 
 \subsubsection{Información Mutua}
 
@@ -323,8 +324,8 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
     \item \textbf{Instanciación del modelo y del planificador:} Se inicializan desde cero los pesos $\theta$ de la red \texttt{UNet} ($\approx 1,25\text{ millones}$ de parámetros), la capa \texttt{Warp}, el optimizador adaptativo Adam \cite{kingma2015adam} y la rampa lineal $w_i \in [0, 0,1]$ que regulará progresivamente el peso de las pérdidas perceptuales durante el entrenamiento.
 
-    \item \textbf{Cálculo del campo de desplazamiento:} En cada iteración, tras reiniciar los gradientes acumulados, la imagen móvil actual y la imagen de contenido fija se apilan por canales formando un único tensor de entrada de dimensión $[1, 6, H, W]$. La red \texttt{UNet} procesa este tensor y estima un campo inicial de movimiento (\texttt{dvf}), que la función \texttt{dvf\_to\_ddf} transforma en el mapa final de desplazamientos $D(x, y)$ (\texttt{ddf}) de $2$ canales $(\Delta x, \Delta y)$ para asegurar una deformación suave y sin cruces caóticos entre píxeles.
-
+    \item \textbf{Cálculo del campo de desplazamiento:} En cada iteración, tras reiniciar los gradientes acumulados, la imagen móvil actual y la imagen de contenido fija se apilan en un tensor $[1, 6, H, W]$. La red \texttt{UNet} estima un campo de velocidades (\texttt{dvf}) con la dirección y el ritmo de movimiento de cada punto, y \texttt{dvf\_to\_ddf} lo traduce en el mapa final de desplazamientos $D(x, y)$ (\texttt{ddf}) de $2$ canales $(\Delta x, \Delta y)$ que indica cuánto debe moverse cada píxel en horizontal y vertical sin que los vecinos se crucen entre sí.
+  
     \item \textbf{Deformación de la imagen de estilo:} La capa \texttt{Warp} aplica el campo $D(x, y)$ sobre la imagen móvil mediante interpolación bilineal con replicación de bordes, generando la imagen deformada $S_{\text{deformed}}$ en las nuevas coordenadas continuas sin romper el grafo de gradientes.
 
     \item \textbf{Evaluación de costes y actualización de pesos:} Se calcula la pérdida global $\mathcal{L}_{\text{total}}$ combinando los resultados de las funciones de coste activas ponderados. Mediante propagación hacia atrás, el gradiente $\nabla_{\theta}\mathcal{L}_{\text{total}}$ recorre en sentido inverso el grafo computacional para que Adam actualice los pesos $\theta$ de la \texttt{UNet}. Finalmente, la imagen deformada resultante se desvincula del grafo (\texttt{detach}) y pasa a ser la entrada móvil de la siguiente época.
@@ -340,7 +341,8 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
     \item \textbf{Integración y optimización de módulos desacoplados:} Se han añadido al flujo principal dos formulaciones matemáticas presentes en los archivos auxiliares del repositorio pero sin uso en su ejecución original:
     \begin{itemize}
         \item \textbf{Matrices de Gram:} Se ha incluido la función de pérdida de estilo por correlación espacial (\texttt{gram\_style\_loss} de \texttt{utils.py}) como alternativa a los estadísticos de activación por defecto \cite{gatys2015neural}. Además, al detectar que la implementación original reinstanciaba la red VGG-19 en cada iteración, lo que penalizaba el tiempo de cómputo, se ha reprogramado en \texttt{gram\_style\_loss\_rapida} precargando y congelando el extractor una única vez en memoria gráfica.
-        \item \textbf{Regularización espacial del campo vectorial:} Se han conectado las funciones \texttt{GradEnergyLoss} (derivada de primer orden) \cite{balakrishnan2019voxelmorph} y \texttt{BendingEnergyLoss} (curvatura de segundo orden) \cite{bookstein1989principal} del módulo \texttt{networks/deform\_losses.py} para permitir suavizar el campo de desplazamientos $D(x, y)$ y prevenir estiramientos o pliegues irregulares entre píxeles vecinos.
+
+        \item \textbf{Regularización espacial del campo vectorial:} Se han conectado las funciones \texttt{GradEnergyLoss} (derivada de primer orden) \cite{balakrishnan2019voxelmorph} y \texttt{BendingEnergyLoss} (curvatura de segundo orden) \cite{bookstein1989principal} del módulo \texttt{networks/deform\_losses.py} para permitir suavizar el campo de desplazamientos $D(x,y)$ y prevenir estiramientos o pliegues irregulares entre píxeles vecinos.
     \end{itemize}
 
     \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Al probar el código original, detectamos que en ocasiones asignaba tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa) debido a la insensibilidad al contraste de la Información Mutua. Para corregir este efecto, diseñamos e incorporamos la función \texttt{luminance\_loss}, que implementa la penalización $L_1$ sobre el canal de luminancia perceptual ($\mathcal{L}_{\text{Lum}}$) para preservar la distribución natural de luces y sombras.
@@ -348,14 +350,15 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
     \item \textbf{Seguimiento de la evolución y visualización del movimiento:} A diferencia del script original, que solo devuelve la imagen final, hemos añadido herramientas para ver qué ocurre durante el entrenamiento:
     \begin{itemize}
         \item \textbf{Registro de etapas intermedias:} Pasamos como parámetro al bucle principal una función observadora (\texttt{crear\_observador\_evolucion}) que guarda en memoria cómo va cambiando la pérdida en cada época y captura tanto la imagen como el campo de desplazamientos en varias etapas clave.
-        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), mostrar cuadrículas estáticas junto a mapas de calor de magnitud euclídea ($\|D(x,y)\|_2 = \sqrt{(\Delta x)^2 + (\Delta y)^2}$) y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}), y generar animaciones interactivas del proceso completo (\texttt{crear\_animacion\_evolucion}).
+
+        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), representar la evolución por épocas junto con mapas de calor y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}, Figura~\ref{fig:evolucion_campo}), y generar animaciones interactivas del proceso completo (\texttt{crear\_animacion\_evolucion}). En los mapas de calor, el color indica la magnitud euclídea $\|D(x,y)\|_2 = \sqrt{(\Delta x)^2 + (\Delta y)^2}$, es decir, la distancia en píxeles recorrida por cada punto: valores altos reflejan grandes traslaciones de color y valores próximos a cero señalan zonas estáticas o ya estabilizadas.
     \end{itemize}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{Figures/evolucion_y_campo.png}
-    \caption{Evolución temporal de la imagen deformada y magnitud/vectores del campo de desplazamiento $D(x,y)$ generados mediante \texttt{visualizar\_evolucion\_y\_campo}.}
-    \label{fig:evolucion_campo}
+\centering
+\includegraphics[width=\textwidth]{Figures/evolucion_y_campo.png}
+\caption{Evolución temporal de la imagen deformada y magnitud/vectores del campo de desplazamiento $D(x,y)$ generados mediante \texttt{visualizar\_evolucion\_y\_campo}.}
+\label{fig:evolucion_campo}
 \end{figure}
 
     \item \textbf{Banco de pruebas automatizado y reproducible:} Se ha construido un entorno experimental completo que descarga y filtra imágenes en \textit{streaming} \cite{lhoest2021datasets} de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} (\texttt{preparar\_datasets}), ejecuta baterías de pruebas con semilla fija (\texttt{ejecutar\_benchmark}) registrando cada resultado de forma incremental en CSV con capacidad de reanudación ante desconexiones, y evalúa tanto métricas por pareja como el FID global del lote \cite{heusel2017gans}.
@@ -370,49 +373,53 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
 \noindent Las imágenes del \textit{benchmark} se obtienen mediante carga en \textit{streaming} \cite{lhoest2021datasets} y se guardan en un directorio independiente (\texttt{/content/datasets\_benchmark} por defecto en Colab), separado de las imágenes usadas en las pruebas individuales (Tabla~\ref{tab:datos}).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabularx}{\textwidth}{|l|l|X|}
 \hline
 \textbf{Rol} & \textbf{Origen} & \textbf{Subconjunto} \\
 \hline
-Contenido & COCO \cite{lin2014microsoft} & \texttt{n\_por\_categoria} imágenes (2 por defecto) en cada dominio: animales, urbano y deporte, filtradas por etiquetas de objeto (en animales y urbano se excluyen las fotografías con personas) \\
+Contenido & COCO \cite{lin2014microsoft} & \texttt{n} imágenes en cada dominio: animales, urbano y deporte, filtradas por etiquetas de objeto (en animales y urbano se excluyen las fotografías con personas) \\
 \hline
-Estilo & WikiArt \cite{saleh2015large} & \texttt{n\_por\_categoria} imágenes en cada corriente: impresionismo, expresionismo y cubismo (excluyendo post-impresionismo y expresionismo abstracto) \\
+Estilo & WikiArt \cite{saleh2015large} & \texttt{n} imágenes en cada corriente: impresionismo, expresionismo y cubismo (excluyendo post-impresionismo y expresionismo abstracto) \\
 \hline
 \end{tabularx}
 \caption{Conjuntos de datos del \textit{benchmark}.}
 \label{tab:datos}
 \end{table}
 
-\noindent Con \texttt{n\_por\_categoria=2} se obtienen 6 imágenes de contenido y 6 obras de estilo. Las imágenes se convierten a RGB, se descartan las de menos de 64\,px de lado y se guardan como JPG. Si las imágenes ya existen en disco se reutilizan directamente para evitar descargas repetidas, y el muestreo aleatorio en \textit{streaming} es completamente reproducible fijando la semilla \texttt{seed=42}.
+\noindent Con \texttt{n=2} se obtienen 6 imágenes de contenido y 6 obras de estilo. Las imágenes se convierten a RGB, se descartan las de menos de 64\,px de lado y se guardan como JPG. Si las imágenes ya existen en disco se reutilizan directamente para evitar descargas repetidas, y el muestreo aleatorio en \textit{streaming} es completamente reproducible fijando la semilla \texttt{seed=42}.
 
 \subsection{Métricas de comparación}
 
-\noindent Todas las métricas individuales se calculan sobre la imagen deformada y el campo \texttt{ddf} de la última época de cada entrenamiento, tomando la imagen de contenido como referencia en las métricas de fidelidad visual y lumínica (Tabla~\ref{tab:metricas}). Cada nivel de un factor se compara con la configuración base, con la misma pareja y la misma semilla. En cada tabla se reportan la media y la desviación típica ($\mu\pm\sigma$) sobre las parejas.
+\noindent Todas las métricas individuales se calculan al finalizar la última época sobre la imagen deformada $S_{\text{deformed}}$ y el campo de desplazamientos incremental $D(x,y)$ (\texttt{ddf}) de dicha iteración, reutilizando las formulaciones definidas en el apartado~\ref{sec:criterio_optimizacion}. Para que las mediciones sean comparables entre configuraciones, todas se evalúan sin multiplicar por los hiperparámetros ($\alpha, \beta, \gamma, \delta, \lambda$) ni por la rampa temporal $w_i$, actuando como indicadores diagnósticos externos incluso cuando alguno de esos términos no interviene en la optimización.
 
-\begin{table}[h]
+\vspace{0.3cm}
+
+\noindent Como recoge la Tabla~\ref{tab:metricas}, las tres primeras métricas toman la imagen de contenido $C$ como referencia, las dos energías evalúan únicamente la suavidad residual del campo $D(x,y)$ en la última iteración y el FID global compara todo el lote generado frente a las obras de estilo $S$. Cada nivel de un factor se compara con la configuración base, con la misma pareja y la misma semilla, reportando la media y la desviación típica ($\mu\pm\sigma$) sobre las parejas (donde una dispersión $\sigma$ elevada indica mayor variabilidad del resultado según la pareja de imágenes).
+
+\begin{table}[H]
 \centering
-\begin{tabularx}{\textwidth}{|l|X|l|}
+\begin{tabularx}{\textwidth}{|l|X|X|}
 \hline
-\textbf{Métrica (columna)} & \textbf{Qué mide y cómo se calcula} & \textbf{Sentido} \\
+\textbf{Métrica (columna)} & \textbf{Qué mide y cómo se calcula} & \textbf{Sentido e interpretación} \\
 \hline
-\texttt{lpips\_final} & Distancia perceptual LPIPS (AlexNet) entre la imagen deformada y la de contenido \cite{krizhevsky2012imagenet, zhang2018unreasonable} & Menor es mejor \\
+\texttt{lpips\_final} & Distancia perceptual LPIPS (AlexNet) entre $S_{\text{deformed}}$ y el contenido $C$ \cite{krizhevsky2012imagenet, zhang2018unreasonable}. & \textbf{Menor es mejor ($\downarrow$).} Indica mayor similitud perceptual y conservación de las estructuras y contornos de $C$ ($0$ equivale a identidad perceptual). \\
 \hline
-\texttt{mi\_final} & Información mutua global entre ambas imágenes, se calcula como $-\texttt{loss\_fn\_MI}$, porque MONAI devuelve $-\mathrm{MI}$ \cite{viola1997alignment, cardoso2022monai} & Mayor es mejor \\
+\texttt{mi\_final} & Información mutua global $I(C; S_{\text{deformed}}) = -\mathcal{L}_{\text{MI}}$ entre ambas imágenes mediante histogramas suaves \cite{viola1997alignment, cardoso2022monai}. & \textbf{Mayor es mejor ($\uparrow$).} Indica mayor dependencia estadística y alineación espacial entre las regiones de $C$ y $S_{\text{deformed}}$ ($0$ implica independencia total). \\
 \hline
-\texttt{lum\_error\_L1} & Error $L_1$ medio entre las luminancias (escala de grises) de la imagen deformada y la de contenido \cite{itur1995bt601} & Menor es mejor \\
+\texttt{lum\_error\_L1} & Error $L_1$ medio entre la luminancia perceptual ($Y$) de $S_{\text{deformed}}$ y la de $C$ \cite{itur1995bt601}. & \textbf{Menor es mejor ($\downarrow$).} Indica que la distribución de brillo de $S_{\text{deformed}}$ se aproxima más fielmente a la de $C$ ($0$ supone coincidencia exacta de luminancia). \\
 \hline
-\texttt{grad\_energy} & Energía de primer orden del \texttt{ddf} (\texttt{GradEnergyLoss}): variación del desplazamiento entre píxeles vecinos \cite{balakrishnan2019voxelmorph} & Menor es mejor \\
+\texttt{grad\_energy} & Energía de primer orden del campo $D(x,y)$ final: variación del desplazamiento entre píxeles vecinos \cite{balakrishnan2019voxelmorph}. & \textbf{Menor es mejor ($\downarrow$).} Indica transiciones espaciales más suaves y homogéneas entre píxeles adyacentes en la última iteración. \\
 \hline
-\texttt{bending\_energy} & Energía de segundo orden del \texttt{ddf} (\texttt{BendingEnergyLoss}): curvatura del campo \cite{bookstein1989principal} & Menor es mejor \\
+\texttt{bending\_energy} & Energía de segundo orden del campo $D(x,y)$ final: curvatura del desplazamiento \cite{bookstein1989principal}. & \textbf{Menor es mejor ($\downarrow$).} Indica menor curvatura local y ausencia de cambios bruscos de dirección o cruces entre píxeles vecinos al finalizar. \\
 \hline
-\texttt{tiempo\_s} & Tiempo real de ejecución del entrenamiento & Menor es mejor \\
+\texttt{tiempo\_s} & Duración real en GPU del bucle completo de entrenamiento (sin descarga de datos ni cálculo del FID). & \textbf{Menor es mejor ($\downarrow$).} Indica menor coste computacional y mayor eficiencia temporal de la configuración evaluada. \\
 \hline
-FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lote de imágenes generadas y las de las obras de estilo (solo Etapa 3) \cite{szegedy2016rethinking, heusel2017gans} & Menor es mejor \\
+FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lote generado y de las obras de estilo (solo en la validación final) \cite{szegedy2016rethinking, heusel2017gans}. & \textbf{Menor es mejor ($\downarrow$).} Indica mayor proximidad estadística entre los rasgos visuales del conjunto generado y los de las obras de estilo. \\
 \hline
 \end{tabularx}
-\caption{Métricas registradas en cada ejecución.}
+\caption{Métricas registradas en cada ejecución e interpretación de sus valores.}
 \label{tab:metricas}
 \end{table}
 
@@ -433,11 +440,11 @@ FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lo
 
 \subsection{Registro de resultados}
 
-\noindent Los resultados se guardan de forma incremental (una fila por entrenamiento, escrita en cuanto termina) en tres archivos CSV distintos, uno por etapa, ubicados en el directorio \texttt{resultados}. En ese mismo directorio se crea el subdirectorio \texttt{cruces\_imagenes}, donde la Etapa 3 guarda las 36 imágenes generadas como JPG (un archivo por cruce, nombrado \texttt{<contenido>\_\_<estilo>.jpg}).
+\noindent Los resultados se guardan de forma incremental (una fila por entrenamiento, escrita en cuanto termina) en tres archivos CSV distintos, uno por etapa, ubicados en el directorio \texttt{resultados}. En ese mismo directorio se crea el subdirectorio \texttt{cruces\_imagenes}, donde la validación final guarda las 36 imágenes generadas como JPG (un archivo por cruce, nombrado \texttt{<contenido>\_\_<estilo>.jpg}).
 
 \vspace{0.3cm}
 
-\noindent Cada fila registra el factor y el nivel evaluados, las imágenes de entrada, los diez hiperparámetros configurados en \texttt{style\_transfer} (resolución, épocas, tasa de aprendizaje, modos de estilo y regularización y pesos de cada pérdida), las cinco métricas individuales de la Tabla~\ref{tab:metricas} y el tiempo de ejecución. Antes de lanzar una prueba se comprueba si esa combinación ya figura en el CSV para omitirla, lo que permite reanudar una ejecución interrumpida (\texttt{reanudar=True}). El FID no se guarda en estos archivos, ya que se calcula a posteriori sobre el lote completo de la Etapa 3.
+\noindent Cada fila registra el factor y el nivel evaluados, las imágenes de entrada, los diez hiperparámetros configurados en \texttt{style\_transfer} (resolución, épocas, tasa de aprendizaje, modos de estilo y regularización y pesos de cada pérdida) y las seis métricas individuales de la Tabla~\ref{tab:metricas}. Antes de lanzar una prueba se comprueba si esa combinación ya figura en el CSV para omitirla, lo que permite reanudar una ejecución interrumpida (\texttt{reanudar=True}). El FID no se guarda en estos archivos, ya que se calcula a posteriori sobre el lote completo de la última etapa.
 
 \subsection{Procedimiento y resultados por etapas}
 
@@ -447,7 +454,7 @@ FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lo
 
 \noindent \textit{Qué se hizo.} Se emparejaron 1 a 1 las 6 imágenes de contenido con las 6 obras de estilo y, partiendo de la configuración base del artículo \cite{zamzam2025pixelshuffler} ($\eta=3\cdot10^{-3}$, $\alpha=1$, $\beta=10$, $\gamma=0{,}01$, estilo \texttt{adain} \cite{huang2017arbitrary}, $\delta=0$, $\lambda=0$), se varió un único factor cada vez, a resolución intermedia ($256\times256$ px) y 500 épocas salvo en el estudio de convergencia (Tabla~\ref{tab:etapa1_cfg}). En total son 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabularx}{\textwidth}{|l|X|}
 \hline
@@ -483,7 +490,7 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
     \item \textbf{Luminancia:} es la mejora más determinante, con $\lambda=5$ el error de brillo \cite{itur1995bt601} cae más de un 70\,\% respecto a la base y se obtienen además los mejores valores de LPIPS e información mutua de la etapa.
 \end{itemize}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -523,7 +530,7 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
 
 \noindent \textit{Qué se hizo.} Se fijaron los hiperparámetros que dieron mejor estabilidad en la Etapa 1 ($256\times256$ px, 500 épocas, $\eta=3\cdot10^{-3}$, $\beta=10$, \texttt{gram} y \texttt{grad}), se descartaron \texttt{adain} y \texttt{bending}, y se cruzó en rejilla $3\times3\times2$ \cite{montgomery2017design} los tres términos activos cuya variación producía mayor sensibilidad en la convergencia (Tabla~\ref{tab:etapa2_cfg}), sobre las mismas 6 parejas: 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \begin{tabularx}{\textwidth}{|l|c|X|}
 \hline
@@ -552,7 +559,7 @@ $\delta_{\text{Reg}}$ (\texttt{grad}) & 0,0; 0,002 & Comprobar si un peso cinco 
     \item \textbf{$\delta_{\text{Reg}}=0{,}002$ con \texttt{grad}:} con $\gamma=2{,}5$ y $\lambda=5$, pasar de $\delta=0$ a $\delta=0{,}002$ reduce la energía de primer orden de 0,4285 a 0,1670 ($-61$\,\%) y la de curvatura de 1,3605 a 0,5371 ($-61$\,\%), a cambio de una variación mínima de LPIPS (0,2207 a 0,2225) y del error de brillo (0,0514 a 0,0522). Frente al frenado excesivo observado con $\delta=0{,}01$ en la Etapa 1, el valor 0,002 consigue suavidad sin congelar el movimiento de los píxeles.
 \end{itemize}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -600,7 +607,7 @@ $\delta_{\text{Reg}}$ (\texttt{grad}) & 0,0; 0,002 & Comprobar si un peso cinco 
 
 \noindent Como recoge la Tabla~\ref{tab:etapa3}, al escalar a $512\times512$ px y 1000 épocas, LPIPS (0,2197) y error de brillo (0,0530) se mantienen en prácticamente los mismos valores que en la Etapa 2 (0,2225 y 0,0522), las energías de deformación son bajas (0,0981 y 0,3290) y el tiempo por pareja es de $201{,}1\pm1{,}4$ s (unos 3,3 minutos en una GPU T4 de Google Colab), con una variabilidad mínima. Asimismo, al contrastar este valor de LPIPS (0,2197) con el reportado en el artículo original (0,4271) \cite{zamzam2025pixelshuffler}, se aprecia el compromiso propio de nuestra selección: priorizar la fidelidad estructural ($\beta=10$) y el ancla de luminancia ($\lambda=5$) evita distorsiones geométricas e inversiones tonales, aunque modera la deformación pictórica agresiva en fondos amplios o zonas homogéneas. En conjunto, los resultados confirman que la configuración generaliza de forma estable a las 36 combinaciones. La Tabla~\ref{tab:comparativa} sintetiza la progresión completa desde la configuración base hasta esta validación final.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \footnotesize
 \begin{tabular}{|l|c|}
@@ -733,15 +740,15 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 
 \subsection{Síntesis de resultados}
 
-\noindent En este trabajo se ha analizado, explicado de forma didáctica y ampliado experimentalmente \textit{PixelShuffler} \cite{zamzam2025pixelshuffler, zamzam2025repo}, comprobando que la transferencia de estilo mediante reordenación continua de píxeles constituye una alternativa ligera, interpretable y libre de preentrenamiento frente a los modelos generativos convencionales. A partir de la refactorización modular en el cuaderno didáctico y de su encapsulación en el script \texttt{style\_transfer\_v2.py}, se ha logrado hacer transparente el comportamiento interno de la \texttt{UNet} y del campo de deformación mediante curvas de convergencia, mapas vectoriales y animaciones, corrigiendo además limitaciones prácticas del código original.
+\noindent En este trabajo se ha analizado y ampliado experimentalmente \textit{PixelShuffler} \cite{zamzam2025pixelshuffler, zamzam2025repo}, comprobando que la transferencia de estilo mediante reordenación continua de píxeles constituye una alternativa ligera, interpretable y libre de preentrenamiento frente a los modelos generativos convencionales. A partir de la refactorización modular en el cuaderno didáctico y de su encapsulación en el script \texttt{style\_transfer\_v2.py}, se ha logrado hacer transparente el comportamiento interno de la \texttt{UNet} y del campo de deformación mediante curvas de convergencia, mapas vectoriales y animaciones, corrigiendo además limitaciones prácticas del código original.
 
 \vspace{0.3cm}
 
-\noindent Desde el punto de vista experimental, el diseño secuencial en tres etapas sobre COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} permitió acotar el espacio de hiperparámetros y validar cuantitativamente nuestras aportaciones. En la Etapa~2, combinar matrices de Gram optimizadas ($\gamma=2{,}5$), regularización espacial de primer orden ($\delta=0{,}002$) y consistencia de luminancia ($\lambda=5$) redujo drásticamente el error de brillo y las energías de deformación y mejoró LPIPS y la Información Mutua respecto a la base sin aumentar el tiempo de cómputo. Al escalar en la Etapa~3 a $512\times512$ px y 1000 épocas sobre las $36$ combinaciones, el modelo mantuvo esa estabilidad (LPIPS medio de $0{,}2197$ y error de luminancia de $0{,}0530$ en unos $201{,}1\pm1{,}4$ s por imagen en GPU T4).
+\noindent Desde el punto de vista experimental, el diseño secuencial en tres etapas sobre COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large} permitió acotar el espacio de hiperparámetros y validar cuantitativamente nuestras aportaciones. Combinar matrices de Gram optimizadas, regularización espacial de primer orden y consistencia de luminancia redujo drásticamente el error de brillo y las energías de deformación, mejorando a la vez la fidelidad estructural y la Información Mutua respecto a la configuración base sin aumentar el tiempo de cómputo. Al escalar a resolución completa ($512\times512$~px) sobre todas las combinaciones del conjunto de validación, el modelo mantuvo esta misma estabilidad.
 
 \vspace{0.3cm}
 
-\noindent Al contrastar estos resultados con lo esperado inicialmente y con el artículo de referencia \cite{zamzam2025pixelshuffler}, se observa un compromiso claro entre fidelidad estructural y carga estilística que explica tanto la mejora en LPIPS (frente al $0{,}4271$ reportado en el estudio original) como los matices visuales del mosaico de la Figura~\ref{fig:cruces}. Priorizar la preservación de formas y el ancla de luminancia evita inversiones de brillo y deformaciones caóticas, pero modera el desplazamiento pictórico: en estilos con contornos muy marcados o en fondos homogéneos, la interpolación bilineal suaviza los trazos finos y aproxima el resultado a una recoloración limpia del contenido. Asimismo, en la validación global se comprobó que el reducido tamaño muestral ($36$ cruces frente a $6$ obras de estilo) infraestima las covarianzas en $2048$ dimensiones e infla el FID ($385{,}28$) \cite{chong2020effectively}, por lo que solo sirve como referencia interna del lote y no es comparable directamente con las $800$ parejas del artículo original.
+\noindent En definitiva, los resultados muestran claramente hasta dónde llega la idea de transferir estilo moviendo los píxeles de la obra original en lugar de dibujarlos desde cero. Gracias a este enfoque y a las restricciones añadidas, el método conserva con fidelidad tanto la paleta de colores del cuadro como las formas e iluminación de la fotografía. Sin embargo, al no crear píxeles nuevos sino reubicar y mezclar los que ya existen mediante interpolación continua, el algoritmo tiene un límite evidente: suaviza los trazos muy marcados y tiende a dejar acabados más cercanos a una recoloración limpia que a una pintura con texturas y pinceladas complejas.
 
 \subsection{Lecciones aprendidas}
 
@@ -760,8 +767,8 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 \begin{itemize}
     \item \textbf{Refinamiento de texturas y trazos finos:} como el reordenamiento continuo mediante interpolación bilineal tiende a suavizar las pinceladas y a generar zonas planas, se podría añadir una segunda fase ligera que recupere el detalle fino y los contornos marcados de la obra de estilo sin alterar la estructura del contenido.
     \item \textbf{Control de luminancia por regiones o histogramas:} sustituir la comparación de brillo píxel a píxel ($L_1$) por una restricción más flexible, como comparar distribuciones de brillo por zonas o igualar el histograma global, permitiría evitar inversiones de luz sin penalizar estilos con contrastes muy marcados.
-    \item \textbf{Evaluación estadística con muestras reducidas:} ampliar la validación final a un número mayor de cruces o incorporar métricas diseñadas para lotes pequeños (como KID o $\text{FID}_{\infty}$ \cite{chong2020effectively}) permitiría medir la similitud artística de forma fiable sin que el indicador se dispare por falta de muestras.
-    \item \textbf{Reducción del tiempo de ejecución:} dado que optimizar la \texttt{UNet} desde cero a $512\times512$~px requiere unos $3{,}3$~minutos por pareja, se podría acelerar la optimización mediante un esquema multiescala empezando a menor resolución para ajustar rápido las formas globales y subiendo a mayor resolución en las iteraciones finales. Otra opción sería emplear una red entrenada previamente para predecir el campo de desplazamiento en una sola pasada, aunque este enfoque se aleja de la filosofía sin preentrenamiento propia de \textit{PixelShuffler}.
+    \item \textbf{Evaluación estadística con muestras reducidas:} ampliar la validación final a un número mayor de cruces o emplear métricas adaptadas a lotes pequeños permitiría medir la similitud artística de forma fiable sin que el indicador se dispare por falta de muestras. Por ejemplo, podría utilizarse KID \cite{binkowski2018demystifying}, que compara directamente los rasgos visuales entre parejas de imágenes sin necesidad de ajustar distribuciones gaussianas de alta dimensión, o $\text{FID}_{\infty}$ \cite{chong2020effectively}, que calcula el FID sobre varios subconjuntos de distinto tamaño para extrapolar qué valor alcanzaría con una muestra muy grande.
+    \item \textbf{Reducción del tiempo de ejecución:} dado el elevado coste computacional que supone optimizar la \texttt{UNet} desde cero a alta resolución ($512\times512$~px), se podría acelerar la optimización mediante un esquema multiescala empezando a menor resolución para ajustar rápido las formas globales y subiendo a mayor resolución en las iteraciones finales. Otra opción sería emplear una red entrenada previamente para predecir el campo de desplazamiento en una sola pasada, aunque este enfoque se aleja de la filosofía sin preentrenamiento propia de \textit{PixelShuffler}.
 \end{itemize}
 
 \section{Autoevaluación}
@@ -871,6 +878,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 04/12/2026 & 0,75 & Iván & Memoria: Explicación de criterio de parada y convergencia \\\hline
 04/12/2026 & 0,75 & Iván & Memoria: Ampliación de explicación de información mutua \\\hline
 05/12/2026 & 1 & Iván & Memoria: Ampliación de explicación de funciones de coste \\\hline
+06/12/2026 & 1,5 & Iván & Memoria: Revisión general \\\hline
 \noalign{\vspace{6pt}}
 \caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
 \label{tab:tiempos}

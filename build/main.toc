@@ -19,25 +19,25 @@
 \contentsline {section}{\numberline {4}Experimentación}{12}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Datos}{12}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Métricas de comparación}{12}{subsection.4.2}%
-\contentsline {subsubsection}{\numberline {4.2.1}Distancia de Fréchet de Inception (FID)}{12}{subsubsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.3}Registro de resultados}{13}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{13}{subsection.4.4}%
-\contentsline {subsubsection}{\numberline {4.4.1}Etapa 1: cribado inicial (\textit {One-at-a-Time})}{13}{subsubsection.4.4.1}%
-\contentsline {subsubsection}{\numberline {4.4.2}Etapa 2: cruce factorial dirigido}{14}{subsubsection.4.4.2}%
-\contentsline {subsubsection}{\numberline {4.4.3}Etapa 3: escalabilidad y validación final}{16}{subsubsection.4.4.3}%
+\contentsline {subsubsection}{\numberline {4.2.1}Distancia de Fréchet de Inception (FID)}{13}{subsubsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.3}Registro de resultados}{14}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Procedimiento y resultados por etapas}{14}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Etapa 1: cribado inicial (\textit {One-at-a-Time})}{14}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Etapa 2: cruce factorial dirigido}{15}{subsubsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.3}Etapa 3: escalabilidad y validación final}{17}{subsubsection.4.4.3}%
 \contentsline {subsection}{\numberline {4.5}Ejemplos cualitativos}{17}{subsection.4.5}%
 \contentsline {section}{\numberline {5}Manual de usuario}{18}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Uso del cuaderno didáctico (\texttt {notebook\_didactico.ipynb})}{18}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Uso por línea de comandos e importación en Python}{18}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.1}Uso del cuaderno didáctico (\texttt {notebook\_didactico.ipynb})}{19}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Uso por línea de comandos e importación en Python}{19}{subsection.5.2}%
 \contentsline {section}{\numberline {6}Uso de IA en este trabajo}{19}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Herramientas empleadas}{19}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Objetivo y alcance por archivos y apartados}{19}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Verificación de las respuestas y errores corregidos}{19}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Datos, permisos y material generado o modificado}{20}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Trazabilidad}{20}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.2}Objetivo y alcance por archivos y apartados}{20}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Verificación de las respuestas y errores corregidos}{20}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Datos, permisos y material generado o modificado}{21}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Trazabilidad}{21}{subsection.6.5}%
 \contentsline {section}{\numberline {7}Conclusiones}{21}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Síntesis de resultados}{21}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Lecciones aprendidas}{21}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.2}Lecciones aprendidas}{22}{subsection.7.2}%
 \contentsline {subsection}{\numberline {7.3}Propuestas de mejora y trabajo futuro}{22}{subsection.7.3}%
-\contentsline {section}{\numberline {8}Autoevaluación}{22}{section.8}%
-\contentsline {section}{\numberline {9}Tabla de tiempos}{22}{section.9}%
+\contentsline {section}{\numberline {8}Autoevaluación}{23}{section.8}%
+\contentsline {section}{\numberline {9}Tabla de tiempos}{23}{section.9}%
