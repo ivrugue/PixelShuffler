@@ -331,6 +331,12 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
     \item \textbf{Evaluación de costes y actualización de pesos:} Se calcula la pérdida global $\mathcal{L}_{\text{total}}$ combinando los resultados de las funciones de coste activas ponderados. Mediante propagación hacia atrás, el gradiente $\nabla_{\theta}\mathcal{L}_{\text{total}}$ recorre en sentido inverso el grafo computacional para que Adam actualice los pesos $\theta$ de la \texttt{UNet}. Finalmente, la imagen deformada resultante se desvincula del grafo (\texttt{detach}) y pasa a ser la entrada móvil de la siguiente época.
 \end{enumerate}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/pipeline_pixelshuffler.png}
+    \caption{Diagrama de flujo de ejecución}
+    \label{fig:placeholder}
+\end{figure}
 \subsection{Aportaciones originales}
 
 \noindent Con el objetivo de superar las limitaciones del método original y transformar \textit{PixelShuffler} en una herramienta flexible de análisis y experimentación, se han desarrollado las siguientes aportaciones originales sobre el código base:
@@ -450,6 +456,12 @@ FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lo
 
 \noindent Evaluar todas las combinaciones posibles de imágenes e hiperparámetros supondría un coste computacional muy elevado. Por ello, la experimentación se organiza en tres etapas secuenciales \cite{montgomery2017design}, de modo que cada una acota el espacio de búsqueda de la siguiente: primero se descartan valores inestables y se identifican los factores más influyentes, después se estudian las interacciones entre ellos y, por último, se realiza la validación final sobre el conjunto completo ($6\times6$) de imágenes. En todas las etapas, antes de cada entrenamiento se fija la semilla (\texttt{seed=42}) con \texttt{set\_seed}, de forma que todas las variantes parten de los mismos pesos iniciales de la \texttt{UNet}.
 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/pipeline_experimentacion.png}
+    \caption{Diagrama de flujo de la experimentación por etapas}
+    \label{fig:placeholder}
+\end{figure}
 \subsubsection{Etapa 1: cribado inicial (\textit{One-at-a-Time})}
 
 \noindent \textit{Qué se hizo.} Se emparejaron 1 a 1 las 6 imágenes de contenido con las 6 obras de estilo y, partiendo de la configuración base del artículo \cite{zamzam2025pixelshuffler} ($\eta=3\cdot10^{-3}$, $\alpha=1$, $\beta=10$, $\gamma=0{,}01$, estilo \texttt{adain} \cite{huang2017arbitrary}, $\delta=0$, $\lambda=0$), se varió un único factor cada vez, a resolución intermedia ($256\times256$ px) y 500 épocas salvo en el estudio de convergencia (Tabla~\ref{tab:etapa1_cfg}). En total son 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
@@ -526,6 +538,12 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
 \label{tab:etapa1}
 \end{table}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/heatmap_etapa1.png}
+    \caption{Mapa de calor con la comparación de los resultados con respecto a la configuración base}
+    \label{fig:placeholder}
+\end{figure}
 \subsubsection{Etapa 2: cruce factorial dirigido}
 
 \noindent \textit{Qué se hizo.} Se fijaron los hiperparámetros que dieron mejor estabilidad en la Etapa 1 ($256\times256$ px, 500 épocas, $\eta=3\cdot10^{-3}$, $\beta=10$, \texttt{gram} y \texttt{grad}), se descartaron \texttt{adain} y \texttt{bending}, y se cruzó en rejilla $3\times3\times2$ \cite{montgomery2017design} los tres términos activos cuya variación producía mayor sensibilidad en la convergencia (Tabla~\ref{tab:etapa2_cfg}), sobre las mismas 6 parejas: 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
@@ -771,9 +789,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
     \item \textbf{Reducción del tiempo de ejecución:} dado el elevado coste computacional que supone optimizar la \texttt{UNet} desde cero a alta resolución ($512\times512$~px), se podría acelerar la optimización mediante un esquema multiescala empezando a menor resolución para ajustar rápido las formas globales y subiendo a mayor resolución en las iteraciones finales. Otra opción sería emplear una red entrenada previamente para predecir el campo de desplazamiento en una sola pasada, aunque este enfoque se aleja de la filosofía sin preentrenamiento propia de \textit{PixelShuffler}.
 \end{itemize}
 
-\section{Autoevaluación}
-
-...
+\newpage
 
 \section{Tabla de tiempos}
 
@@ -879,6 +895,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 04/12/2026 & 0,75 & Iván & Memoria: Ampliación de explicación de información mutua \\\hline
 05/12/2026 & 1 & Iván & Memoria: Ampliación de explicación de funciones de coste \\\hline
 06/12/2026 & 1,5 & Iván & Memoria: Revisión general \\\hline
+06/12/2026 & 1,5 & Adrián & Memoria: Nuevos gráficos, revisión e ideas histogramas \\\hline
 \noalign{\vspace{6pt}}
 \caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
 \label{tab:tiempos}
