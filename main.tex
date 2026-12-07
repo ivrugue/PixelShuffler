@@ -56,11 +56,18 @@ PixelShuffler, transferencia de estilo, traducción imagen a imagen, Informació
 
 \vspace{0.3cm}
 
-\noindent Como alternativa frente a estos métodos, el artículo \textit{``PixelShuffler: A Simple Image Translation Through Pixel Rearrangement''} (Omar Zamzam, IEEE ICIP 2025) \cite{zamzam2025pixelshuffler} propone abordar la transferencia de estilo mediante la reordenación espacial continua de los propios píxeles de la imagen de estilo. En lugar de sintetizar colores nuevos, el método utiliza una red neuronal ligera de arquitectura U-Net \cite{ronneberger2015unet} que estima un campo vectorial de desplazamientos para deformar la imagen de estilo y adaptarla a las siluetas del contenido. Este proceso se guía maximizando la Información Mutua entre ambas imágenes, lo que permite conservar de forma natural la paleta de colores del estilo y mantener una buena fidelidad estructural sin necesidad de preentrenamiento previo \cite{zamzam2025pixelshuffler}.
+\noindent Como alternativa frente a estos métodos, el artículo \textit{``PixelShuffler: A Simple Image Translation Through Pixel Rearrangement''} (Omar Zamzam, IEEE ICIP 2025) \cite{zamzam2025pixelshuffler} propone abordar la transferencia de estilo mediante la reordenación espacial continua de los propios píxeles de la imagen de estilo (Figura~\ref{fig:style_transfer}). En lugar de sintetizar colores nuevos, el método utiliza una red neuronal ligera de arquitectura U-Net \cite{ronneberger2015unet} que estima un campo vectorial de desplazamientos para deformar la imagen de estilo y adaptarla a las siluetas del contenido. Este proceso se guía maximizando la Información Mutua entre ambas imágenes, lo que permite conservar de forma natural la paleta de colores del estilo y mantener una buena fidelidad estructural sin necesidad de preentrenamiento previo \cite{zamzam2025pixelshuffler}.
 
 \vspace{0.3cm}
 
 \noindent Este trabajo tiene como objetivo analizar, explicar de forma didáctica y ampliar experimentalmente la propuesta de \mbox{\textit{PixelShuffler}} \cite{zamzam2025pixelshuffler}. Sobre esta base, se ha trasladado el flujo original a un entorno interactivo en Jupyter Notebook que permite visualizar la evolución del proceso paso a paso y el comportamiento de los desplazamientos espaciales, a la vez que se han incorporado mejoras en el código para flexibilizar la combinación de funciones de pérdida, corregir inversiones de brillo y mejorar el tiempo de ejecución. Finalmente, se realiza un estudio experimental con distintos parámetros y conjuntos de imágenes para evaluar tanto las ventajas como las limitaciones de este enfoque.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Figures/style_transfer.png}
+    \caption{Ejemplo ilustrativo de transferencia de estilo: combinación de la estructura de una fotografía de contenido con los colores y rasgos visuales de una obra artística mediante \textit{PixelShuffler}.}
+    \label{fig:style_transfer}
+\end{figure}
 
 \section{Planteamiento teórico}
 
@@ -80,11 +87,18 @@ PixelShuffler, transferencia de estilo, traducción imagen a imagen, Informació
 
 \vspace{0.3cm}
 
-\noindent La red $\mathcal{N}_\theta(C, S)$ recibe como entrada un tensor de 6 canales RGB resultado de la concatenación por canales de ambas imágenes y devuelve el campo de deformación asociado a la imagen $S$ para adoptar las formas de $C$ \cite{zamzam2025pixelshuffler}:
+\noindent La red $\mathcal{N}_\theta(C, S)$ recibe como entrada un tensor de 6 canales RGB resultado de la concatenación por canales de ambas imágenes y devuelve el campo de deformación asociado a la imagen $S$ para adoptar las formas de $C$ \cite{zamzam2025pixelshuffler} (Figura~\ref{fig:unet_esquema}):
 
 \[
 D = \mathcal{N}_\theta(C, S)
 \]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Figures/unet_esquema.jpg}
+    \caption{Esquema de la arquitectura \texttt{UNet} empleada en \textit{PixelShuffler} para una entrada de $512\times512$~px: recibe las imágenes $C$ y $S$ concatenadas ($6$ canales) y estima el campo de desplazamientos $(\Delta x, \Delta y)$ ($2$ canales) conservando la resolución espacial mediante conexiones de salto.}
+    \label{fig:unet_esquema}
+\end{figure}
 
 \begin{definicion}
 Definimos una transformación espacial $\mathbf{d}$ como una función continua de dos variables sobre el dominio espacial de coordenadas de la imagen $\Omega = [0, W-1] \times [0, H-1] \subset \mathbb{R}^2$:
@@ -125,14 +139,16 @@ D : \Omega &\longrightarrow \mathbb{R}^2 \\
 S_{\text{deformed}}(x, y) = S\big(x + \Delta x, \, y + \Delta y\big)
 \]
 
+
+
+\noindent Dado que los desplazamientos $(\Delta x, \Delta y)$ toman valores reales continuos y no necesariamente enteros, las coordenadas destino suelen recaer en posiciones intermedias entre píxeles. Para evaluar estas coordenadas continuas sobre la rejilla discreta de la imagen, se aplica interpolación bilineal como una media ponderada de los cuatro píxeles vecinos más cercanos (Figura~\ref{fig:remuestreo_bilineal}), replicando los valores del borde si algún desplazamiento sale del dominio $\Omega$. Esta operación resulta suave y diferenciable, lo que permite que los gradientes fluyan durante el entrenamiento para actualizar los pesos de la red.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{./Figures/linea_temporal_mac_impresionismo.png}
-    \caption{Evolución progresiva de $S_{\text{deformed}}$ desde la inicialización hasta la convergencia}
-    \label{fig:evolucion}
+    \includegraphics[width=0.75\textwidth]{Figures/remuestreo_bilineal.png}
+    \caption{Esquema del remuestreo continuo: cada píxel $(x, y)$ de $S_{\text{deformed}}$ consulta mediante el desplazamiento $(\Delta x, \Delta y)$ una coordenada real en $S$, obteniendo su color por interpolación bilineal a partir de los cuatro píxeles vecinos más cercanos.}
+    \label{fig:remuestreo_bilineal}
 \end{figure}
-
-\noindent Dado que los desplazamientos $(\Delta x, \Delta y)$ toman valores reales continuos y no necesariamente enteros, las coordenadas destino suelen recaer en posiciones intermedias entre píxeles. Para evaluar estas coordenadas continuas sobre la rejilla discreta de la imagen, se aplica interpolación bilineal como una media ponderada de los cuatro píxeles vecinos más cercanos, replicando los valores del borde si algún desplazamiento sale del dominio $\Omega$. Esta operación resulta suave y diferenciable, lo que permite que los gradientes fluyan durante el entrenamiento para actualizar los pesos de la red.
 
 \subsection{Criterio de optimización}
 \label{sec:criterio_optimizacion}
@@ -183,7 +199,14 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
 \vspace{0.3cm}
 
-\noindent Sin embargo, al evaluar únicamente la regularidad estadística con que se emparejan $(k_1, k_2)$ y no su cercanía numérica, la información mutua es insensible a la polaridad del brillo. Asignar tonos oscuros a regiones iluminadas produce exactamente el mismo valor que la correspondencia inversa, lo que puede provocar una inversión del contraste lumínico de la escena.
+\noindent Sin embargo, al evaluar únicamente la regularidad estadística con que se emparejan $(k_1, k_2)$ y no su cercanía numérica, la información mutua es insensible a la polaridad del brillo. Asignar tonos oscuros a regiones iluminadas produce exactamente el mismo valor que la correspondencia inversa, lo que puede provocar una inversión del contraste lumínico de la escena (Figura~\ref{fig:informacion_mutua}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/informacion_mutua.png}
+    \caption{Comportamiento del histograma conjunto $p_{C,S'}(k_1, k_2)$ y valor de la Información Mutua $I(C; S_{\text{deformed}})$: si no hay alineamiento geométrico las intensidades se dispersan, si los contornos encajan las coincidencias se concentran en una curva estrecha (obteniendo el mismo valor tanto si se respeta la iluminación como si se invierte).}
+    \label{fig:informacion_mutua}
+\end{figure}
 
 \subsubsection{Formulación de las funciones de coste}
 
@@ -191,7 +214,7 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
 \[\mathcal{L}_{\text{MI}} = - I(C; S_{\text{deformed}})\]
 
-\noindent Adicionalmente, para controlar el compromiso entre fidelidad geométrica, riqueza textural, suavidad del campo de vectores y consistencia lumínica, la función de coste total $\mathcal{L}_{\text{total}}$ integra términos complementarios ponderados mediante hiperparámetros configurables ($\alpha, \beta, \gamma, \delta, \lambda \ge 0$):
+\noindent Adicionalmente, para controlar el compromiso entre fidelidad geométrica, riqueza textural, suavidad del campo de vectores y consistencia lumínica, la función de coste total $\mathcal{L}_{\text{total}}$ integra términos complementarios ponderados mediante hiperparámetros configurables ($\alpha, \beta, \gamma, \delta, \lambda \ge 0$, Figura~\ref{fig:funciones_coste}):
 
 \[\mathcal{L}_{\text{total}} = \alpha \, \mathcal{L}_{\text{MI}} + \beta \, (w_i \cdot \mathcal{L}_{\text{LPIPS}}) + \gamma \, (w_i \cdot \mathcal{L}_{\text{Estilo}}) + \delta \, \mathcal{L}_{\text{Reg}} + \lambda \, \mathcal{L}_{\text{Lum}}\]
 
@@ -217,6 +240,13 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
     \item $w_i = \frac{i}{10 \cdot N_{\text{epochs}}} \in [0, 0.1)$ es una rampa lineal temporal a lo largo de las épocas $i \in \{0, \dots, N_{\text{epochs}}-1\}$ que introduce de forma gradual $\mathcal{L}_{\text{LPIPS}}$ y $\mathcal{L}_{\text{Estilo}}$ \cite{zamzam2025pixelshuffler}. Si ambas actuaran con fuerza desde la época $0$, bloquearían los desplazamientos largos: $\mathcal{L}_{\text{Estilo}}$ (que parte de error nulo al ser $S_{\text{deformed}} = S$) se opondría a deformar la textura original del cuadro, mientras que $\mathcal{L}_{\text{LPIPS}}$ (al comparar bordes zona a zona) penalizaría los estados intermedios borrosos que se producen mientras $\mathcal{L}_{\text{MI}}$ traslada las masas de color a través del lienzo. Una vez agrupadas las regiones principales, $w_i$ aumenta su peso para refinar los contornos y la textura. Por el contrario, $\mathcal{L}_{\text{Reg}}$ y $\mathcal{L}_{\text{Lum}}$ actúan con peso constante desde el inicio porque permiten traslaciones amplias siempre que sean suaves entre píxeles vecinos y respeten la orientación global de luces y sombras.
 \end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Figures/funciones_coste.png}
+    \caption{Composición de la función de coste total $\mathcal{L}_{\text{total}}$: entradas evaluadas por cada término de pérdida y evolución de su ponderación a lo largo del entrenamiento.}
+    \label{fig:funciones_coste}
+\end{figure}
+
 \subsection{Optimización iterativa}
 
 \subsubsection{Actualización de parámetros de la red}
@@ -231,12 +261,18 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 \theta^{k + 1} = \theta^k - \eta \nabla_{\theta} \mathcal{L}_{\text{total}}
 \]
 
-\noindent donde $\eta$ representa la tasa de aprendizaje (\textit{learning rate}), que determina la longitud de paso en cada actualización. Tras completar el número de iteraciones fijado, la red converge hacia el campo óptimo $D^*$ que produce la imagen final $S_{\text{deformed}}$ con la estructura de $C$ y los píxeles reordenados de $S$ \cite{zamzam2025pixelshuffler}.
+\noindent donde $\eta$ representa la tasa de aprendizaje (\textit{learning rate}), que determina la longitud de paso en cada actualización (Figura~\ref{fig:esquema_red}). Tras completar el número de iteraciones fijado, la red converge hacia el campo óptimo $D^*$ que produce la imagen final $S_{\text{deformed}}$ con la estructura de $C$ y los píxeles reordenados de $S$ \cite{zamzam2025pixelshuffler} (Figura~\ref{fig:evolucion}).
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{./Figures/diagrama_pipeline_mac_impresionismo.png}\caption{Diagrama general del flujo de optimización de PixelShuffler}
+    \includegraphics[width=\textwidth]{./Figures/diagrama_pipeline_mac_impresionismo.png}
+    \caption{Diagrama general del flujo de optimización base de PixelShuffler}
     \label{fig:esquema_red}
+\end{figure}
+
+\begin{figure}[H]
+    \includegraphics[width=\textwidth]{./Figures/linea_temporal_mac_impresionismo.png}
+    \caption{Evolución progresiva de $S_{\text{deformed}}$ desde la inicialización hasta la convergencia.}
+    \label{fig:evolucion}
 \end{figure}
 
 \subsubsection{Criterio de parada y análisis de convergencia}
@@ -282,9 +318,9 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
     \item \textbf{LPIPS y PyTorch-FID (\texttt{lpips}, \texttt{pytorch-fid}):} Implementan las métricas de similitud perceptual (\textit{Learned Perceptual Image Patch Similarity}) \cite{zhang2018unreasonable} y evaluación estadística mediante redes preentrenadas y congeladas: AlexNet (para restringir y medir la distorsión estructural mediante LPIPS) \cite{krizhevsky2012imagenet} e Inception-v3 (para extraer los descriptores utilizados en el cálculo del FID) \cite{szegedy2016rethinking, heusel2017gans, seitzer2020pytorchfid}.
 
-    \item \textbf{Pillow, NumPy y Matplotlib (\texttt{PIL}, \texttt{numpy}, \texttt{matplotlib}):} Encargadas de la decodificación y preprocesamiento inicial de archivos de imagen (redimensionado, recorte centrado y conversión de espacios), la manipulación matricial de los campos vectoriales en CPU y la generación de las gráficas de convergencia, mapas de calor y campos de flechas (\textit{quiver plots}).
+    \item \textbf{Pillow, NumPy y Matplotlib (\texttt{PIL}, \texttt{numpy}, \texttt{matplotlib}):} Encargadas de la decodificación y preprocesamiento inicial de archivos de imagen (redimensionado, recorte centrado y conversión de espacios), la manipulación matricial de los campos vectoriales en CPU \cite{harris2020array} y la generación de las gráficas de convergencia, mapas de calor y campos de flechas (\textit{quiver plots}) \cite{hunter2007matplotlib}.
 
-    \item \textbf{Datasets y Pandas (\texttt{datasets}, \texttt{pandas}):} Incorporadas en nuestra extensión experimental para automatizar la descarga y filtrado en \textit{streaming} \cite{lhoest2021datasets} de subconjuntos de validación de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, y registrar de forma estructurada en formato CSV las métricas de cada ejecución del \textit{benchmark}.
+    \item \textbf{Datasets y Pandas (\texttt{datasets}, \texttt{pandas}):} Incorporadas en nuestra extensión experimental para automatizar la descarga y filtrado en \textit{streaming} \cite{lhoest2021datasets} de subconjuntos de validación de COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, y registrar de forma estructurada en formato CSV las métricas de cada ejecución del \textit{benchmark} \cite{mckinney2010data}.
 \end{itemize}
 
 \subsection{Arquitectura y modularización del proyecto}
@@ -296,7 +332,7 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 
     \item \textbf{Módulo de utilidades y pérdidas (\texttt{utils.py}):} Centraliza el preprocesamiento y conversión de tensores (\texttt{load\_image}, \texttt{tensor\_to\_numpy}), el control de reproducibilidad (\texttt{set\_seed}), la integración numérica de campos vectoriales (\texttt{dvf\_to\_ddf}) y el cálculo de las pérdidas de estilo mediante extractores VGG-19 (\texttt{compute\_style\_loss} y \texttt{gram\_style\_loss}).
 
-    \item \textbf{Módulo de redes y regularización (\texttt{networks/}):} Contiene las definiciones de arquitecturas neuronales (\texttt{networks.py}) y las funciones de regularización espacial de primer y segundo orden sobre campos de deformación (\texttt{deform\_losses.py}: \texttt{GradEnergyLoss} y \texttt{BendingEnergyLoss}).
+    \item \textbf{Módulo de redes y regularización (\texttt{networks/}):} Contiene las definiciones de arquitecturas neuronales (\texttt{networks.py}) y las funciones de regularización espacial de primer y segundo orden sobre campos de deformación (\texttt{GradEnergyLoss} y \texttt{BendingEnergyLoss}, en \texttt{deform\_losses.py}).
 \end{itemize}
 
 \vspace{0.3cm}
@@ -322,7 +358,7 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 \begin{enumerate}
     \item \textbf{Preprocesamiento y preparación de tensores:} Las imágenes de contenido $C$ y estilo $S$ se escalan y recortan simétricamente al centro a una resolución cuadrada común ($H \times W$), normalizando sus intensidades al intervalo $[0, 1]$ y disponiéndolas en tensores con formato convolucional $[1, 3, H, W]$ en memoria gráfica.
 
-    \item \textbf{Instanciación del modelo y del planificador:} Se inicializan desde cero los pesos $\theta$ de la red \texttt{UNet} ($\approx 1,25\text{ millones}$ de parámetros), la capa \texttt{Warp}, el optimizador adaptativo Adam \cite{kingma2015adam} y la rampa lineal $w_i \in [0, 0,1]$ que regulará progresivamente el peso de las pérdidas perceptuales durante el entrenamiento.
+    \item \textbf{Instanciación del modelo y del planificador:} Se inicializan desde cero los pesos $\theta$ de la red \texttt{UNet} ($\approx 1,25\text{ millones}$ de parámetros), la capa \texttt{Warp}, el optimizador adaptativo Adam \cite{kingma2015adam} y la rampa lineal $w_i \in [0, 0,1)$ que regulará progresivamente el peso de las pérdidas perceptuales durante el entrenamiento.
 
     \item \textbf{Cálculo del campo de desplazamiento:} En cada iteración, tras reiniciar los gradientes acumulados, la imagen móvil actual y la imagen de contenido fija se apilan en un tensor $[1, 6, H, W]$. La red \texttt{UNet} estima un campo de velocidades (\texttt{dvf}) con la dirección y el ritmo de movimiento de cada punto, y \texttt{dvf\_to\_ddf} lo traduce en el mapa final de desplazamientos $D(x, y)$ (\texttt{ddf}) de $2$ canales $(\Delta x, \Delta y)$ que indica cuánto debe moverse cada píxel en horizontal y vertical sin que los vecinos se crucen entre sí.
   
@@ -334,8 +370,8 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Figures/pipeline_pixelshuffler.png}
-    \caption{Diagrama de flujo de ejecución}
-    \label{fig:placeholder}
+    \caption{Diagrama de flujo de ejecución completo de \texttt{style\_transfer}.}
+    \label{fig:pipeline_ejecucion}
 \end{figure}
 \subsection{Aportaciones originales}
 
@@ -351,13 +387,20 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
         \item \textbf{Regularización espacial del campo vectorial:} Se han conectado las funciones \texttt{GradEnergyLoss} (derivada de primer orden) \cite{balakrishnan2019voxelmorph} y \texttt{BendingEnergyLoss} (curvatura de segundo orden) \cite{bookstein1989principal} del módulo \texttt{networks/deform\_losses.py} para permitir suavizar el campo de desplazamientos $D(x,y)$ y prevenir estiramientos o pliegues irregulares entre píxeles vecinos.
     \end{itemize}
 
-    \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Al probar el código original, detectamos que en ocasiones asignaba tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa) debido a la insensibilidad al contraste de la Información Mutua. Para corregir este efecto, diseñamos e incorporamos la función \texttt{luminance\_loss}, que implementa la penalización $L_1$ sobre el canal de luminancia perceptual ($\mathcal{L}_{\text{Lum}}$) para preservar la distribución natural de luces y sombras.
+    \item \textbf{Pérdida de consistencia de luminancia ($\mathcal{L}_{\text{Lum}}$):} Al probar el código original, detectamos que en ocasiones asignaba tonos oscuros de la imagen de estilo a regiones luminosas del contenido (y viceversa) debido a la insensibilidad al contraste de la Información Mutua (Figura~\ref{fig:inversion_luminancia}). Para corregir este efecto, diseñamos e incorporamos la función \texttt{luminance\_loss}, que implementa la penalización $L_1$ sobre el canal de luminancia perceptual ($\mathcal{L}_{\text{Lum}}$) para preservar la distribución natural de luces y sombras.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{Figures/inversion_luminancia.png}
+    \caption{Ejemplo del problema de inversión de luminancia observado sin la restricción $\mathcal{L}_{\text{Lum}}$: frente a la distribución original de luces y sombras en la imagen de contenido, la optimización sin control de brillo asigna tonos claros y rojizos al techo en sombra.}
+    \label{fig:inversion_luminancia}
+\end{figure}
 
     \item \textbf{Seguimiento de la evolución y visualización del movimiento:} A diferencia del script original, que solo devuelve la imagen final, hemos añadido herramientas para ver qué ocurre durante el entrenamiento:
     \begin{itemize}
         \item \textbf{Registro de etapas intermedias:} Pasamos como parámetro al bucle principal una función observadora (\texttt{crear\_observador\_evolucion}) que guarda en memoria cómo va cambiando la pérdida en cada época y captura tanto la imagen como el campo de desplazamientos en varias etapas clave.
 
-        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}), representar la evolución por épocas junto con mapas de calor y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}, Figura~\ref{fig:evolucion_campo}), y generar animaciones interactivas del proceso completo (\texttt{crear\_animacion\_evolucion}). En los mapas de calor, el color indica la magnitud euclídea $\|D(x,y)\|_2 = \sqrt{(\Delta x)^2 + (\Delta y)^2}$, es decir, la distancia en píxeles recorrida por cada punto: valores altos reflejan grandes traslaciones de color y valores próximos a cero señalan zonas estáticas o ya estabilizadas.
+        \item \textbf{Gráficas y animaciones de evolución:} A partir de esos datos guardados, hemos creado funciones para dibujar la curva con la evolución del error (\texttt{visualizar\_convergencia}, Figura~\ref{fig:curva_convergencia}), representar la evolución por épocas junto con mapas de calor y flechas del campo de deformación (\texttt{visualizar\_evolucion\_y\_campo}, Figura~\ref{fig:evolucion_campo}), y generar animaciones interactivas del proceso completo (\texttt{crear\_animacion\_evolucion}). En los mapas de calor, el color indica la magnitud euclídea $\|D(x,y)\|_2 = \sqrt{(\Delta x)^2 + (\Delta y)^2}$, es decir, la distancia en píxeles recorrida por cada punto: valores altos reflejan grandes traslaciones de color y valores próximos a cero señalan zonas estáticas o ya estabilizadas.
     \end{itemize}
 
 \begin{figure}[H]
@@ -394,7 +437,14 @@ Estilo & WikiArt \cite{saleh2015large} & \texttt{n} imágenes en cada corriente:
 \label{tab:datos}
 \end{table}
 
-\noindent Con \texttt{n=2} se obtienen 6 imágenes de contenido y 6 obras de estilo. Las imágenes se convierten a RGB, se descartan las de menos de 64\,px de lado y se guardan como JPG. Si las imágenes ya existen en disco se reutilizan directamente para evitar descargas repetidas, y el muestreo aleatorio en \textit{streaming} es completamente reproducible fijando la semilla \texttt{seed=42}.
+\noindent Con \texttt{n=2} se obtienen 6 imágenes de contenido y 6 obras de estilo (Figura~\ref{fig:dataset_benchmark}). Las imágenes se convierten a RGB, se descartan las de menos de 64\,px de lado y se guardan como JPG. Si las imágenes ya existen en disco se reutilizan directamente para evitar descargas repetidas, y el muestreo aleatorio en \textit{streaming} es completamente reproducible fijando la semilla \texttt{seed=42}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/dataset_benchmark.png}
+    \caption{Muestra estratificada utilizada en el \textit{benchmark}: seis fotografías de contenido de COCO (fila superior) y seis obras de estilo de WikiArt (fila inferior).}
+    \label{fig:dataset_benchmark}
+\end{figure}
 
 \subsection{Métricas de comparación}
 
@@ -454,13 +504,13 @@ FID global & Distancia de Fréchet entre las activaciones de Inception-v3 del lo
 
 \subsection{Procedimiento y resultados por etapas}
 
-\noindent Evaluar todas las combinaciones posibles de imágenes e hiperparámetros supondría un coste computacional muy elevado. Por ello, la experimentación se organiza en tres etapas secuenciales \cite{montgomery2017design}, de modo que cada una acota el espacio de búsqueda de la siguiente: primero se descartan valores inestables y se identifican los factores más influyentes, después se estudian las interacciones entre ellos y, por último, se realiza la validación final sobre el conjunto completo ($6\times6$) de imágenes. En todas las etapas, antes de cada entrenamiento se fija la semilla (\texttt{seed=42}) con \texttt{set\_seed}, de forma que todas las variantes parten de los mismos pesos iniciales de la \texttt{UNet}.
+\noindent Evaluar todas las combinaciones posibles de imágenes e hiperparámetros supondría un coste computacional muy elevado. Por ello, la experimentación se organiza en tres etapas secuenciales \cite{montgomery2017design} (Figura~\ref{fig:pipeline_exp}), de modo que cada una acota el espacio de búsqueda de la siguiente: primero se descartan valores inestables y se identifican los factores más influyentes, después se estudian las interacciones entre ellos y, por último, se realiza la validación final sobre el conjunto completo ($6\times6$) de imágenes. En todas las etapas, antes de cada entrenamiento se fija la semilla (\texttt{seed=42}) con \texttt{set\_seed}, de forma que todas las variantes parten de los mismos pesos iniciales de la \texttt{UNet}.
 
 \begin{figure}[h]
     \centering
     \includegraphics[width=\textwidth]{Figures/pipeline_experimentacion.png}
-    \caption{Diagrama de flujo de la experimentación por etapas}
-    \label{fig:placeholder}
+    \caption{Diagrama del procedimiento experimental secuencial en tres etapas sobre COCO y WikiArt.}
+    \label{fig:pipeline_exp}
 \end{figure}
 \subsubsection{Etapa 1: cribado inicial (\textit{One-at-a-Time})}
 
@@ -493,7 +543,7 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
 
 \vspace{0.3cm}
 
-\noindent La Tabla~\ref{tab:etapa1} recoge los resultados medios obtenidos en esta primera etapa, confirmando en la práctica la convergencia estable y su dependencia respecto a la calibración de hiperparámetros señaladas en el apartado~\ref{sec:convergencia}. A partir de ellos, las conclusiones que acotaron la Etapa 2 fueron:
+\noindent La Tabla~\ref{tab:etapa1} recoge los resultados medios obtenidos en esta primera etapa (cuya variación porcentual respecto a la configuración base se sintetiza en la Figura~\ref{fig:heatmap_etapa1}), confirmando en la práctica la convergencia estable y su dependencia respecto a la calibración de hiperparámetros señaladas en el apartado~\ref{sec:convergencia}. A partir de ellos, las conclusiones que acotaron la Etapa 2 fueron:
 \begin{itemize}
     \item \textbf{Tasa de aprendizaje:} como previamente ya se afirmaba en el artículo, el valor original ($3\cdot10^{-3}$) ofrece el mejor equilibrio. Subirlo a $10^{-2}$ inestabiliza el campo (mayor energía de deformación y dispersión) y bajarlo a $5\cdot10^{-4}$ ralentiza la convergencia.
     \item \textbf{Pérdida estructural:} prescindir de LPIPS (\texttt{solo\_MI}) degrada la geometría, mientras que subir $\beta$ a 25 apenas mejora la métrica perceptual y empeora la información mutua y el error de brillo. Se mantiene $\beta=10$.
@@ -540,10 +590,11 @@ Luminancia (\texttt{luminancia}) & $\lambda\in\{1;\,5\}$ \\
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{Figures/heatmap_etapa1.png}
-    \caption{Mapa de calor con la comparación de los resultados con respecto a la configuración base}
-    \label{fig:placeholder}
+    \includegraphics[width=0.75\textwidth]{Figures/heatmap_etapa1.png}
+    \caption{Mapa de calor con la variación porcentual de cada métrica en la Etapa 1 respecto a la configuración base (\texttt{base\_500ep}).}
+    \label{fig:heatmap_etapa1}
 \end{figure}
+
 \subsubsection{Etapa 2: cruce factorial dirigido}
 
 \noindent \textit{Qué se hizo.} Se fijaron los hiperparámetros que dieron mejor estabilidad en la Etapa 1 ($256\times256$ px, 500 épocas, $\eta=3\cdot10^{-3}$, $\beta=10$, \texttt{gram} y \texttt{grad}), se descartaron \texttt{adain} y \texttt{bending}, y se cruzó en rejilla $3\times3\times2$ \cite{montgomery2017design} los tres términos activos cuya variación producía mayor sensibilidad en la convergencia (Tabla~\ref{tab:etapa2_cfg}), sobre las mismas 6 parejas: 18 configuraciones $\times$ 6 parejas $=$ 108 entrenamientos.
@@ -623,7 +674,7 @@ $\delta_{\text{Reg}}$ (\texttt{grad}) & 0,0; 0,002 & Comprobar si un peso cinco 
 
 \vspace{0.3cm}
 
-\noindent Como recoge la Tabla~\ref{tab:etapa3}, al escalar a $512\times512$ px y 1000 épocas, LPIPS (0,2197) y error de brillo (0,0530) se mantienen en prácticamente los mismos valores que en la Etapa 2 (0,2225 y 0,0522), las energías de deformación son bajas (0,0981 y 0,3290) y el tiempo por pareja es de $201{,}1\pm1{,}4$ s (unos 3,3 minutos en una GPU T4 de Google Colab), con una variabilidad mínima. Asimismo, al contrastar este valor de LPIPS (0,2197) con el reportado en el artículo original (0,4271) \cite{zamzam2025pixelshuffler}, se aprecia el compromiso propio de nuestra selección: priorizar la fidelidad estructural ($\beta=10$) y el ancla de luminancia ($\lambda=5$) evita distorsiones geométricas e inversiones tonales, aunque modera la deformación pictórica agresiva en fondos amplios o zonas homogéneas. En conjunto, los resultados confirman que la configuración generaliza de forma estable a las 36 combinaciones. La Tabla~\ref{tab:comparativa} sintetiza la progresión completa desde la configuración base hasta esta validación final.
+\noindent Como recoge la Tabla~\ref{tab:etapa3}, al escalar a $512\times512$ px y 1000 épocas, LPIPS (0,2197) y error de brillo (0,0530) se mantienen en prácticamente los mismos valores que en la Etapa 2 (0,2225 y 0,0522), las energías de deformación son bajas (0,0981 y 0,3290) y el tiempo por pareja es de $201{,}1\pm1{,}4$ s (unos 3,3 minutos en una GPU T4 de Google Colab), con una variabilidad mínima. Asimismo, al contrastar este valor de LPIPS (0,2197) con el reportado en el artículo original (0,4271) \cite{zamzam2025pixelshuffler}, se aprecia el compromiso propio de nuestra selección: priorizar la fidelidad estructural ($\beta=10$) y el ancla de luminancia ($\lambda=5$) evita distorsiones geométricas e inversiones tonales, aunque modera la deformación pictórica agresiva en fondos amplios o zonas homogéneas (Figura~\ref{fig:matriz_etapa3}). En conjunto, los resultados confirman que la configuración generaliza de forma estable a las 36 combinaciones.
 
 \begin{table}[H]
 \centering
@@ -644,6 +695,15 @@ FID global $\downarrow$ & 385,28 \\ \hline
 \end{table}
 
 \noindent Respecto al FID global, al comparar las $n=36$ imágenes generadas en la Etapa 3 con las $m=6$ obras de estilo, todas a $512\times512$ px, se obtiene un valor de 385,28. Esta cifra es elevada debido principalmente al reducido tamaño muestral. El FID estima distribuciones en un espacio de 2048 características, por lo que requiere cientos de imágenes para estabilizarse: con solo 6 obras de referencia y 36 generadas, las matrices de covarianza quedan muy infraestimadas y el indicador se dispara artificialmente \cite{chong2020effectively}. A modo de contraste, el artículo original evalúa 800 cruces ($20\times40$) \cite{zamzam2025pixelshuffler, chung2024style}. Por ello, este valor no es comparable con los del estudio original y se utiliza únicamente como referencia interna del lote.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/matriz_etapa3.png}
+    \caption{Resultados visuales de la Etapa 3 ($512\times512$~px, $1000$ épocas) sobre las $36$ combinaciones entre las imágenes de COCO (columna izquierda) y las obras de WikiArt (fila superior).}
+    \label{fig:matriz_etapa3}
+\end{figure}
+
+\noindent Finalmente, la Tabla~\ref{tab:comparativa} sintetiza la progresión completa desde la configuración base hasta esta validación final.
 
 \begin{table}[H]
 \centering
@@ -668,13 +728,13 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 \noindent Como complemento a la evaluación sistemática sobre COCO \cite{lin2014microsoft} y WikiArt \cite{saleh2015large}, se aplicó la configuración final de la Etapa 3 a un conjunto reducido de $3\times5=15$ combinaciones seleccionadas manualmente: tres imágenes de contenido y cinco de estilo (Figura~\ref{fig:cruces}). Este mosaico compacto permite inspeccionar con mayor detalle el comportamiento visual sobre geometrías y técnicas gráficas distintas a las de las etapas anteriores.
 
 \begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{Figures/cruces_propios.png}
-\caption{Resultados de la configuración final sobre $3\times5$ combinaciones. La fila superior muestra las cinco imágenes de estilo y la columna izquierda las tres imágenes de contenido. El bloque interior contiene los $15$ resultados.}
-\label{fig:cruces}
+    \centering
+    \includegraphics[width=\textwidth]{Figures/cruces_propios.png}
+    \caption{Resultados visuales de la configuración final ($512\times512$~px, $1000$ épocas) sobre las $15$ combinaciones ($3\times5$) entre las imágenes de contenido seleccionadas manualmente (columna izquierda) y los estilos de referencia (fila superior).}
+    \label{fig:cruces}
 \end{figure}
 
-\noindent Los resultados confirman las conclusiones anteriores:
+\noindent Los resultados corroboran las tendencias cuantitativas de las etapas anteriores y permiten extraer tres observaciones visuales:
 
 \begin{itemize}
     \item \textbf{Fidelidad geométrica y lumínica en casos exigentes:} incluso en el primer plano facial o en la arquitectura detallada de la catedral, el modelo conserva los rasgos, las perspectivas y la dirección de la luz sin invertir las sombras.
@@ -714,7 +774,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 
 \subsection{Herramientas empleadas}
 
-\noindent Se ha utilizado Google Gemini (modelo Gemini Hydrogen) \cite{geminiteam2023gemini} a través de su interfaz web, de la herramienta integrada NotebookLM y del asistente incorporado en Google Colab \cite{bisong2019google}, empleando cuentas personales acogidas a la modalidad Google AI Pro con una licencia promocional gratuita para estudiantes.
+\noindent Para la mayor parte del trabajo se ha utilizado Google Gemini (modelo Gemini 4 Hydrogen) \cite{geminiteam2023gemini} a través de su interfaz web, de la herramienta integrada NotebookLM y del asistente incorporado en Google Colab \cite{bisong2019google}, empleando cuentas personales acogidas a la modalidad Google AI Pro con una licencia promocional gratuita para estudiantes. Para la creación de diagramas, se ha empleado Claude (modelo Claude Sonnet 5.5) \cite{anthropic2026claude} a través de su interfaz web empleando cuentas personales acogidas a la modalidad gratuita básica.
 
 \subsection{Objetivo y alcance por archivos y apartados}
 
@@ -723,7 +783,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 \begin{itemize}
     \item \textbf{Base heredada (\texttt{OmarSZamzam/PixelShuffler}):} La estructura conceptual del bucle de optimización con MONAI (\texttt{style\_transfer.py}) \cite{cardoso2022monai}, la arquitectura \texttt{UNet} (\texttt{networks/networks.py}) \cite{ronneberger2015unet}, las utilidades de carga y conversión tensorial (\texttt{utils.py}) y las formulaciones base de regularización espacial (\texttt{networks/deform\_losses.py}) \cite{balakrishnan2019voxelmorph, bookstein1989principal} y estilo (\texttt{utils.py}) \cite{huang2017arbitrary, gatys2015neural} proceden del repositorio oficial del autor \cite{zamzam2025repo}.
     \item \textbf{Trabajo propio del equipo:} El estudio del artículo y del código base (apoyados en NotebookLM para resolver dudas puntuales), la modularización inicial de los bloques del cuaderno, la parametrización dinámica de la función de coste (\texttt{calcular\_total\_loss}), la detección del cuello de botella de VGG-19 \cite{simonyan2015very} en cada época y del problema de inversión de brillo, la selección estratificada de los conjuntos de COCO/WikiArt \cite{lin2014microsoft, saleh2015large} y del banco propio ($3\times5$), la ejecución íntegra de los experimentos en GPU, la redacción esencial de la memoria y el análisis crítico de resultados y limitaciones.
-    \item \textbf{Apoyo con IA por archivos:} En \texttt{notebook\_didactico.ipynb} y \texttt{style\_transfer\_v2.py} se empleó Gemini para asistir en la implementación de las funciones más complejas (pérdida de luminancia \texttt{luminance\_loss} \cite{itur1995bt601}, precarga rápida de VGG-19 en \texttt{gram\_style\_loss\_rapida} \cite{gatys2015neural, simonyan2015very}, observadores y visualizaciones estáticas y animadas de evolución y campos vectoriales, motor de \textit{benchmark} con reanudación en CSV, cálculo exacto del FID mediante SVD \cite{heusel2017gans} y soporte de matrices $N \times M$ por consola), partiendo siempre de especificaciones detalladas y revisando y simplificando posteriormente el código generado. En \texttt{main.tex}, \texttt{referencias.bib} y \texttt{README.md} se utilizó como apoyo para estructurar explicaciones didácticas, formatear entradas BibTeX y depurar errores de compilación en \LaTeX{}.
+    \item \textbf{Apoyo con IA por archivos:} En \texttt{notebook\_didactico.ipynb} y \texttt{style\_transfer\_v2.py} se empleó Gemini para asistir en la implementación de las funciones más complejas (pérdida de luminancia \texttt{luminance\_loss} \cite{itur1995bt601}, precarga rápida de VGG-19 en \texttt{gram\_style\_loss\_rapida} \cite{gatys2015neural, simonyan2015very}, observadores y visualizaciones estáticas y animadas de evolución y campos vectoriales, motor de \textit{benchmark} con reanudación en CSV, cálculo exacto del FID mediante SVD \cite{heusel2017gans} y soporte de matrices $N \times M$ por consola), partiendo siempre de especificaciones detalladas y revisando y simplificando posteriormente el código generado. En \texttt{main.tex}, \texttt{referencias.bib} y \texttt{README.md} se utilizó como apoyo para estructurar explicaciones didácticas, crear diagramas visuales, formatear entradas BibTeX y depurar errores de compilación en \LaTeX{}.
 \end{itemize}
 
 \subsection{Verificación de las respuestas y errores corregidos}
@@ -884,7 +944,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 03/12/2026 & 0,5 & Luis & Memoria: Redacción de conclusiones \\\hline
 03/12/2026 & 0,5 & Iván & Memoria: Revisión de conclusiones \\\hline
 03/12/2026 & 0,25 & Luis & Inicio de presentación \\\hline
-03/12/2026 & 1,5 & Adrián & Memoria: Inserción de nuevos gráficos \\\hline
+03/12/2026 & 1,5 & Adrián & Memoria: Inserción de imágenes \\\hline
 03/12/2026 & 0,5 & Iván & Seguimiento 3: Redacción del documento\\\hline
 03/12/2026 & 0,5 & Adrián & Seguimiento 3: Redacción del documento\\\hline
 03/12/2026 & 0,5 & Luis & Seguimiento 3: Redacción del documento\\\hline
@@ -895,11 +955,14 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 04/12/2026 & 0,75 & Iván & Memoria: Ampliación de explicación de información mutua \\\hline
 05/12/2026 & 1 & Iván & Memoria: Ampliación de explicación de funciones de coste \\\hline
 06/12/2026 & 1,5 & Iván & Memoria: Revisión general \\\hline
-06/12/2026 & 1,5 & Adrián & Memoria: Nuevos gráficos, revisión e ideas histogramas \\\hline
+06/12/2026 & 1,5 & Adrián & Memoria: Planteamiento e inserción de imágenes y revisión general \\\hline
+07/12/2026 & 3 & Iván & Memoria: Planteamiento e inserción de imágenes y revisión general \\\hline
 \noalign{\vspace{6pt}}
 \caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
 \label{tab:tiempos}
 \end{longtable}
+
+\newpage
 
 \bibliographystyle{plain}
 \bibliography{referencias}
