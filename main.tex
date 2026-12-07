@@ -361,7 +361,7 @@ I(C; S_{\text{deformed}}) = \sum_{k_1=1}^{B} \sum_{k_2=1}^{B} p_{C,S'}(k_1, k_2)
     \item \textbf{Instanciación del modelo y del planificador:} Se inicializan desde cero los pesos $\theta$ de la red \texttt{UNet} ($\approx 1,25\text{ millones}$ de parámetros), la capa \texttt{Warp}, el optimizador adaptativo Adam \cite{kingma2015adam} y la rampa lineal $w_i \in [0, 0,1)$ que regulará progresivamente el peso de las pérdidas perceptuales durante el entrenamiento.
 
     \item \textbf{Cálculo del campo de desplazamiento:} En cada iteración, tras reiniciar los gradientes acumulados, la imagen móvil actual y la imagen de contenido fija se apilan en un tensor $[1, 6, H, W]$. La red \texttt{UNet} estima un campo de velocidades (\texttt{dvf}) con la dirección y el ritmo de movimiento de cada punto, y \texttt{dvf\_to\_ddf} lo traduce en el mapa final de desplazamientos $D(x, y)$ (\texttt{ddf}) de $2$ canales $(\Delta x, \Delta y)$ que indica cuánto debe moverse cada píxel en horizontal y vertical sin que los vecinos se crucen entre sí.
-  
+
     \item \textbf{Deformación de la imagen de estilo:} La capa \texttt{Warp} aplica el campo $D(x, y)$ sobre la imagen móvil mediante interpolación bilineal con replicación de bordes, generando la imagen deformada $S_{\text{deformed}}$ en las nuevas coordenadas continuas sin romper el grafo de gradientes.
 
     \item \textbf{Evaluación de costes y actualización de pesos:} Se calcula la pérdida global $\mathcal{L}_{\text{total}}$ combinando los resultados de las funciones de coste activas ponderados. Mediante propagación hacia atrás, el gradiente $\nabla_{\theta}\mathcal{L}_{\text{total}}$ recorre en sentido inverso el grafo computacional para que Adam actualice los pesos $\theta$ de la \texttt{UNet}. Finalmente, la imagen deformada resultante se desvincula del grafo (\texttt{detach}) y pasa a ser la entrada móvil de la siguiente época.
@@ -957,6 +957,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 06/12/2026 & 1,5 & Iván & Memoria: Revisión general \\\hline
 06/12/2026 & 1,5 & Adrián & Memoria: Planteamiento e inserción de imágenes y revisión general \\\hline
 07/12/2026 & 3 & Iván & Memoria: Planteamiento e inserción de imágenes y revisión general \\\hline
+07/12/2026 & 2 & Luis & Realización de presentación \\\hline
 \noalign{\vspace{6pt}}
 \caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
 \label{tab:tiempos}
