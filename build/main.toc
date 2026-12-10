@@ -39,4 +39,5 @@
 \contentsline {subsection}{\numberline {7.1}Síntesis de resultados}{26}{subsection.7.1}%
 \contentsline {subsection}{\numberline {7.2}Lecciones aprendidas}{27}{subsection.7.2}%
 \contentsline {subsection}{\numberline {7.3}Propuestas de mejora y trabajo futuro}{27}{subsection.7.3}%
-\contentsline {section}{\numberline {8}Tabla de tiempos}{29}{section.8}%
+\contentsline {section}{\numberline {8}Autoevaluación}{28}{section.8}%
+\contentsline {section}{\numberline {9}Tabla de tiempos}{29}{section.9}%

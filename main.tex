@@ -849,6 +849,34 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
     \item \textbf{Reducción del tiempo de ejecución:} dado el elevado coste computacional que supone optimizar la \texttt{UNet} desde cero a alta resolución ($512\times512$~px), se podría acelerar la optimización mediante un esquema multiescala empezando a menor resolución para ajustar rápido las formas globales y subiendo a mayor resolución en las iteraciones finales. Otra opción sería emplear una red entrenada previamente para predecir el campo de desplazamiento en una sola pasada, aunque este enfoque se aleja de la filosofía sin preentrenamiento propia de \textit{PixelShuffler}.
 \end{itemize}
 
+\section{Autoevaluación}
+
+\noindent Siguiendo la rúbrica de evaluación de la asignatura, cada miembro del grupo ha valorado de forma individual la calificación que considera justa para cada apartado del trabajo (asignando $1$ punto a \textit{Excelente}, $0{,}65$ a \textit{Bien}, $0{,}35$ a \textit{Regular} y $0$ a \textit{Mal}, aplicando los factores multiplicadores correspondientes). Dado que la entrega de esta documentación es previa a la defensa oral en clase, las puntuaciones correspondientes al bloque de \textit{Exposición} se han estimado en función del trabajo de preparación realizado hasta la fecha.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Criterio de evaluación} & \textbf{Adrián} & \textbf{Luis} & \textbf{Iván} \\ \hline
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textit{Exposición}} \\ \hline
+Comprensión y dominio (puntúa triple, máx. 3) & 3 & 3 & 3 \\ \hline
+Exposición didáctica (máx. 1) & 1 & 1 & 1 \\ \hline
+Integración del equipo (máx. 1) & 1 & 0,65 & 1 \\ \hline
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textit{Implementación}} \\ \hline
+Objetivos (puntúa doble, máx. 2) & 2 & 2 & 2 \\ \hline
+Aspectos didácticos (máx. 1) & 1 & 1 & 1 \\ \hline
+Experimentación y conclusiones (máx. 1) & 1 & 1 & 1 \\ \hline
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textit{Documentación}} \\ \hline
+Contenidos (máx. 1) & 1 & 1 & 1 \\ \hline
+Divulgación de los contenidos (máx. 1) & 1 & 1 & 1 \\ \hline
+Bibliografía. Recursos científicos (máx. 1) & 0,65 & 1 & 1 \\ \hline
+\textbf{Total bruto (sobre 12 puntos)} & \textbf{11,65} & \textbf{11,65} & \textbf{12} \\ \hline
+\textbf{Puntuación ponderada (sobre 7 puntos)} & \textbf{6,8} & \textbf{6,8} & \textbf{7} \\ \hline
+\end{tabular}
+\caption{Autoevaluación individual de los miembros del grupo según los criterios y pesos de la rúbrica oficial.}
+\label{tab:autoevaluacion}
+\end{table}
+
 \newpage
 
 \section{Tabla de tiempos}
@@ -910,7 +938,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 23/11/2026 & 0,5 & Iván & Memoria: Redacción de la introducción\\\hline
 23/11/2026 & 0,5 & Iván & Memoria: Búsqueda e inserción de referencias\\\hline
 23/11/2026 & 2 & Adrián & Memoria: Redacción de parte de experimentación \\\hline
-23/11/2026 & 2 & Adrián & Notebook: Correción de errores en funciones de benchmark y prueba \\\hline
+23/11/2026 & 2 & Adrián & Notebook: Corrección de errores en funciones de benchmark y prueba \\\hline
 26/11/2026 & 1,5 & Iván & Notebook: Comprensión, modularización y explicación de la preparación del dataset\\\hline
 26/11/2026 & 1 & Iván & Notebook: Comprensión, modularización y explicación del motor de pruebas\\\hline
 26/11/2026 & 1 & Iván & Notebook: Comprensión, modularización y explicación de la etapa 1 de experimentación\\\hline
@@ -921,7 +949,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 30/11/2026 & 1 & Iván & Notebook: Interpretación de resultados de la etapa 2 de experimentación\\\hline
 30/11/2026 & 1 & Adrián & Notebook: Maquetación de la etapa 3 de experimentación\\\hline
 30/11/2026 & 0,5 & Adrián & Notebook: Comienzo de construcción de la etapa 3 de experimentación\\\hline
-01/12/2026 & 1,5 & Adrián & Notebook: Correción del código, modularización y explicación de la etapa 3 de experimentación\\\hline
+01/12/2026 & 1,5 & Adrián & Notebook: Corrección del código, modularización y explicación de la etapa 3 de experimentación\\\hline
 01/12/2026 & 1,5 & Adrián & Notebook: Ejecución y almacenamiento de resultados de la etapa 3 de experimentación\\\hline
 01/12/2026 & 2,5 & Iván & Notebook: Comprensión y reestructuración de la etapa 3 de experimentación\\\hline
 01/12/2026 & 0,5 & Iván & Notebook: Interpretación de resultados finales\\\hline
@@ -943,7 +971,7 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 03/12/2026 & 1 & Iván & Memoria: Redacción del uso de IA \\\hline
 03/12/2026 & 0,5 & Luis & Memoria: Redacción de conclusiones \\\hline
 03/12/2026 & 0,5 & Iván & Memoria: Revisión de conclusiones \\\hline
-03/12/2026 & 0,25 & Luis & Inicio de presentación \\\hline
+03/12/2026 & 0,25 & Luis & Presentación: Estructura inicial \\\hline
 03/12/2026 & 1,5 & Adrián & Memoria: Inserción de imágenes \\\hline
 03/12/2026 & 0,5 & Iván & Seguimiento 3: Redacción del documento\\\hline
 03/12/2026 & 0,5 & Adrián & Seguimiento 3: Redacción del documento\\\hline
@@ -957,12 +985,33 @@ Ganadora, $512\times512$ y 1000 épocas (E3) & 0,2197 & 0,9661 & 0,0530 & 0,0981
 06/12/2026 & 1,5 & Iván & Memoria: Revisión general \\\hline
 06/12/2026 & 1,5 & Adrián & Memoria: Planteamiento e inserción de imágenes y revisión general \\\hline
 07/12/2026 & 3 & Iván & Memoria: Planteamiento e inserción de imágenes y revisión general \\\hline
-07/12/2026 & 2 & Luis & Realización de presentación \\\hline
-08/12/2026 & 3 & Luis & Finalización de presentación \\\hline
+07/12/2026 & 1 & Iván & Presentación: Planificación de la estructura detallada \\\hline
+07/12/2026 & 2 & Luis & Presentación: Realización del documento \\\hline
+08/12/2026 & 3 & Luis & Presentación: Realización del documento \\\hline
+09/12/2026 & 4 & Luis & Presentación: Realización del documento \\\hline
+09/12/2026 & 2 & Adrián & Presentación: Realización del documento \\\hline
+09/12/2026 & 1,5 & Iván & Presentación: Realización del documento \\\hline
+10/12/2026 & 1,5 & Iván & Ensayo de exposición \\\hline
+10/12/2026 & 1,5 & Adrián & Ensayo de exposición \\\hline
+10/12/2026 & 1,5 & Luis & Ensayo de exposición \\\hline
+10/12/2026 & 0,25 & Iván & Memoria: Tabla de autoevaluación \\\hline
+10/12/2026 & 0,25 & Adrián & Memoria: Tabla de autoevaluación \\\hline
+10/12/2026 & 0,25 & Luis & Memoria: Tabla de autoevaluación \\\hline
 \noalign{\vspace{6pt}}
 \caption{Registro detallado de horas dedicadas por cada miembro del equipo a lo largo de las distintas fases del proyecto.}
 \label{tab:tiempos}
 \end{longtable}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Concepto} & \textbf{Adrián} & \textbf{Luis} & \textbf{Iván} & \textbf{Total equipo} \\ \hline
+\textbf{Tiempo total dedicado (h)} & 37,00 & 27,25 & 50,75 & \textbf{115,00} \\ \hline
+\end{tabular}
+\caption{Resumen del tiempo total dedicado por cada miembro del grupo.}
+\label{tab:resumen_tiempos}
+\end{table}
 
 \newpage
 
